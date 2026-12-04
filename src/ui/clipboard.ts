@@ -20,9 +20,9 @@ export async function copyText(text: string): Promise<void> {
   if (!ok) throw new Error('Could not copy. Select the text and copy it manually.');
 }
 
-/** Offer text as a downloaded .txt file. */
-export function downloadText(filename: string, text: string) {
-  const blob = new Blob([text], { type: 'text/plain;charset=utf-8' });
+/** Offer bytes as a downloaded file. */
+export function downloadFile(filename: string, data: BlobPart, type: string) {
+  const blob = new Blob([data], { type });
   const url = URL.createObjectURL(blob);
   const a = document.createElement('a');
   a.href = url;
@@ -31,4 +31,9 @@ export function downloadText(filename: string, text: string) {
   a.click();
   a.remove();
   setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
+/** Offer text as a downloaded .txt file. */
+export function downloadText(filename: string, text: string) {
+  downloadFile(filename, text, 'text/plain;charset=utf-8');
 }

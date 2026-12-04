@@ -140,6 +140,16 @@ No service in the spec was replaced; everything runs on GitHub Pages, Apps Scrip
 - **.docx import happens in the browser** with a small ZIP reader and the built-in `DecompressionStream`, so no
   library is added. Old binary `.doc` files are refused with a hint to save as .docx.
 
+## Export feedback (teacher only)
+
+- The scoring page has an **Export feedback (.docx)** button for scored essays. It downloads one Word file with the
+  prompt, the four scores and overall, the general comment, the feedback per criterion (Markdown kept as bold, lists
+  and coloured lead-ins), the essay with wrong words struck through and the corrections in green, and the error list.
+  The task-1 chart image and the sample essay are not included.
+- It uses the **saved** score and errors, not unsaved edits in the form (save or send first, then export).
+- The file is built in the browser (`src/ui/feedbackDocx.ts` + a small stored-only ZIP writer in `src/ui/zipWriter.ts`),
+  so no library is added and nothing is sent to the server. Students do not get this button.
+
 ## Diagram type and essay type
 
 - **Task 1 Academic is classified by diagram type** (Dynamic, Static, Process, Map, Mixed) **instead of topic**;
