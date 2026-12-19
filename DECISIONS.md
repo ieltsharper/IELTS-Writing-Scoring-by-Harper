@@ -201,12 +201,28 @@ No service in the spec was replaced; everything runs on GitHub Pages, Apps Scrip
 ## Task 2 prompt bank (2026-10-28)
 
 - The student editor (practice and test set-up) has **Choose from the prompt bank** for Task 2:
-  331 prompts from the teacher's spreadsheet, filtered by topic and question type, searchable,
+  654 prompts (331 from the teacher's spreadsheet, 323 added on 2026-12-18, see below), filtered by topic and question type, searchable,
   with a random pick. Choosing one fills in the prompt, the essay type and the closest topic
   (`shared/promptMatch.ts`); the student can change them. Hidden for Task 1 and for rewrites.
 - `src/data/promptBank.ts` and `shared/promptMatch.ts` are **copies of IELTS Harper Portal's**
   (`web/src/data/promptBank.ts`, `shared/promptMatch.ts`): change both together. The bank is
   loaded only when the student opens it.
+
+### Prompts added from YouPass (2026-12-18)
+
+- Prompts 332-654 come from the Task 2 listing on youpass.vn, taken from four of its sources: YouPass Collect đề
+  thi, Actual Tests, Forecast T9-12/2025 and IELTS Insights (409 quizzes, 395 different texts). Prompts that are
+  already in the bank under other wording (60) were left out, and rewordings of each other were merged (12), so
+  323 were added. `collected-prompts/` holds the raw collection, `bank-additions.csv` (where each new prompt came
+  from) and `skipped-already-in-bank.csv` (what each skipped prompt matched).
+- Same topic list and the same six question types as before, so the filters and the topic and essay type that a
+  chosen prompt fills in work unchanged. Question type follows the existing labels: "Why ..., and is this positive
+  or negative?" is Positive or negative, reasons plus effects or solutions is Causes, and a "Why" plus an
+  opinion question is Other. Topics were set by reading each prompt (main topic first), not copied from YouPass's
+  coarser tags.
+- YouPass cuts question titles at 255 characters, so a few were completed from the full text of the quiz.
+- **IELTS Harper Portal's copy of `promptBank.ts` has to get the same 323 rows** (the two files are meant to stay
+  identical). It is a separate repository and was not changed here.
 
 ## Practice mode clock (2026-10-28)
 

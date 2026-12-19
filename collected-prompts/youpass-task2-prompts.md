@@ -1,6 +1,6 @@
 # YouPass IELTS Writing Task 2 prompts
 
-Collected 2026-12-18 from youpass.vn/luyen-thi/ielts/writing (Task 2). 410 prompts from 4 sources.
+Collected 2026-12-18 from youpass.vn/luyen-thi/ielts/writing (Task 2). 410 rows (409 quizzes) from 4 sources.
 
 ## YouPass Collect đề thi (209)
 
@@ -38,13 +38,13 @@ Collected 2026-12-18 from youpass.vn/luyen-thi/ielts/writing (Task 2). 410 promp
    Environmental problems such as climate change and pollution affect everyone around the world. Although efforts to tackle these problems are made on a global-scale, few solutions can be found. Why are so few solutions taken? How can these problems be solved?
 
 12. **[YouPass Collect] - Modern World: Dependence vs. Independence** (ID 10866) [Discussion | Society and Culture]
-   Some people believe that in the modern world individuals are becoming dependent on each other. Others believe that they are becoming more independent. Discuss both views and give your opinions
+   Some people believe that in the modern world individuals are becoming dependent on each other. Others believe that they are becoming more independent. Discuss both views and give your opinions.
 
 13. **[YouPass Collect] Remote Working Benefits Employees vs. Employers** (ID 10854) [Discussion | Work and Careers]
    Some people think that remote working benefits employees the most, while others believe it only advantages employers. Discuss both views and give your opinion.
 
 14. **[YouPass Collect] - Government-Funded vs. Self-Funding in Education** (ID 10853) [Discussion | Education]
-   Some people believe that the government should provide free education at all levels, while others argue that students should pay for their university education. Discuss both views and give your own opinion
+   Some people believe that the government should provide free education at all levels, while others argue that students should pay for their university education. Discuss both views and give your own opinion.
 
 15. **[YouPass Collect] - Government Funding: School Children vs Professional Sports & Arts** (ID 10844) [Agree or Disagree | Society and Culture]
    Government money should be spent on encouraging children to take part in sports and arts in schools rather than supporting professional sports and artistic performances for the general public. To what extent do you agree or disagree?
@@ -215,7 +215,7 @@ Collected 2026-12-18 from youpass.vn/luyen-thi/ielts/writing (Task 2). 410 promp
    In many countries today, people are buying more imported food rather than food produced locally. What are the problems caused by this trend? What can be done to solve these problems?
 
 71. **[YouPass Collect] - Schools vs Parents: Responsibility for Children's Eating Habits** (ID 10196) [Discussion | Health]
-   Some people state that schools should have a social responsibility to encourage children not to eat junk food. Others believe that parents should take responsibility for their children's eating habits. Discuss both views and state your opinion
+   Some people state that schools should have a social responsibility to encourage children not to eat junk food. Others believe that parents should take responsibility for their children's eating habits. Discuss both views and state your opinion.
 
 72. **[YouPass Collect] - Rising Household Waste and Solutions** (ID 10192) [Causes, Problems and Solutions | Environment]
    In many countries, the amount of household rubbish is increasing. What do you think are the causes of this problem? What can be done to solve it?
@@ -242,7 +242,7 @@ Collected 2026-12-18 from youpass.vn/luyen-thi/ielts/writing (Task 2). 410 promp
    Some people think that competitive sports have a negative effect on children because they cause a fear of losing. Therefore, competitive sports should be banned for young people. To what extent do you agree or disagree?
 
 80. **[YouPass Collect] - Government policy on food affordability and health** (ID 10114) [Discussion | Health]
-   Some people think the government should subsidise fruits and vegetables to make healthy food more affordable. Others argue that the government should tax unhealthy food . Discuss both views and give your opinion.
+   Some people think the government should subsidise fruits and vegetables to make healthy food more affordable. Others argue that the government should tax unhealthy food. Discuss both views and give your opinion.
 
 81. **[YouPass Collect] - School's purpose: citizenship versus individual development** (ID 10113) [Agree or Disagree | Society and Culture]
    Some people think the main purpose of school is to turn children into good citizens and workers, rather than to benefit them as individuals. To what extent do you agree or disagree?
@@ -260,7 +260,7 @@ Collected 2026-12-18 from youpass.vn/luyen-thi/ielts/writing (Task 2). 410 promp
    Some people think paying taxes is a big enough contribution to their society, while others think people have more responsibilities as members of society than only paying taxes. Discuss both views and give your opinion.
 
 86. **[YouPass Collect] - Breadth vs. Depth in Secondary Education** (ID 10072) [Discussion | Education]
-   Some people think that older school children should learn a wide range of subjects to acquire more knowledge, while other people believe they should learn a small number of subjects in detail. Discuss both views and give your opinion
+   Some people think that older school children should learn a wide range of subjects to acquire more knowledge, while other people believe they should learn a small number of subjects in detail. Discuss both views and give your opinion.
 
 87. **[YouPass Collect] - Road safety and the legal system** (ID 10068) [Two-Part Question | Society and Culture]
    To what extent do you agree or disagree that stricter punishments are the only way to improve road safety? And, how might traffic laws and their enforcement influence the operation of the national legal system as a whole?
@@ -302,7 +302,7 @@ Collected 2026-12-18 from youpass.vn/luyen-thi/ielts/writing (Task 2). 410 promp
    In some countries, the numbers of children aged 15 and younger are increasing dramatically. What are the current and future effects of an ever-increasing population?
 
 100. **[YouPass Collect] - Flights vs cars: comparing pollution impact** (ID 10003) [Agree or Disagree | Environment / Economics]
-   One long-distance flight consumes fuel which a car uses in several years’ time, but they cause the same amount of pollution. So some people think that we should discourage non-essential flights, such as tourist travel, rather than limit the use of cars. T
+   One long-distance flight consumes fuel which a car uses in several years’ time, but they cause the same amount of pollution. So some people think that we should discourage non-essential flights, such as tourist travel, rather than limit the use of cars. To what extent do you agree or disagree?
 
 101. **[YouPass Collect] - Local versus world history in schools** (ID 10002) [Agree or Disagree | Society and Culture / Education]
    It is more important for schoolchildren to learn about local history than world history. To what extent do you agree or disagree?
@@ -326,7 +326,7 @@ Collected 2026-12-18 from youpass.vn/luyen-thi/ielts/writing (Task 2). 410 promp
    Every day, millions of tons of food are wasted all over the world. Why do you think this is happening? And how can we solve this problem?
 
 108. **[YouPass Collect] - Digital Divide and Unequal Technology Benefits** (ID 9959) [Agree or Disagree | Science and Technology]
-   Some group of people have benefited from modern communication technology, but some people do not have benefit at all. To what extent do you agree or disagree?​
+   Some group of people have benefited from modern communication technology, but some people do not have benefit at all. To what extent do you agree or disagree?
 
 109. **[YouPass Collect] - Economic Development vs. Environmental Protection** (ID 9958) [Agree or Disagree | Environment]
    Some people argue that economic development causes serious harm to the environment, so they believe we should stop developing further in order to protect it. Do you agree or disagree?
@@ -335,7 +335,7 @@ Collected 2026-12-18 from youpass.vn/luyen-thi/ielts/writing (Task 2). 410 promp
    Space travel has been possible for some time and some people claim that space tourism could be developed in the future. Do you think it is a positive or negative development?
 
 111. **[YouPass Collect] - Funding on Public art vs. Essential services** (ID 9941) [Discussion | Society and Culture]
-   In many major cities today, governments spend public money on public art projects, such as sculptures and murals. Some people argue that this is a waste of money that should be used for essential services, while others believe public art provides importan
+   In many major cities today, governments spend public money on public art projects, such as sculptures and murals. Some people argue that this is a waste of money that should be used for essential services, while others believe public art provides important benefits. Which view do you agree with, and why?
 
 112. **[YouPass Collect] - Technology's Impact on Crime Prevention** (ID 9926) [Agree or Disagree | Government & Criminal Justice / Science and Technology]
    Crime rates are likely to fall due to advances in technology, which will make it easier to prevent and solve crimes. Do you agree or disagree?
@@ -368,7 +368,7 @@ Collected 2026-12-18 from youpass.vn/luyen-thi/ielts/writing (Task 2). 410 promp
    Many students/children find it difficult to concentrate or pay attention at school. What are the reasons? What could be done to solve this problem?
 
 122. **[YouPass Collect] - Physical activities and studying** (ID 9677) [Agree or Disagree | Health / Education]
-   Parents should encourage their children to spend less time on studying and more time on doing physical activities. To what extent do you agree or disagree with the given statement ?
+   Parents should encourage their children to spend less time on studying and more time on doing physical activities. To what extent do you agree or disagree with the given statement?
 
 123. **[YouPass Collect] - Western dresses replacing traditional clothing globally** (ID 8878) [Two-Part Question | Society and Culture | repeated]
    In many countries, people now wear western-style dresses such as suits and jeans rather than traditional clothing. Why is this? Is this a positive or negative development?
@@ -383,7 +383,7 @@ Collected 2026-12-18 from youpass.vn/luyen-thi/ielts/writing (Task 2). 410 promp
    The best way to solve the world‘s environmental problem is to increase the price of fuel. To what extent do you agree or disagree with this statement?
 
 127. **[YouPass Collect] - Transition from fossil fuels to renewable energy** (ID 8805) [Positive or Negative Development | Environment]
-   Fossil fuels, such as coal, oil and natural gas, are the main sources for many countries. However, some nations are using alternative energy such as solar power and wind power. Do you think this is a positive or negative development?​
+   Fossil fuels, such as coal, oil and natural gas, are the main sources for many countries. However, some nations are using alternative energy such as solar power and wind power. Do you think this is a positive or negative development?
 
 128. **[YouPass Collect] - Wildlife protection approaches** (ID 8804) [Discussion | Environment]
    Some people believe that all wild animals should be protected. Others say that few wild animals should be protected instead. Discuss both views and give your opinion.
@@ -410,7 +410,7 @@ Collected 2026-12-18 from youpass.vn/luyen-thi/ielts/writing (Task 2). 410 promp
    Some people say it is government’s responsibility to transport children to school, while others believe parents should transport their children to school. Discuss both views and give your opinion.
 
 136. **[YouPass Collect] - Pollution from transportation** (ID 8725) [Discussion | Environment / Travel and Transportation / Society and Culture]
-   Research has shown that the transportation of products and people are the main source of pollution worldwide. Some people believe the government should be in charge of this, while others believe it is the fault of individuals. Discuss both views and give
+   Research has shown that the transportation of products and people are the main source of pollution worldwide. Some people believe the government should be in charge of this, while others believe it is the fault of individuals. Discuss both views and give your opinion.
 
 137. **[YouPass Collect] - Most effective methods for increasing business sales** (ID 8724) [Two-Part Question | Society and Culture]
    There are different methods businesses use to increase their sales. What are the different ways companies use to increase sales? Which one is the most effective?
@@ -464,7 +464,7 @@ Collected 2026-12-18 from youpass.vn/luyen-thi/ielts/writing (Task 2). 410 promp
    Some people think watching TV is bad for children, while others think that watching TV has more beneficial effects on children. Discuss both views and give your own opinion.
 
 154. **[YouPass Collect] - Cooperation is best taught through team sports** (ID 7620) [Agree or Disagree | Education]
-   The best way to teach children to cooperate is through team sports at school. To what extent do you agree or disagree? Give reasons for your answer and include any relevant examples from your own knowledge or experience
+   The best way to teach children to cooperate is through team sports at school. To what extent do you agree or disagree? Give reasons for your answer and include any relevant examples from your own knowledge or experience.
 
 155. **[YouPass Collect] - Increased human mobility and relocation trends** (ID 7587) [Two-Part Question | Society and Culture]
    In the past, most people lived in the same place all their lives. Nowadays, more people move around and prefer to live in different places. What are the reasons for this? Is this a positive or negative development?
@@ -479,7 +479,7 @@ Collected 2026-12-18 from youpass.vn/luyen-thi/ielts/writing (Task 2). 410 promp
    Professional workers like doctors, nurses and teachers make a greater contribution to society and so should be paid more than sports and entertainment personalities. To what extent do you agree or disagree?
 
 159. **[YouPass Collect] - Technology's impact on crime rates** (ID 7582) [Discussion | Science and Technology]
-   Some people think that technology development decreases crime, while others believe it actually encourages crimes. Discuss both views and give your opinion
+   Some people think that technology development decreases crime, while others believe it actually encourages crimes. Discuss both views and give your opinion.
 
 160. **[YouPass Collect] - Rising household consumption & its impacts** (ID 7581) [Positive or Negative Development | Society and Culture]
    In many countries, people buy a wider range of household goods (for example, a television and a rice cooker) than ever before. Do you think it is a positive or negative development?
@@ -491,10 +491,10 @@ Collected 2026-12-18 from youpass.vn/luyen-thi/ielts/writing (Task 2). 410 promp
    Some people think there should be a complete ban on all forms of advertising. To what extent do you agree or disagree?
 
 163. **[YouPass Collect] - Allow or restrict the media's access to sensitive information** (ID 7572) [Discussion | Government & Criminal Justice]
-   Should governments limit journalists’ access to sensitive information or allow full media freedom? Discuss both views and give your opinion
+   Should governments limit journalists’ access to sensitive information or allow full media freedom? Discuss both views and give your opinion.
 
 164. **[YouPass Collect] - Economic & social effects of advertising** (ID 7559) [Discussion | Society and Culture]
-   Some people say advertising has positive economic effects. Others think it has negative social effects because it will make people dissatisfied with who they are and what they have. Discuss both views and give your own opinion
+   Some people say advertising has positive economic effects. Others think it has negative social effects because it will make people dissatisfied with who they are and what they have. Discuss both views and give your own opinion.
 
 165. **[YouPass Collect] - Passion or practicality when choosing a job** (ID 7558) [Discussion | Work and Careers]
    Some people believe that young people should choose the jobs that they want, but other people think they should be more realistic and think more about their future. Discuss both views and give your own opinion.
@@ -518,7 +518,7 @@ Collected 2026-12-18 from youpass.vn/luyen-thi/ielts/writing (Task 2). 410 promp
    Pollution and other environmental problems are resulting from a country's development and becoming richer. Some think this cannot be avoided. To what extent do you agree or disagree?
 
 172. **[YouPass Collect] - Government Funding for Research** (ID 5432) [Agree or Disagree | Education]
-   Some people think that financial support from government should only be provided for scientific research rather than research for less useful subjects. To what extent do you agree or disagree with the opinion?
+   Money for postgraduate research is limited. Some people, therefore, think that financial support from government should only be provided for scientific research rather than research for less useful subjects. To what extent do you agree or disagree with the opinion?
 
 173. **[YouPass Collect] - Preservation of historical artifacts** (ID 5385) [Agree or Disagree | Society and Culture]
    Historical objects should be brought back to their country of origin. To what extent do you agree or disagree?
@@ -554,7 +554,7 @@ Collected 2026-12-18 from youpass.vn/luyen-thi/ielts/writing (Task 2). 410 promp
    Today more and more people want things instantly (e.g. goods, service, news). Why is this? Is it positive or negative development?
 
 184. **[YouPass Collect] - Cultural similarity of cities** (ID 4904) [Two-Part Question / Positive or Negative Development | Society and Culture]
-   In the past, people used to travel abroad to look for many differences from their home country. Nowadays, cities throughout the world are becoming more and more similar. What are the reasons ? Do the advantages outweigh the disadvantages?
+   In the past, people used to travel abroad to look for many differences from their home country. Nowadays, cities throughout the world are becoming more and more similar. What are the reasons? Do the advantages outweigh the disadvantages?
 
 185. **[YouPass Collect] - Urban population growth** (ID 4902) [Two-Part Question | Urbanization and Housing / Society and Culture]
    Population in cities is growing rapidly. What are the effects of this? What solutions can you give to maintain a good quality of life in urban areas?
@@ -584,7 +584,7 @@ Collected 2026-12-18 from youpass.vn/luyen-thi/ielts/writing (Task 2). 410 promp
    Many nations focus on raising living standards by prioritizing economic development, but this may lead to the erosion of significant social values. Do you think the advantages of economic development outweigh the disadvantages?
 
 194. **[YouPass Collect] - The influences of globalization** (ID 4637) [Advantages and Disadvantages | Society and Culture]
-   The differences between countries are becoming less and less evident. People all over the world wear the same fashions, watch the same t.v. channels, use the same brands and have similar eating habits. Do you think that the advantages of this trend outwei
+   The differences between countries are becoming less and less evident. People all over the world wear the same fashions, watch the same t.v. channels, use the same brands and have similar eating habits. Do you think that the advantages of this trend outweigh the disadvantages?
 
 195. **[IELTS INSIGHTS OCT 26] - City planning** (ID 4636) [Advantages and Disadvantages | Society and Culture | repeated]
    In many cities, planners tend to arrange shops, schools, offices and homes in specific areas and separate them from each other. Do you think the advantages of this policy outweigh the disadvantages?
@@ -691,7 +691,7 @@ Collected 2026-12-18 from youpass.vn/luyen-thi/ielts/writing (Task 2). 410 promp
    Some people believe that what children watch on television influences their behavior. Others say that amount of time spent watching television influences their behavior. Discuss both views and give your own opinion.
 
 20. **[11/10/2025] Screen time limit vs. Reading habits for children** (ID 7556) [Agree or Disagree | Society and Culture / Education]
-   Some people say that parents should place restrictions on the hours of their children spend watching TV and playing computer games, and encourage them to spend this time reading books instead. Do you agree or disagree?​
+   Some people say that parents should place restrictions on the hours of their children spend watching TV and playing computer games, and encourage them to spend this time reading books instead. Do you agree or disagree?
 
 21. **[Forecast T9-T12/2025] - Are we just copying others?** (ID 5966) [Agree or Disagree | Society and Culture]
    The tendency of human beings to copy one another is shown in the popularity of areas such as fashion and consumer goods. To what extent do you agree or disagree?
@@ -700,7 +700,7 @@ Collected 2026-12-18 from youpass.vn/luyen-thi/ielts/writing (Task 2). 410 promp
    Some people think that the best way to be successful in life is to get a university education. Others disagree and say this is no longer true. Discuss both views and give your own opinion.
 
 23. **[12/07/2025] Air Travel Costs: Environment vs Accessibility** (ID 5530) [Discussion | Society and Culture]
-   Many people think cheap air travel should be encouraged because it gives ordinary people freedom to travel further. However, others think this leads to environmental problems, so air travel should be more expensive in order to discourage people from havin
+   Many people think cheap air travel should be encouraged because it gives ordinary people freedom to travel further. However, others think this leads to environmental problems, so air travel should be more expensive in order to discourage people from having it. Discuss both sides and give your own opinion.
 
 24. **[21/08/2025] Food Self-Sufficiency vs. International Trade** (ID 5525) [Agree or Disagree | Society and Culture]
    Countries should produce the food that their population eat and import as little as possible. To what extent do you agree or disagree?
@@ -709,7 +709,7 @@ Collected 2026-12-18 from youpass.vn/luyen-thi/ielts/writing (Task 2). 410 promp
    Many people believe that scientific research should be carried out and controlled by the governments rather than private companies. To what extent do you agree or disagree with this opinion?
 
 26. **[15/07/2025] - The Importance of Space Exploration** (ID 5519) [Discussion | Government & Criminal Justice / Science and Technology]
-   Some people think that space exploration is a waste of resources, while others think that it’s essential for mankind to continue to explore the universe in which we live. Discuss both views and give your opinion
+   Some people think that space exploration is a waste of resources, while others think that it’s essential for mankind to continue to explore the universe in which we live. Discuss both views and give your opinion.
 
 27. **[18/07/2025] - Importing foreign content** (ID 5518) [Discussion | Entertainment]
    Some believe that it is good for a country’s culture to import films and TV programmes, while others think it is better for a country to have their own films and TV programmes. Discuss both views and give your own opinion.
@@ -739,7 +739,7 @@ Collected 2026-12-18 from youpass.vn/luyen-thi/ielts/writing (Task 2). 410 promp
    Some people think that the best way to improve road safety is to increase the minimum legal age for driving a car or motor-bike. To what extent do you agree or disagree?
 
 36. **[26/03/2023] - Air travel affordability** (ID 5445) [Discussion | Environment]
-   Some believe cheap air travel should be encouraged to give ordinary people travel freedom. Others think this causes environmental problems, so flights should be more expensive to discourage travel. Discuss both views and give your opinion.
+   Many people think cheap air travel should be encouraged because it gives ordinary people freedom to travel further. However, others think this leads to environmental problems, so air travel should be more expensive in order to discourage people from having it. Discuss both views and give your own opinion.
 
 37. **[19/03/2023] - Bridging the gap between seniors and tech** (ID 5444) [Two-Part Question | Science and Technology]
    Mobile phone and the internet could have many benefits for old people. However, this age group uses technology the least. What are the benefits for old people of using mobile phones and the internet? How can we encourage them to use this new technology?
@@ -748,7 +748,7 @@ Collected 2026-12-18 from youpass.vn/luyen-thi/ielts/writing (Task 2). 410 promp
    Some people think that instead of preventing climate change, we need to find a way to live with it. To what extent do you agree or disagree?
 
 39. **[25/03/2023] - Vehicle-free cities: pros and cons** (ID 5439) [Advantages and Disadvantages | Environment / Travel and Transportation]
-   Some cities have vehicle-free days when private cars, trucks and motorcycles are banned from the city center. People are encouraged to use public transportation such as buses, taxis and the metro on vehicle-free days. To what extent do you think the advan
+   Some cities have vehicle-free days when private cars, trucks and motorcycles are banned from the city center. People are encouraged to use public transportation such as buses, taxis and the metro on vehicle-free days. To what extent do you think the advantages of this outweigh the disadvantages?
 
 40. **[04/04/2023] - The Role of Art in High School** (ID 5436) [Agree or Disagree | Entertainment / Education]
    Art classes such as painting or drawing are important for children’s development, so it should be compulsory in high school. Do you agree or disagree?
@@ -769,7 +769,7 @@ Collected 2026-12-18 from youpass.vn/luyen-thi/ielts/writing (Task 2). 410 promp
    Some people believe that they should be able to keep all the money they earn and should not have to pay tax to the state. To what extent do you agree or disagree?
 
 46. **[09/04/2023] - Funding elite athletes vs. youth sports** (ID 5424) [Agree or Disagree | Society and Culture / Education]
-   Many countries are spending a huge amount of money on supporting their competitors to take part in some worldwide competitions. Others argue that it would be better if these countries could spend money on the children to take part in sports.To what extent
+   Many countries are spending a huge amount of money on supporting their competitors to take part in some worldwide competitions. Others argue that it would be better if these countries could spend money on the children to take part in sports. To what extent do you agree or disagree?
 
 47. **[07/05/2023] - Power of scientists and politicians** (ID 5401) [Discussion | Government & Criminal Justice / Society and Culture]
    Some people believe that scientists have more influence over the world whereas others argue that politicians have more influence over the world. Discuss both the views and give your opinion?
@@ -781,10 +781,10 @@ Collected 2026-12-18 from youpass.vn/luyen-thi/ielts/writing (Task 2). 410 promp
    Some believe that younger family members should be legally responsible for supporting older family members when they become physically, mentally and financially unable to look after themselves. To what extent do you agree or disagree?
 
 50. **[20/04/2023] - Out-of-Town Stores: Gains and Losses** (ID 5395) [Advantages and Disadvantages | Urbanization and Housing / Society and Culture]
-   In some countries, small town-centre shops are going out of business because people tend to drive to large out-of-town stores. As a result, people without cars have limited access to out-of town stores, and it may result in an increase in the use of cars.
+   In some countries, small town-centre shops are going out of business because people tend to drive to large out-of-town stores. As a result, people without cars have limited access to out-of town stores, and it may result in an increase in the use of cars. Do you think the disadvantages of this change outweigh its advantages?
 
 51. **[03/05/2023] - Elite Competitions and the Future of Youth Sports** (ID 5394) [Agree or Disagree | Society and Culture / Entertainment / Other Topics]
-   Many countries are spending a huge amount of money on supporting their competitors to take part in some worldwide competitions. Others argue that it would be better if these countries could spend money on their children to take part in sports. To what ext
+   Many countries are spending a huge amount of money on supporting their competitors to take part in some worldwide competitions. Others argue that it would be better if these countries could spend money on their children to take part in sports. To what extent do you agree or disagree?
 
 52. **[14/05/2023] - Coping with climate change** (ID 5392) [Agree or Disagree | Environment | repeated]
    Some people think that instead of preventing climate change, we need to find a way to live with it. To what extent do you agree or disagree?
@@ -931,7 +931,7 @@ Collected 2026-12-18 from youpass.vn/luyen-thi/ielts/writing (Task 2). 410 promp
    Some countries have introduced a law to limit working hours for employees. Why is this law introduced? Do you think it is a positive or a negative development?
 
 100. **[09/05/2025] Should government support only be provided for scientific research?** (ID 4719) [Agree or Disagree | Society and Culture]
-   [09/05/2025] Should government support only be provided for scientific research?
+   Money offered for post graduate research is limited; as a consequence, some people argue that financial support from the government should only be provided for scientific research rather than research for less useful subjects. Do you agree or disagree?
 
 101. **[26/10/2024] Rapid population growth** (ID 4716) [Two-Part Question | Urbanization and Housing]
    The population of many cities is growing rapidly. What are the effects on people living in these cities? What can be done to maintain the quality of life of people?
@@ -970,7 +970,7 @@ Collected 2026-12-18 from youpass.vn/luyen-thi/ielts/writing (Task 2). 410 promp
    Some people believe that a lot of scientific research today is a waste of time and money. To what extent do you agree or disagree?
 
 113. **[10/10/2024] Economic growth: against poverty or at the expense of the environment?** (ID 4658) [Discussion | Environment / Economics]
-   [10/10/2024] Economic growth: against poverty or at the expense of the environment?
+   Some people say economic growth is the only way to end world poverty and hunger, while others say economic growth is damaging the environment and must stop. Discuss both views and give your own opinion.
 
 114. **[03/11/2024] Solo living: positive or negative?** (ID 4657) [Positive or Negative Development | Society and Culture]
    In some countries, many more people are choosing to live alone nowadays than in the past. Do you think this is a positive or negative development?
@@ -988,7 +988,7 @@ Collected 2026-12-18 from youpass.vn/luyen-thi/ielts/writing (Task 2). 410 promp
    Some people believe that studying at university or college is the best route to a successful career, while others believe that it is better to get a job straight after school. Discuss both these views and give your own opinion.
 
 119. **[14/01/2025] Should new teachers and doctors be required to work in rural areas?** (ID 4121) [Discussion | Work and Careers / Society and Culture]
-   In many countries, good schools and medical facilities are available only in cities. Some people think new teachers and doctors should be required to work in rural areas for a few years, but others think everyone should be free to choose where they work.
+   In many countries, good schools and medical facilities are available only in cities. Some people think new teachers and doctors should be required to work in rural areas for a few years, but others think everyone should be free to choose where they work. Discuss both views and give your opinion.
 
 120. **[Actual Test] - Women in Police and Military Forces** (ID 4120) [Discussion | Government & Criminal Justice]
    Some people believe that women should play an equal role as men in a country’s police force or military force, such as the army, while others think women are not suitable for these kinds of jobs. Discuss both views and give your opinion.
@@ -1000,7 +1000,7 @@ Collected 2026-12-18 from youpass.vn/luyen-thi/ielts/writing (Task 2). 410 promp
    Newspapers play a significant role in shaping public opinions and beliefs. Is this a positive or negative development?
 
 123. **[07/11/2024] Junk food impacts** (ID 4113) [Discussion | Health]
-   Experts agree that eating too much junk food negatively impacts health. While some believe education can address this problem, others doubt its effectiveness. Discuss both views and give your own opinions
+   Experts agree that eating too much junk food negatively impacts health. While some believe education can address this problem, others doubt its effectiveness. Discuss both views and give your own opinions.
 
 124. **[23/11/2024] Reduced crime rates thanks to technology** (ID 4112) [Agree or Disagree | Government & Criminal Justice]
    Crime rates are likely to decrease as advancements in technology make it easier to prevent and solve crimes. To what degree do you agree or disagree?
@@ -1054,7 +1054,7 @@ Collected 2026-12-18 from youpass.vn/luyen-thi/ielts/writing (Task 2). 410 promp
    In some cities, public parks and open spaces are changed into gardens where local residents can grow their own fruit and vegetables. Do you think the benefits outweigh the disadvantages?
 
 141. **[13/2/2025] Should unhealthy foods be banned?** (ID 3509) [Agree or Disagree | Health]
-   Some people think that shops should not be allowed to sell any food or drink that has scientifically been proven to have bad effects on people’s health. To what extent do you agree or disagree？
+   Some people think that shops should not be allowed to sell any food or drink that has scientifically been proven to have bad effects on people’s health. To what extent do you agree or disagree?
 
 142. **[8/2/2025] Packaging reduction: corporate or consumer responsibility?** (ID 3508) [Discussion | Society and Culture]
    Some people feel that manufacturers and supermarkets have the responsibility to reduce the amount of packaging of goods. Others argue that customers should avoid buying goods with a lot of packaging. Discuss both views and give your opinion.
@@ -1099,7 +1099,7 @@ Collected 2026-12-18 from youpass.vn/luyen-thi/ielts/writing (Task 2). 410 promp
    Everyone should stay at school until 18. To what extent do you agree or disagree?
 
 156. **The perfect society** (ID 2180) [Two-Part Question | Society and Culture]
-   Throughout history, people have dreamed of living in a perfect society, but they have not agreed on what an ideal society would be like. What do you think is the most important element of a perfect society in the modern world? How can we work towards...
+   Throughout history, people have dreamed of living in a perfect society, but they have not agreed on what an ideal society would be like. What do you think is the most important element of a perfect society in the modern world? How can we work towards achieving an ideal society?
 
 157. **Corporate sponsorship of sports events** (ID 2179) [Agree or Disagree | Society and Culture]
    Large companies use sports events to promote their products. Some people think it has negative impacts on sports. To what extent do you agree or disagree?
@@ -1182,13 +1182,13 @@ Collected 2026-12-18 from youpass.vn/luyen-thi/ielts/writing (Task 2). 410 promp
    Rich countries often give money to poorer countries, but it does not solve poverty. Therefore, developed countries should give other types of help to poor countries rather than financial aid. To what extent do you agree or disagree?
 
 12. **[Forecast T9-T12/2025] - Learning methods for practical skills** (ID 5485) [Discussion | Education]
-   Some people think that adults should learn practical skills by themselves, while others believe that learning from a teacher in a classroom is better. Discuss both views and give your own opinion
+   Some people think that adults should learn practical skills by themselves, while others believe that learning from a teacher in a classroom is better. Discuss both views and give your own opinion.
 
 13. **[Forecast T9-T12/2025] - Career and residence shifts as a new normal** (ID 5484) [Positive or Negative Development | Work and Careers]
    An increasing number of people today change their career and place of residence several times during their lives. Is this a positive or negative development?
 
 14. **[Forecast T9-T12/2025] Robots performing tasks at home and work** (ID 3341) [Positive or Negative Development | Science and Technology]
-   Today, there are many tasks at home or work that have been done by robots. Is this a positive or negative development？
+   Today, there are many tasks at home or work that have been done by robots. Is this a positive or negative development?
 
 ## IELTS Insights (16)
 
@@ -1223,7 +1223,7 @@ Collected 2026-12-18 from youpass.vn/luyen-thi/ielts/writing (Task 2). 410 promp
    Group or team activities can teach more important skills for life than those activities which are done alone. To what extent do you agree or disagree?
 
 11. **[IELTS INSIGHTS] - Subject-specific or Mixed-ability?** (ID 6132) [Discussion | Education]
-   Some people think that schools should select students according to their academic abilities, while others believe that it is better to have students with different abilities studying together. Discuss both views and state your own opinion
+   Some people think that schools should select students according to their academic abilities, while others believe that it is better to have students with different abilities studying together. Discuss both views and state your own opinion.
 
 12. **[IELTS INSIGHTS] - Responsible tourists** (ID 6131) [Agree or Disagree | Society and Culture]
    In recent years, “responsible tourists” have paid attention to preserving both culture and environment of the places they visit. However, some people say that it is impossible to be a “responsible tourist”. To what extent do you agree or disagree?

@@ -1,4 +1,4 @@
-// "Choose from the prompt bank" (Task 2): 331 IELTS Writing Task 2 prompts, narrowed by topic,
+// "Choose from the prompt bank" (Task 2): 654 IELTS Writing Task 2 prompts, narrowed by topic,
 // question type and a search box. Picking one fills in the prompt, essay type and topic.
 // Same bank and behaviour as IELTS Harper Portal's "Write my own essay".
 import { ESSAY_TYPE_FOR, harperTopicFor } from '../../shared/promptMatch';

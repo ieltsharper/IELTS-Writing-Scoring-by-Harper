@@ -7,6 +7,7 @@
   "essay_type": "Agree or Disagree",
   "topic": "Government & Criminal Justice",
   "date_created": "2026-12-07",
+  "text_from": "title",
   "repeated": ""
  },
  {
@@ -17,6 +18,7 @@
   "essay_type": "Causes, Problems and Solutions",
   "topic": "Work and Careers",
   "date_created": "2026-10-27",
+  "text_from": "title",
   "repeated": ""
  },
  {
@@ -27,6 +29,7 @@
   "essay_type": "Discussion",
   "topic": "Education",
   "date_created": "2026-08-08",
+  "text_from": "title",
   "repeated": ""
  },
  {
@@ -37,6 +40,7 @@
   "essay_type": "Agree or Disagree",
   "topic": "Society and Culture",
   "date_created": "2026-07-12",
+  "text_from": "title",
   "repeated": ""
  },
  {
@@ -47,6 +51,7 @@
   "essay_type": "Causes, Problems and Solutions",
   "topic": "Travel and Transportation",
   "date_created": "2026-07-10",
+  "text_from": "title",
   "repeated": ""
  },
  {
@@ -57,6 +62,7 @@
   "essay_type": "Advantages and Disadvantages",
   "topic": "Education",
   "date_created": "2026-07-06",
+  "text_from": "title",
   "repeated": ""
  },
  {
@@ -67,6 +73,7 @@
   "essay_type": "Discussion",
   "topic": "Society and Culture",
   "date_created": "2026-06-21",
+  "text_from": "title",
   "repeated": ""
  },
  {
@@ -77,6 +84,7 @@
   "essay_type": "Causes, Problems and Solutions",
   "topic": "Society and Culture",
   "date_created": "2026-06-20",
+  "text_from": "title",
   "repeated": ""
  },
  {
@@ -87,6 +95,7 @@
   "essay_type": "Discussion",
   "topic": "Society and Culture",
   "date_created": "2026-06-13",
+  "text_from": "title",
   "repeated": ""
  },
  {
@@ -97,6 +106,7 @@
   "essay_type": "Agree or Disagree",
   "topic": "Travel and Transportation / Government & Criminal Justice",
   "date_created": "2026-06-13",
+  "text_from": "title",
   "repeated": ""
  },
  {
@@ -107,16 +117,18 @@
   "essay_type": "Causes, Problems and Solutions",
   "topic": "Environment",
   "date_created": "2026-06-13",
+  "text_from": "title",
   "repeated": ""
  },
  {
   "source": "YouPass Collect đề thi",
   "quiz_id": 10866,
   "quiz_title": "[YouPass Collect] - Modern World: Dependence vs. Independence",
-  "prompt": "Some people believe that in the modern world individuals are becoming dependent on each other. Others believe that they are becoming more independent. Discuss both views and give your opinions",
+  "prompt": "Some people believe that in the modern world individuals are becoming dependent on each other. Others believe that they are becoming more independent. Discuss both views and give your opinions.",
   "essay_type": "Discussion",
   "topic": "Society and Culture",
   "date_created": "2026-06-11",
+  "text_from": "title",
   "repeated": ""
  },
  {
@@ -127,16 +139,18 @@
   "essay_type": "Discussion",
   "topic": "Work and Careers",
   "date_created": "2026-06-06",
+  "text_from": "title",
   "repeated": ""
  },
  {
   "source": "YouPass Collect đề thi",
   "quiz_id": 10853,
   "quiz_title": "[YouPass Collect] - Government-Funded vs. Self-Funding in Education",
-  "prompt": "Some people believe that the government should provide free education at all levels, while others argue that students should pay for their university education. Discuss both views and give your own opinion",
+  "prompt": "Some people believe that the government should provide free education at all levels, while others argue that students should pay for their university education. Discuss both views and give your own opinion.",
   "essay_type": "Discussion",
   "topic": "Education",
   "date_created": "2026-06-06",
+  "text_from": "title",
   "repeated": ""
  },
  {
@@ -147,6 +161,7 @@
   "essay_type": "Agree or Disagree",
   "topic": "Society and Culture",
   "date_created": "2026-06-02",
+  "text_from": "title",
   "repeated": ""
  },
  {
@@ -157,6 +172,7 @@
   "essay_type": "Agree or Disagree",
   "topic": "Education",
   "date_created": "2026-06-02",
+  "text_from": "title",
   "repeated": ""
  },
  {
@@ -167,6 +183,7 @@
   "essay_type": "Discussion",
   "topic": "Education",
   "date_created": "2026-05-31",
+  "text_from": "title",
   "repeated": ""
  },
  {
@@ -177,6 +194,7 @@
   "essay_type": "Two-Part Question",
   "topic": "Society and Culture",
   "date_created": "2026-05-30",
+  "text_from": "title",
   "repeated": ""
  },
  {
@@ -187,6 +205,7 @@
   "essay_type": "Agree or Disagree",
   "topic": "Work and Careers / Society and Culture",
   "date_created": "2026-05-17",
+  "text_from": "title",
   "repeated": ""
  },
  {
@@ -197,6 +216,7 @@
   "essay_type": "Agree or Disagree",
   "topic": "Work and Careers / Society and Culture",
   "date_created": "2026-05-17",
+  "text_from": "title",
   "repeated": ""
  },
  {
@@ -207,6 +227,7 @@
   "essay_type": "Discussion",
   "topic": "Education",
   "date_created": "2026-05-17",
+  "text_from": "title",
   "repeated": ""
  },
  {
@@ -217,6 +238,7 @@
   "essay_type": "Two-Part Question",
   "topic": "Education",
   "date_created": "2026-05-17",
+  "text_from": "title",
   "repeated": ""
  },
  {
@@ -227,6 +249,7 @@
   "essay_type": "Positive or Negative Development",
   "topic": "Society and Culture",
   "date_created": "2026-04-22",
+  "text_from": "title",
   "repeated": ""
  },
  {
@@ -237,6 +260,7 @@
   "essay_type": "Agree or Disagree",
   "topic": "Society and Culture",
   "date_created": "2026-04-22",
+  "text_from": "title",
   "repeated": ""
  },
  {
@@ -247,6 +271,7 @@
   "essay_type": "Agree or Disagree",
   "topic": "Society and Culture",
   "date_created": "2026-04-17",
+  "text_from": "title",
   "repeated": ""
  },
  {
@@ -257,6 +282,7 @@
   "essay_type": "Positive or Negative Development",
   "topic": "Society and Culture",
   "date_created": "2026-04-17",
+  "text_from": "title",
   "repeated": ""
  },
  {
@@ -267,6 +293,7 @@
   "essay_type": "Discussion",
   "topic": "Environment / Economics",
   "date_created": "2026-04-15",
+  "text_from": "title",
   "repeated": ""
  },
  {
@@ -277,6 +304,7 @@
   "essay_type": "Causes, Problems and Solutions",
   "topic": "Society and Culture",
   "date_created": "2026-04-15",
+  "text_from": "title",
   "repeated": ""
  },
  {
@@ -287,6 +315,7 @@
   "essay_type": "Agree or Disagree",
   "topic": "Society and Culture",
   "date_created": "2026-04-15",
+  "text_from": "title",
   "repeated": ""
  },
  {
@@ -297,6 +326,7 @@
   "essay_type": "Discussion",
   "topic": "Government & Criminal Justice",
   "date_created": "2026-04-15",
+  "text_from": "title",
   "repeated": ""
  },
  {
@@ -307,6 +337,7 @@
   "essay_type": "Discussion",
   "topic": "Society and Culture",
   "date_created": "2026-04-10",
+  "text_from": "title",
   "repeated": ""
  },
  {
@@ -317,6 +348,7 @@
   "essay_type": "Discussion",
   "topic": "Science and Technology",
   "date_created": "2026-04-10",
+  "text_from": "title",
   "repeated": ""
  },
  {
@@ -327,6 +359,7 @@
   "essay_type": "Discussion",
   "topic": "Society and Culture",
   "date_created": "2026-04-10",
+  "text_from": "title",
   "repeated": ""
  },
  {
@@ -337,6 +370,7 @@
   "essay_type": "Causes, Problems and Solutions",
   "topic": "Society and Culture",
   "date_created": "2026-04-10",
+  "text_from": "title",
   "repeated": ""
  },
  {
@@ -347,6 +381,7 @@
   "essay_type": "Agree or Disagree",
   "topic": "Society and Culture",
   "date_created": "2026-04-08",
+  "text_from": "title",
   "repeated": ""
  },
  {
@@ -357,6 +392,7 @@
   "essay_type": "Agree or Disagree",
   "topic": "Society and Culture",
   "date_created": "2026-04-08",
+  "text_from": "title",
   "repeated": ""
  },
  {
@@ -367,6 +403,7 @@
   "essay_type": "Agree or Disagree",
   "topic": "Government & Criminal Justice",
   "date_created": "2026-04-06",
+  "text_from": "title",
   "repeated": ""
  },
  {
@@ -377,6 +414,7 @@
   "essay_type": "Two-Part Question",
   "topic": "Society and Culture",
   "date_created": "2026-04-06",
+  "text_from": "title",
   "repeated": ""
  },
  {
@@ -387,6 +425,7 @@
   "essay_type": "Discussion",
   "topic": "Economics / Society and Culture",
   "date_created": "2026-04-05",
+  "text_from": "title",
   "repeated": ""
  },
  {
@@ -397,6 +436,7 @@
   "essay_type": "Discussion",
   "topic": "Environment / Economics",
   "date_created": "2026-04-05",
+  "text_from": "title",
   "repeated": ""
  },
  {
@@ -407,6 +447,7 @@
   "essay_type": "Advantages and Disadvantages",
   "topic": "Society and Culture",
   "date_created": "2026-04-05",
+  "text_from": "title",
   "repeated": ""
  },
  {
@@ -417,6 +458,7 @@
   "essay_type": "Causes, Problems and Solutions",
   "topic": "Society and Culture",
   "date_created": "2026-04-05",
+  "text_from": "title",
   "repeated": ""
  },
  {
@@ -427,6 +469,7 @@
   "essay_type": "Agree or Disagree",
   "topic": "Economics",
   "date_created": "2026-03-24",
+  "text_from": "title",
   "repeated": ""
  },
  {
@@ -437,6 +480,7 @@
   "essay_type": "Positive or Negative Development",
   "topic": "Education",
   "date_created": "2026-03-24",
+  "text_from": "title",
   "repeated": ""
  },
  {
@@ -447,6 +491,7 @@
   "essay_type": "Agree or Disagree",
   "topic": "Urbanization and Housing / Society and Culture",
   "date_created": "2026-03-23",
+  "text_from": "title",
   "repeated": ""
  },
  {
@@ -457,6 +502,7 @@
   "essay_type": "Agree or Disagree",
   "topic": "Science and Technology",
   "date_created": "2026-03-23",
+  "text_from": "title",
   "repeated": ""
  },
  {
@@ -467,6 +513,7 @@
   "essay_type": "Discussion",
   "topic": "Science and Technology",
   "date_created": "2026-03-23",
+  "text_from": "title",
   "repeated": ""
  },
  {
@@ -477,6 +524,7 @@
   "essay_type": "Causes, Problems and Solutions",
   "topic": "Government & Criminal Justice",
   "date_created": "2026-03-23",
+  "text_from": "title",
   "repeated": ""
  },
  {
@@ -487,6 +535,7 @@
   "essay_type": "Advantages and Disadvantages",
   "topic": "Education",
   "date_created": "2026-03-20",
+  "text_from": "title",
   "repeated": ""
  },
  {
@@ -497,6 +546,7 @@
   "essay_type": "Agree or Disagree",
   "topic": "Society and Culture",
   "date_created": "2026-03-20",
+  "text_from": "title",
   "repeated": ""
  },
  {
@@ -507,6 +557,7 @@
   "essay_type": "Agree or Disagree",
   "topic": "Education",
   "date_created": "2026-03-15",
+  "text_from": "title",
   "repeated": ""
  },
  {
@@ -517,6 +568,7 @@
   "essay_type": "Discussion",
   "topic": "Work and Careers / Society and Culture",
   "date_created": "2026-03-15",
+  "text_from": "title",
   "repeated": ""
  },
  {
@@ -527,6 +579,7 @@
   "essay_type": "Agree or Disagree",
   "topic": "Society and Culture / Entertainment",
   "date_created": "2026-03-15",
+  "text_from": "title",
   "repeated": ""
  },
  {
@@ -537,6 +590,7 @@
   "essay_type": "Causes, Problems and Solutions",
   "topic": "Environment / Society and Culture",
   "date_created": "2026-03-10",
+  "text_from": "title",
   "repeated": ""
  },
  {
@@ -547,6 +601,7 @@
   "essay_type": "Agree or Disagree",
   "topic": "Work and Careers",
   "date_created": "2026-03-10",
+  "text_from": "title",
   "repeated": ""
  },
  {
@@ -557,6 +612,7 @@
   "essay_type": "Agree or Disagree",
   "topic": "Society and Culture",
   "date_created": "2026-03-09",
+  "text_from": "title",
   "repeated": ""
  },
  {
@@ -567,6 +623,7 @@
   "essay_type": "Discussion",
   "topic": "Society and Culture",
   "date_created": "2026-03-08",
+  "text_from": "title",
   "repeated": ""
  },
  {
@@ -577,6 +634,7 @@
   "essay_type": "Discussion",
   "topic": "Society and Culture",
   "date_created": "2026-03-08",
+  "text_from": "title",
   "repeated": ""
  },
  {
@@ -587,6 +645,7 @@
   "essay_type": "Discussion",
   "topic": "Society and Culture",
   "date_created": "2026-03-08",
+  "text_from": "title",
   "repeated": ""
  },
  {
@@ -597,6 +656,7 @@
   "essay_type": "Agree or Disagree",
   "topic": "Government & Criminal Justice",
   "date_created": "2026-03-08",
+  "text_from": "title",
   "repeated": "yes"
  },
  {
@@ -607,6 +667,7 @@
   "essay_type": "Agree or Disagree",
   "topic": "Society and Culture",
   "date_created": "2026-03-07",
+  "text_from": "title",
   "repeated": ""
  },
  {
@@ -617,6 +678,7 @@
   "essay_type": "Discussion",
   "topic": "Society and Culture",
   "date_created": "2026-03-07",
+  "text_from": "title",
   "repeated": ""
  },
  {
@@ -627,6 +689,7 @@
   "essay_type": "Agree or Disagree",
   "topic": "Environment",
   "date_created": "2026-03-07",
+  "text_from": "title",
   "repeated": ""
  },
  {
@@ -637,6 +700,7 @@
   "essay_type": "Causes, Problems and Solutions",
   "topic": "Society and Culture",
   "date_created": "2026-03-05",
+  "text_from": "title",
   "repeated": ""
  },
  {
@@ -647,6 +711,7 @@
   "essay_type": "Agree or Disagree",
   "topic": "Society and Culture",
   "date_created": "2026-03-04",
+  "text_from": "title",
   "repeated": ""
  },
  {
@@ -657,6 +722,7 @@
   "essay_type": "Agree or Disagree",
   "topic": "Society and Culture",
   "date_created": "2026-03-04",
+  "text_from": "title",
   "repeated": ""
  },
  {
@@ -667,6 +733,7 @@
   "essay_type": "Advantages and Disadvantages",
   "topic": "Economics",
   "date_created": "2026-03-04",
+  "text_from": "title",
   "repeated": ""
  },
  {
@@ -677,6 +744,7 @@
   "essay_type": "Two-Part Question",
   "topic": "Society and Culture",
   "date_created": "2026-03-02",
+  "text_from": "title",
   "repeated": ""
  },
  {
@@ -687,6 +755,7 @@
   "essay_type": "Causes, Problems and Solutions",
   "topic": "Education",
   "date_created": "2026-03-02",
+  "text_from": "title",
   "repeated": ""
  },
  {
@@ -697,16 +766,18 @@
   "essay_type": "Causes, Problems and Solutions",
   "topic": "Society and Culture",
   "date_created": "2026-03-01",
+  "text_from": "title",
   "repeated": ""
  },
  {
   "source": "YouPass Collect đề thi",
   "quiz_id": 10196,
   "quiz_title": "[YouPass Collect] - Schools vs Parents: Responsibility for Children's Eating Habits",
-  "prompt": "Some people state that schools should have a social responsibility to encourage children not to eat junk food. Others believe that parents should take responsibility for their children's eating habits. Discuss both views and state your opinion",
+  "prompt": "Some people state that schools should have a social responsibility to encourage children not to eat junk food. Others believe that parents should take responsibility for their children's eating habits. Discuss both views and state your opinion.",
   "essay_type": "Discussion",
   "topic": "Health",
   "date_created": "2026-03-01",
+  "text_from": "title",
   "repeated": ""
  },
  {
@@ -717,6 +788,7 @@
   "essay_type": "Causes, Problems and Solutions",
   "topic": "Environment",
   "date_created": "2026-02-28",
+  "text_from": "title",
   "repeated": ""
  },
  {
@@ -727,6 +799,7 @@
   "essay_type": "Agree or Disagree",
   "topic": "Education",
   "date_created": "2026-02-28",
+  "text_from": "title",
   "repeated": ""
  },
  {
@@ -737,6 +810,7 @@
   "essay_type": "Causes, Problems and Solutions",
   "topic": "Society and Culture",
   "date_created": "2026-02-27",
+  "text_from": "title",
   "repeated": ""
  },
  {
@@ -747,6 +821,7 @@
   "essay_type": "Agree or Disagree",
   "topic": "Society and Culture",
   "date_created": "2026-02-27",
+  "text_from": "title",
   "repeated": ""
  },
  {
@@ -757,6 +832,7 @@
   "essay_type": "Positive or Negative Development",
   "topic": "Society and Culture",
   "date_created": "2026-02-27",
+  "text_from": "title",
   "repeated": ""
  },
  {
@@ -767,6 +843,7 @@
   "essay_type": "Causes, Problems and Solutions",
   "topic": "Society and Culture",
   "date_created": "2026-02-27",
+  "text_from": "title",
   "repeated": ""
  },
  {
@@ -777,6 +854,7 @@
   "essay_type": "Agree or Disagree",
   "topic": "Environment",
   "date_created": "2026-02-25",
+  "text_from": "title",
   "repeated": ""
  },
  {
@@ -787,16 +865,18 @@
   "essay_type": "Agree or Disagree",
   "topic": "Society and Culture",
   "date_created": "2026-02-25",
+  "text_from": "title",
   "repeated": ""
  },
  {
   "source": "YouPass Collect đề thi",
   "quiz_id": 10114,
   "quiz_title": "[YouPass Collect] - Government policy on food affordability and health",
-  "prompt": "Some people think the government should subsidise fruits and vegetables to make healthy food more affordable. Others argue that the government should tax unhealthy food . Discuss both views and give your opinion.",
+  "prompt": "Some people think the government should subsidise fruits and vegetables to make healthy food more affordable. Others argue that the government should tax unhealthy food. Discuss both views and give your opinion.",
   "essay_type": "Discussion",
   "topic": "Health",
   "date_created": "2026-02-21",
+  "text_from": "title",
   "repeated": ""
  },
  {
@@ -807,6 +887,7 @@
   "essay_type": "Agree or Disagree",
   "topic": "Society and Culture",
   "date_created": "2026-02-20",
+  "text_from": "title",
   "repeated": ""
  },
  {
@@ -817,6 +898,7 @@
   "essay_type": "Agree or Disagree",
   "topic": "Society and Culture",
   "date_created": "2026-02-16",
+  "text_from": "title",
   "repeated": ""
  },
  {
@@ -827,6 +909,7 @@
   "essay_type": "Positive or Negative Development",
   "topic": "Society and Culture",
   "date_created": "2026-02-16",
+  "text_from": "title",
   "repeated": ""
  },
  {
@@ -837,6 +920,7 @@
   "essay_type": "Discussion",
   "topic": "Education",
   "date_created": "2026-02-16",
+  "text_from": "title",
   "repeated": ""
  },
  {
@@ -847,16 +931,18 @@
   "essay_type": "Discussion",
   "topic": "Government & Criminal Justice",
   "date_created": "2026-02-15",
+  "text_from": "title",
   "repeated": "yes"
  },
  {
   "source": "YouPass Collect đề thi",
   "quiz_id": 10072,
   "quiz_title": "[YouPass Collect] - Breadth vs. Depth in Secondary Education",
-  "prompt": "Some people think that older school children should learn a wide range of subjects to acquire more knowledge, while other people believe they should learn a small number of subjects in detail. Discuss both views and give your opinion",
+  "prompt": "Some people think that older school children should learn a wide range of subjects to acquire more knowledge, while other people believe they should learn a small number of subjects in detail. Discuss both views and give your opinion.",
   "essay_type": "Discussion",
   "topic": "Education",
   "date_created": "2026-02-15",
+  "text_from": "title",
   "repeated": ""
  },
  {
@@ -867,6 +953,7 @@
   "essay_type": "Two-Part Question",
   "topic": "Society and Culture",
   "date_created": "2026-02-14",
+  "text_from": "title",
   "repeated": ""
  },
  {
@@ -877,6 +964,7 @@
   "essay_type": "Discussion",
   "topic": "Education",
   "date_created": "2026-02-14",
+  "text_from": "title",
   "repeated": ""
  },
  {
@@ -887,6 +975,7 @@
   "essay_type": "Discussion",
   "topic": "Economics",
   "date_created": "2026-02-13",
+  "text_from": "title",
   "repeated": ""
  },
  {
@@ -897,6 +986,7 @@
   "essay_type": "Positive or Negative Development",
   "topic": "Travel and Transportation",
   "date_created": "2026-02-08",
+  "text_from": "title",
   "repeated": ""
  },
  {
@@ -907,6 +997,7 @@
   "essay_type": "Two-Part Question",
   "topic": "Society and Culture",
   "date_created": "2026-02-08",
+  "text_from": "title",
   "repeated": ""
  },
  {
@@ -917,6 +1008,7 @@
   "essay_type": "Positive or Negative Development",
   "topic": "Economics",
   "date_created": "2026-02-08",
+  "text_from": "title",
   "repeated": ""
  },
  {
@@ -927,6 +1019,7 @@
   "essay_type": "Agree or Disagree",
   "topic": "Society and Culture",
   "date_created": "2026-02-07",
+  "text_from": "title",
   "repeated": ""
  },
  {
@@ -937,6 +1030,7 @@
   "essay_type": "Causes, Problems and Solutions",
   "topic": "Society and Culture",
   "date_created": "2026-02-03",
+  "text_from": "title",
   "repeated": ""
  },
  {
@@ -947,6 +1041,7 @@
   "essay_type": "Discussion",
   "topic": "Society and Culture",
   "date_created": "2026-02-03",
+  "text_from": "title",
   "repeated": ""
  },
  {
@@ -957,6 +1052,7 @@
   "essay_type": "Agree or Disagree",
   "topic": "Science and Technology",
   "date_created": "2026-02-01",
+  "text_from": "title",
   "repeated": ""
  },
  {
@@ -967,6 +1063,7 @@
   "essay_type": "Causes, Problems and Solutions",
   "topic": "Environment",
   "date_created": "2026-02-01",
+  "text_from": "title",
   "repeated": ""
  },
  {
@@ -977,6 +1074,7 @@
   "essay_type": "Advantages and Disadvantages",
   "topic": "Environment",
   "date_created": "2026-01-31",
+  "text_from": "title",
   "repeated": ""
  },
  {
@@ -987,16 +1085,18 @@
   "essay_type": "Two-Part Question",
   "topic": "Society and Culture",
   "date_created": "2026-01-31",
+  "text_from": "title",
   "repeated": ""
  },
  {
   "source": "YouPass Collect đề thi",
   "quiz_id": 10003,
   "quiz_title": "[YouPass Collect] - Flights vs cars: comparing pollution impact",
-  "prompt": "One long-distance flight consumes fuel which a car uses in several years’ time, but they cause the same amount of pollution. So some people think that we should discourage non-essential flights, such as tourist travel, rather than limit the use of cars. T",
+  "prompt": "One long-distance flight consumes fuel which a car uses in several years’ time, but they cause the same amount of pollution. So some people think that we should discourage non-essential flights, such as tourist travel, rather than limit the use of cars. To what extent do you agree or disagree?",
   "essay_type": "Agree or Disagree",
   "topic": "Environment / Economics",
   "date_created": "2026-01-28",
+  "text_from": "content_writing (title was cut at 255 characters)",
   "repeated": ""
  },
  {
@@ -1007,6 +1107,7 @@
   "essay_type": "Agree or Disagree",
   "topic": "Society and Culture / Education",
   "date_created": "2026-01-28",
+  "text_from": "title",
   "repeated": ""
  },
  {
@@ -1017,6 +1118,7 @@
   "essay_type": "Discussion",
   "topic": "Environment / Economics",
   "date_created": "2026-01-27",
+  "text_from": "title",
   "repeated": ""
  },
  {
@@ -1027,6 +1129,7 @@
   "essay_type": "Agree or Disagree",
   "topic": "Education",
   "date_created": "2026-01-26",
+  "text_from": "title",
   "repeated": ""
  },
  {
@@ -1037,6 +1140,7 @@
   "essay_type": "Agree or Disagree",
   "topic": "Education",
   "date_created": "2026-01-21",
+  "text_from": "title",
   "repeated": ""
  },
  {
@@ -1047,6 +1151,7 @@
   "essay_type": "Agree or Disagree",
   "topic": "Education",
   "date_created": "2026-01-21",
+  "text_from": "title",
   "repeated": "yes"
  },
  {
@@ -1057,6 +1162,7 @@
   "essay_type": "Discussion",
   "topic": "Society and Culture",
   "date_created": "2026-01-20",
+  "text_from": "title",
   "repeated": ""
  },
  {
@@ -1067,16 +1173,18 @@
   "essay_type": "Causes, Problems and Solutions",
   "topic": "Environment",
   "date_created": "2026-01-20",
+  "text_from": "title",
   "repeated": ""
  },
  {
   "source": "YouPass Collect đề thi",
   "quiz_id": 9959,
   "quiz_title": "[YouPass Collect] - Digital Divide and Unequal Technology Benefits",
-  "prompt": "Some group of people have benefited from modern communication technology, but some people do not have benefit at all. To what extent do you agree or disagree?​",
+  "prompt": "Some group of people have benefited from modern communication technology, but some people do not have benefit at all. To what extent do you agree or disagree?",
   "essay_type": "Agree or Disagree",
   "topic": "Science and Technology",
   "date_created": "2026-01-18",
+  "text_from": "title",
   "repeated": ""
  },
  {
@@ -1087,6 +1195,7 @@
   "essay_type": "Agree or Disagree",
   "topic": "Environment",
   "date_created": "2026-01-18",
+  "text_from": "title",
   "repeated": ""
  },
  {
@@ -1097,16 +1206,18 @@
   "essay_type": "Positive or Negative Development",
   "topic": "Science and Technology",
   "date_created": "2026-01-16",
+  "text_from": "title",
   "repeated": ""
  },
  {
   "source": "YouPass Collect đề thi",
   "quiz_id": 9941,
   "quiz_title": "[YouPass Collect] - Funding on Public art vs. Essential services",
-  "prompt": "In many major cities today, governments spend public money on public art projects, such as sculptures and murals. Some people argue that this is a waste of money that should be used for essential services, while others believe public art provides importan",
+  "prompt": "In many major cities today, governments spend public money on public art projects, such as sculptures and murals. Some people argue that this is a waste of money that should be used for essential services, while others believe public art provides important benefits. Which view do you agree with, and why?",
   "essay_type": "Discussion",
   "topic": "Society and Culture",
   "date_created": "2026-01-16",
+  "text_from": "content_writing (title was cut at 255 characters)",
   "repeated": ""
  },
  {
@@ -1117,6 +1228,7 @@
   "essay_type": "Agree or Disagree",
   "topic": "Government & Criminal Justice / Science and Technology",
   "date_created": "2026-01-13",
+  "text_from": "title",
   "repeated": ""
  },
  {
@@ -1127,6 +1239,7 @@
   "essay_type": "Advantages and Disadvantages",
   "topic": "Education",
   "date_created": "2026-01-13",
+  "text_from": "title",
   "repeated": ""
  },
  {
@@ -1137,6 +1250,7 @@
   "essay_type": "Discussion",
   "topic": "Education",
   "date_created": "2026-01-11",
+  "text_from": "title",
   "repeated": ""
  },
  {
@@ -1147,6 +1261,7 @@
   "essay_type": "Agree or Disagree",
   "topic": "Society and Culture",
   "date_created": "2026-01-11",
+  "text_from": "title",
   "repeated": ""
  },
  {
@@ -1157,6 +1272,7 @@
   "essay_type": "Agree or Disagree",
   "topic": "Work and Careers",
   "date_created": "2026-01-11",
+  "text_from": "title",
   "repeated": "yes"
  },
  {
@@ -1167,6 +1283,7 @@
   "essay_type": "Agree or Disagree",
   "topic": "Health",
   "date_created": "2026-01-09",
+  "text_from": "title",
   "repeated": ""
  },
  {
@@ -1177,6 +1294,7 @@
   "essay_type": "Agree or Disagree",
   "topic": "Society and Culture",
   "date_created": "2026-01-08",
+  "text_from": "title",
   "repeated": ""
  },
  {
@@ -1187,6 +1305,7 @@
   "essay_type": "Discussion",
   "topic": "Education",
   "date_created": "2026-01-04",
+  "text_from": "title",
   "repeated": ""
  },
  {
@@ -1197,6 +1316,7 @@
   "essay_type": "Positive or Negative Development",
   "topic": "Society and Culture / Entertainment",
   "date_created": "2026-01-04",
+  "text_from": "title",
   "repeated": ""
  },
  {
@@ -1207,16 +1327,18 @@
   "essay_type": "Causes, Problems and Solutions",
   "topic": "Education",
   "date_created": "2026-01-02",
+  "text_from": "title",
   "repeated": ""
  },
  {
   "source": "YouPass Collect đề thi",
   "quiz_id": 9677,
   "quiz_title": "[YouPass Collect] - Physical activities and studying",
-  "prompt": "Parents should encourage their children to spend less time on studying and more time on doing physical activities. To what extent do you agree or disagree with the given statement ?",
+  "prompt": "Parents should encourage their children to spend less time on studying and more time on doing physical activities. To what extent do you agree or disagree with the given statement?",
   "essay_type": "Agree or Disagree",
   "topic": "Health / Education",
   "date_created": "2026-01-01",
+  "text_from": "title",
   "repeated": ""
  },
  {
@@ -1227,6 +1349,7 @@
   "essay_type": "Two-Part Question",
   "topic": "Society and Culture",
   "date_created": "2025-12-26",
+  "text_from": "title",
   "repeated": "yes"
  },
  {
@@ -1237,6 +1360,7 @@
   "essay_type": "Discussion",
   "topic": "Education",
   "date_created": "2025-12-26",
+  "text_from": "title",
   "repeated": ""
  },
  {
@@ -1247,6 +1371,7 @@
   "essay_type": "Causes, Problems and Solutions",
   "topic": "Environment",
   "date_created": "2025-12-24",
+  "text_from": "title",
   "repeated": ""
  },
  {
@@ -1257,16 +1382,18 @@
   "essay_type": "Agree or Disagree",
   "topic": "Environment",
   "date_created": "2025-12-24",
+  "text_from": "title",
   "repeated": ""
  },
  {
   "source": "YouPass Collect đề thi",
   "quiz_id": 8805,
   "quiz_title": "[YouPass Collect] - Transition from fossil fuels to renewable energy",
-  "prompt": "Fossil fuels, such as coal, oil and natural gas, are the main sources for many countries. However, some nations are using alternative energy such as solar power and wind power. Do you think this is a positive or negative development?​",
+  "prompt": "Fossil fuels, such as coal, oil and natural gas, are the main sources for many countries. However, some nations are using alternative energy such as solar power and wind power. Do you think this is a positive or negative development?",
   "essay_type": "Positive or Negative Development",
   "topic": "Environment",
   "date_created": "2025-12-15",
+  "text_from": "title",
   "repeated": ""
  },
  {
@@ -1277,6 +1404,7 @@
   "essay_type": "Discussion",
   "topic": "Environment",
   "date_created": "2025-12-15",
+  "text_from": "title",
   "repeated": ""
  },
  {
@@ -1287,6 +1415,7 @@
   "essay_type": "Two-Part Question",
   "topic": "Society and Culture",
   "date_created": "2025-12-14",
+  "text_from": "title",
   "repeated": ""
  },
  {
@@ -1297,6 +1426,7 @@
   "essay_type": "Positive or Negative Development",
   "topic": "Health / Society and Culture",
   "date_created": "2025-12-13",
+  "text_from": "title",
   "repeated": ""
  },
  {
@@ -1307,6 +1437,7 @@
   "essay_type": "Agree or Disagree",
   "topic": "Society and Culture",
   "date_created": "2025-12-13",
+  "text_from": "title",
   "repeated": ""
  },
  {
@@ -1317,6 +1448,7 @@
   "essay_type": "Agree or Disagree",
   "topic": "Society and Culture",
   "date_created": "2025-12-13",
+  "text_from": "title",
   "repeated": ""
  },
  {
@@ -1327,6 +1459,7 @@
   "essay_type": "Discussion",
   "topic": "Society and Culture",
   "date_created": "2025-12-13",
+  "text_from": "title",
   "repeated": ""
  },
  {
@@ -1337,6 +1470,7 @@
   "essay_type": "Agree or Disagree",
   "topic": "Society and Culture",
   "date_created": "2025-12-09",
+  "text_from": "title",
   "repeated": ""
  },
  {
@@ -1347,16 +1481,18 @@
   "essay_type": "Discussion",
   "topic": "Travel and Transportation",
   "date_created": "2025-12-09",
+  "text_from": "title",
   "repeated": ""
  },
  {
   "source": "YouPass Collect đề thi",
   "quiz_id": 8725,
   "quiz_title": "[YouPass Collect] - Pollution from transportation",
-  "prompt": "Research has shown that the transportation of products and people are the main source of pollution worldwide. Some people believe the government should be in charge of this, while others believe it is the fault of individuals. Discuss both views and give",
+  "prompt": "Research has shown that the transportation of products and people are the main source of pollution worldwide. Some people believe the government should be in charge of this, while others believe it is the fault of individuals. Discuss both views and give your opinion.",
   "essay_type": "Discussion",
   "topic": "Environment / Travel and Transportation / Society and Culture",
   "date_created": "2025-12-06",
+  "text_from": "content_writing (title was cut at 255 characters)",
   "repeated": ""
  },
  {
@@ -1367,6 +1503,7 @@
   "essay_type": "Two-Part Question",
   "topic": "Society and Culture",
   "date_created": "2025-12-06",
+  "text_from": "title",
   "repeated": ""
  },
  {
@@ -1377,6 +1514,7 @@
   "essay_type": "Two-Part Question",
   "topic": "Society and Culture",
   "date_created": "2025-12-05",
+  "text_from": "title",
   "repeated": ""
  },
  {
@@ -1387,6 +1525,7 @@
   "essay_type": "Causes, Problems and Solutions",
   "topic": "Government & Criminal Justice",
   "date_created": "2025-12-05",
+  "text_from": "title",
   "repeated": ""
  },
  {
@@ -1397,6 +1536,7 @@
   "essay_type": "Causes, Problems and Solutions",
   "topic": "Environment",
   "date_created": "2025-12-05",
+  "text_from": "title",
   "repeated": ""
  },
  {
@@ -1407,6 +1547,7 @@
   "essay_type": "Discussion",
   "topic": "Society and Culture",
   "date_created": "2025-12-05",
+  "text_from": "title",
   "repeated": ""
  },
  {
@@ -1417,6 +1558,7 @@
   "essay_type": "Agree or Disagree",
   "topic": "Work and Careers",
   "date_created": "2025-12-04",
+  "text_from": "title",
   "repeated": ""
  },
  {
@@ -1427,6 +1569,7 @@
   "essay_type": "Agree or Disagree",
   "topic": "Society and Culture",
   "date_created": "2025-12-04",
+  "text_from": "title",
   "repeated": ""
  },
  {
@@ -1437,6 +1580,7 @@
   "essay_type": "Discussion",
   "topic": "Society and Culture",
   "date_created": "2025-12-03",
+  "text_from": "title",
   "repeated": ""
  },
  {
@@ -1447,6 +1591,7 @@
   "essay_type": "Advantages and Disadvantages",
   "topic": "Society and Culture",
   "date_created": "2025-12-03",
+  "text_from": "title",
   "repeated": ""
  },
  {
@@ -1457,6 +1602,7 @@
   "essay_type": "Agree or Disagree",
   "topic": "Society and Culture",
   "date_created": "2025-12-02",
+  "text_from": "title",
   "repeated": ""
  },
  {
@@ -1467,6 +1613,7 @@
   "essay_type": "Agree or Disagree",
   "topic": "Society and Culture",
   "date_created": "2025-12-02",
+  "text_from": "title",
   "repeated": ""
  },
  {
@@ -1477,6 +1624,7 @@
   "essay_type": "Agree or Disagree",
   "topic": "Travel and Transportation",
   "date_created": "2025-12-02",
+  "text_from": "title",
   "repeated": ""
  },
  {
@@ -1487,6 +1635,7 @@
   "essay_type": "Agree or Disagree",
   "topic": "Society and Culture",
   "date_created": "2025-11-30",
+  "text_from": "title",
   "repeated": ""
  },
  {
@@ -1497,6 +1646,7 @@
   "essay_type": "Agree or Disagree",
   "topic": "Society and Culture",
   "date_created": "2025-11-30",
+  "text_from": "title",
   "repeated": ""
  },
  {
@@ -1507,6 +1657,7 @@
   "essay_type": "Two-Part Question",
   "topic": "Health / Economics",
   "date_created": "2025-11-29",
+  "text_from": "title",
   "repeated": ""
  },
  {
@@ -1517,6 +1668,7 @@
   "essay_type": "Agree or Disagree",
   "topic": "Society and Culture",
   "date_created": "2025-11-28",
+  "text_from": "title",
   "repeated": ""
  },
  {
@@ -1527,16 +1679,18 @@
   "essay_type": "Discussion",
   "topic": "Health",
   "date_created": "2025-11-25",
+  "text_from": "title",
   "repeated": ""
  },
  {
   "source": "YouPass Collect đề thi",
   "quiz_id": 7620,
   "quiz_title": "[YouPass Collect] - Cooperation is best taught through team sports",
-  "prompt": "The best way to teach children to cooperate is through team sports at school. To what extent do you agree or disagree? Give reasons for your answer and include any relevant examples from your own knowledge or experience",
+  "prompt": "The best way to teach children to cooperate is through team sports at school. To what extent do you agree or disagree? Give reasons for your answer and include any relevant examples from your own knowledge or experience.",
   "essay_type": "Agree or Disagree",
   "topic": "Education",
   "date_created": "2025-11-25",
+  "text_from": "title",
   "repeated": ""
  },
  {
@@ -1547,6 +1701,7 @@
   "essay_type": "Two-Part Question",
   "topic": "Society and Culture",
   "date_created": "2025-11-17",
+  "text_from": "title",
   "repeated": ""
  },
  {
@@ -1557,6 +1712,7 @@
   "essay_type": "Agree or Disagree",
   "topic": "Government & Criminal Justice / Society and Culture",
   "date_created": "2025-11-17",
+  "text_from": "title",
   "repeated": ""
  },
  {
@@ -1567,6 +1723,7 @@
   "essay_type": "Agree or Disagree",
   "topic": "Society and Culture",
   "date_created": "2025-11-17",
+  "text_from": "title",
   "repeated": ""
  },
  {
@@ -1577,16 +1734,18 @@
   "essay_type": "Agree or Disagree",
   "topic": "Society and Culture",
   "date_created": "2025-11-16",
+  "text_from": "title",
   "repeated": ""
  },
  {
   "source": "YouPass Collect đề thi",
   "quiz_id": 7582,
   "quiz_title": "[YouPass Collect] - Technology's impact on crime rates",
-  "prompt": "Some people think that technology development decreases crime, while others believe it actually encourages crimes. Discuss both views and give your opinion",
+  "prompt": "Some people think that technology development decreases crime, while others believe it actually encourages crimes. Discuss both views and give your opinion.",
   "essay_type": "Discussion",
   "topic": "Science and Technology",
   "date_created": "2025-11-15",
+  "text_from": "title",
   "repeated": ""
  },
  {
@@ -1597,6 +1756,7 @@
   "essay_type": "Positive or Negative Development",
   "topic": "Society and Culture",
   "date_created": "2025-11-15",
+  "text_from": "title",
   "repeated": ""
  },
  {
@@ -1607,6 +1767,7 @@
   "essay_type": "Agree or Disagree",
   "topic": "Work and Careers",
   "date_created": "2025-11-15",
+  "text_from": "title",
   "repeated": ""
  },
  {
@@ -1617,26 +1778,29 @@
   "essay_type": "Agree or Disagree",
   "topic": "Society and Culture / Entertainment",
   "date_created": "2025-11-15",
+  "text_from": "title",
   "repeated": ""
  },
  {
   "source": "YouPass Collect đề thi",
   "quiz_id": 7572,
   "quiz_title": "[YouPass Collect] - Allow or restrict the media's access to sensitive information",
-  "prompt": "Should governments limit journalists’ access to sensitive information or allow full media freedom? Discuss both views and give your opinion",
+  "prompt": "Should governments limit journalists’ access to sensitive information or allow full media freedom? Discuss both views and give your opinion.",
   "essay_type": "Discussion",
   "topic": "Government & Criminal Justice",
   "date_created": "2025-11-14",
+  "text_from": "title",
   "repeated": ""
  },
  {
   "source": "YouPass Collect đề thi",
   "quiz_id": 7559,
   "quiz_title": "[YouPass Collect] - Economic & social effects of advertising",
-  "prompt": "Some people say advertising has positive economic effects. Others think it has negative social effects because it will make people dissatisfied with who they are and what they have. Discuss both views and give your own opinion",
+  "prompt": "Some people say advertising has positive economic effects. Others think it has negative social effects because it will make people dissatisfied with who they are and what they have. Discuss both views and give your own opinion.",
   "essay_type": "Discussion",
   "topic": "Society and Culture",
   "date_created": "2025-11-11",
+  "text_from": "title",
   "repeated": ""
  },
  {
@@ -1647,6 +1811,7 @@
   "essay_type": "Discussion",
   "topic": "Work and Careers",
   "date_created": "2025-11-11",
+  "text_from": "title",
   "repeated": ""
  },
  {
@@ -1657,6 +1822,7 @@
   "essay_type": "Agree or Disagree",
   "topic": "Education",
   "date_created": "2025-11-07",
+  "text_from": "title",
   "repeated": ""
  },
  {
@@ -1667,6 +1833,7 @@
   "essay_type": "Causes, Problems and Solutions",
   "topic": "Urbanization and Housing",
   "date_created": "2025-10-13",
+  "text_from": "title",
   "repeated": ""
  },
  {
@@ -1677,6 +1844,7 @@
   "essay_type": "Causes, Problems and Solutions",
   "topic": "Environment",
   "date_created": "2025-10-13",
+  "text_from": "title",
   "repeated": ""
  },
  {
@@ -1687,6 +1855,7 @@
   "essay_type": "Discussion",
   "topic": "Society and Culture",
   "date_created": "2025-10-10",
+  "text_from": "title",
   "repeated": ""
  },
  {
@@ -1697,6 +1866,7 @@
   "essay_type": "Advantages and Disadvantages",
   "topic": "Society and Culture",
   "date_created": "2025-09-19",
+  "text_from": "title",
   "repeated": ""
  },
  {
@@ -1707,16 +1877,18 @@
   "essay_type": "Agree or Disagree",
   "topic": "Environment",
   "date_created": "2025-09-07",
+  "text_from": "title",
   "repeated": ""
  },
  {
   "source": "YouPass Collect đề thi",
   "quiz_id": 5432,
   "quiz_title": "[YouPass Collect] - Government Funding for Research",
-  "prompt": "Some people think that financial support from government should only be provided for scientific research rather than research for less useful subjects. To what extent do you agree or disagree with the opinion?",
+  "prompt": "Money for postgraduate research is limited. Some people, therefore, think that financial support from government should only be provided for scientific research rather than research for less useful subjects. To what extent do you agree or disagree with the opinion?",
   "essay_type": "Agree or Disagree",
   "topic": "Education",
   "date_created": "2025-08-29",
+  "text_from": "content_writing",
   "repeated": ""
  },
  {
@@ -1727,6 +1899,7 @@
   "essay_type": "Agree or Disagree",
   "topic": "Society and Culture",
   "date_created": "2025-08-17",
+  "text_from": "title",
   "repeated": ""
  },
  {
@@ -1737,6 +1910,7 @@
   "essay_type": "Discussion",
   "topic": "Society and Culture",
   "date_created": "2025-08-02",
+  "text_from": "title",
   "repeated": "yes"
  },
  {
@@ -1747,6 +1921,7 @@
   "essay_type": "Agree or Disagree",
   "topic": "Society and Culture",
   "date_created": "2025-07-31",
+  "text_from": "title",
   "repeated": ""
  },
  {
@@ -1757,6 +1932,7 @@
   "essay_type": "Advantages and Disadvantages",
   "topic": "Science and Technology",
   "date_created": "2025-07-29",
+  "text_from": "title",
   "repeated": ""
  },
  {
@@ -1767,6 +1943,7 @@
   "essay_type": "Agree or Disagree",
   "topic": "Entertainment",
   "date_created": "2025-07-23",
+  "text_from": "title",
   "repeated": ""
  },
  {
@@ -1777,6 +1954,7 @@
   "essay_type": "Positive or Negative Development",
   "topic": "Economics",
   "date_created": "2025-07-21",
+  "text_from": "title",
   "repeated": ""
  },
  {
@@ -1787,6 +1965,7 @@
   "essay_type": "Agree or Disagree",
   "topic": "Science and Technology",
   "date_created": "2025-07-20",
+  "text_from": "title",
   "repeated": ""
  },
  {
@@ -1797,6 +1976,7 @@
   "essay_type": "Advantages and Disadvantages",
   "topic": "Society and Culture",
   "date_created": "2025-07-19",
+  "text_from": "title",
   "repeated": ""
  },
  {
@@ -1807,6 +1987,7 @@
   "essay_type": "Agree or Disagree",
   "topic": "Education",
   "date_created": "2025-07-18",
+  "text_from": "title",
   "repeated": ""
  },
  {
@@ -1817,6 +1998,7 @@
   "essay_type": "Two-Part Question",
   "topic": "Society and Culture / Entertainment",
   "date_created": "2025-07-16",
+  "text_from": "title",
   "repeated": ""
  },
  {
@@ -1827,16 +2009,18 @@
   "essay_type": "Two-Part Question",
   "topic": "Society and Culture",
   "date_created": "2025-07-05",
+  "text_from": "title",
   "repeated": ""
  },
  {
   "source": "YouPass Collect đề thi",
   "quiz_id": 4904,
   "quiz_title": "[YouPass Collect] - Cultural similarity of cities",
-  "prompt": "In the past, people used to travel abroad to look for many differences from their home country. Nowadays, cities throughout the world are becoming more and more similar. What are the reasons ? Do the advantages outweigh the disadvantages?",
+  "prompt": "In the past, people used to travel abroad to look for many differences from their home country. Nowadays, cities throughout the world are becoming more and more similar. What are the reasons? Do the advantages outweigh the disadvantages?",
   "essay_type": "Two-Part Question / Positive or Negative Development",
   "topic": "Society and Culture",
   "date_created": "2025-07-05",
+  "text_from": "title",
   "repeated": ""
  },
  {
@@ -1847,6 +2031,7 @@
   "essay_type": "Two-Part Question",
   "topic": "Urbanization and Housing / Society and Culture",
   "date_created": "2025-07-05",
+  "text_from": "title",
   "repeated": ""
  },
  {
@@ -1857,6 +2042,7 @@
   "essay_type": "Agree or Disagree",
   "topic": "Society and Culture",
   "date_created": "2025-06-27",
+  "text_from": "title",
   "repeated": ""
  },
  {
@@ -1867,6 +2053,7 @@
   "essay_type": "Two-Part Question",
   "topic": "Society and Culture",
   "date_created": "2025-06-13",
+  "text_from": "title",
   "repeated": ""
  },
  {
@@ -1877,6 +2064,7 @@
   "essay_type": "Two-Part Question",
   "topic": "Travel and Transportation",
   "date_created": "2025-06-13",
+  "text_from": "title",
   "repeated": ""
  },
  {
@@ -1887,6 +2075,7 @@
   "essay_type": "Advantages and Disadvantages",
   "topic": "Environment / Urbanization and Housing",
   "date_created": "2025-06-02",
+  "text_from": "title",
   "repeated": "yes"
  },
  {
@@ -1897,6 +2086,7 @@
   "essay_type": "Agree or Disagree",
   "topic": "Education",
   "date_created": "2025-05-30",
+  "text_from": "title",
   "repeated": ""
  },
  {
@@ -1907,6 +2097,7 @@
   "essay_type": "Agree or Disagree",
   "topic": "Education",
   "date_created": "2025-05-30",
+  "text_from": "title",
   "repeated": ""
  },
  {
@@ -1917,6 +2108,7 @@
   "essay_type": "Advantages and Disadvantages",
   "topic": "Education",
   "date_created": "2025-05-26",
+  "text_from": "title",
   "repeated": ""
  },
  {
@@ -1927,16 +2119,18 @@
   "essay_type": "Advantages and Disadvantages",
   "topic": "Society and Culture",
   "date_created": "2025-05-25",
+  "text_from": "title",
   "repeated": ""
  },
  {
   "source": "YouPass Collect đề thi",
   "quiz_id": 4637,
   "quiz_title": "[YouPass Collect] - The influences of globalization",
-  "prompt": "The differences between countries are becoming less and less evident. People all over the world wear the same fashions, watch the same t.v. channels, use the same brands and have similar eating habits. Do you think that the advantages of this trend outwei",
+  "prompt": "The differences between countries are becoming less and less evident. People all over the world wear the same fashions, watch the same t.v. channels, use the same brands and have similar eating habits. Do you think that the advantages of this trend outweigh the disadvantages?",
   "essay_type": "Advantages and Disadvantages",
   "topic": "Society and Culture",
   "date_created": "2025-05-25",
+  "text_from": "content_writing (title was cut at 255 characters)",
   "repeated": ""
  },
  {
@@ -1947,6 +2141,7 @@
   "essay_type": "Advantages and Disadvantages",
   "topic": "Society and Culture",
   "date_created": "2025-05-25",
+  "text_from": "title",
   "repeated": "yes"
  },
  {
@@ -1957,6 +2152,7 @@
   "essay_type": "Advantages and Disadvantages",
   "topic": "Society and Culture",
   "date_created": "2025-05-24",
+  "text_from": "title",
   "repeated": ""
  },
  {
@@ -1967,6 +2163,7 @@
   "essay_type": "Agree or Disagree",
   "topic": "Entertainment / Other Topics",
   "date_created": "2025-05-19",
+  "text_from": "title",
   "repeated": ""
  },
  {
@@ -1977,6 +2174,7 @@
   "essay_type": "Agree or Disagree",
   "topic": "Society and Culture",
   "date_created": "2025-04-17",
+  "text_from": "title",
   "repeated": ""
  },
  {
@@ -1987,6 +2185,7 @@
   "essay_type": "Agree or Disagree",
   "topic": "Society and Culture",
   "date_created": "2025-04-16",
+  "text_from": "title",
   "repeated": ""
  },
  {
@@ -1997,6 +2196,7 @@
   "essay_type": "Positive or Negative Development",
   "topic": "Society and Culture",
   "date_created": "2025-03-27",
+  "text_from": "title",
   "repeated": ""
  },
  {
@@ -2007,6 +2207,7 @@
   "essay_type": "Agree or Disagree",
   "topic": "Society and Culture",
   "date_created": "2025-03-27",
+  "text_from": "title",
   "repeated": ""
  },
  {
@@ -2017,6 +2218,7 @@
   "essay_type": "Discussion",
   "topic": "Government & Criminal Justice",
   "date_created": "2025-03-27",
+  "text_from": "title",
   "repeated": ""
  },
  {
@@ -2027,6 +2229,7 @@
   "essay_type": "Discussion",
   "topic": "Work and Careers",
   "date_created": "2025-03-27",
+  "text_from": "title",
   "repeated": ""
  },
  {
@@ -2037,6 +2240,7 @@
   "essay_type": "Agree or Disagree",
   "topic": "Society and Culture",
   "date_created": "2025-01-15",
+  "text_from": "title",
   "repeated": ""
  },
  {
@@ -2047,6 +2251,7 @@
   "essay_type": "Agree or Disagree",
   "topic": "Education",
   "date_created": "2025-01-09",
+  "text_from": "title",
   "repeated": ""
  },
  {
@@ -2057,6 +2262,7 @@
   "essay_type": "Agree or Disagree",
   "topic": "Science and Technology",
   "date_created": "2025-01-06",
+  "text_from": "title",
   "repeated": ""
  },
  {
@@ -2067,6 +2273,7 @@
   "essay_type": "Two-Part Question",
   "topic": "Society and Culture",
   "date_created": "2024-10-14",
+  "text_from": "title",
   "repeated": ""
  },
  {
@@ -2077,6 +2284,7 @@
   "essay_type": "Agree or Disagree",
   "topic": "Environment",
   "date_created": "2024-10-07",
+  "text_from": "title",
   "repeated": ""
  },
  {
@@ -2087,6 +2295,7 @@
   "essay_type": "Two-Part Question",
   "topic": "Education",
   "date_created": "2024-09-20",
+  "text_from": "title",
   "repeated": ""
  },
  {
@@ -2097,6 +2306,7 @@
   "essay_type": "Agree or Disagree",
   "topic": "Education",
   "date_created": "2026-08-09",
+  "text_from": "title",
   "repeated": "yes"
  },
  {
@@ -2107,6 +2317,7 @@
   "essay_type": "Positive or Negative Development",
   "topic": "Work and Careers",
   "date_created": "2026-08-08",
+  "text_from": "title",
   "repeated": ""
  },
  {
@@ -2117,6 +2328,7 @@
   "essay_type": "Discussion",
   "topic": "Society and Culture",
   "date_created": "2026-07-23",
+  "text_from": "title",
   "repeated": ""
  },
  {
@@ -2127,6 +2339,7 @@
   "essay_type": "Discussion",
   "topic": "Science and Technology",
   "date_created": "2026-07-16",
+  "text_from": "title",
   "repeated": ""
  },
  {
@@ -2137,6 +2350,7 @@
   "essay_type": "Discussion",
   "topic": "Society and Culture",
   "date_created": "2026-07-12",
+  "text_from": "title",
   "repeated": ""
  },
  {
@@ -2147,6 +2361,7 @@
   "essay_type": "Agree or Disagree",
   "topic": "Education",
   "date_created": "2026-07-12",
+  "text_from": "title",
   "repeated": ""
  },
  {
@@ -2157,6 +2372,7 @@
   "essay_type": "Agree or Disagree",
   "topic": "Government & Criminal Justice",
   "date_created": "2026-07-10",
+  "text_from": "title",
   "repeated": ""
  },
  {
@@ -2167,6 +2383,7 @@
   "essay_type": "Agree or Disagree",
   "topic": "Work and Careers",
   "date_created": "2026-07-04",
+  "text_from": "title",
   "repeated": ""
  },
  {
@@ -2177,6 +2394,7 @@
   "essay_type": "Agree or Disagree",
   "topic": "",
   "date_created": "2026-07-02",
+  "text_from": "title",
   "repeated": ""
  },
  {
@@ -2187,6 +2405,7 @@
   "essay_type": "Agree or Disagree",
   "topic": "Government & Criminal Justice",
   "date_created": "2026-06-21",
+  "text_from": "title",
   "repeated": ""
  },
  {
@@ -2197,6 +2416,7 @@
   "essay_type": "Two-Part Question",
   "topic": "Work and Careers / Society and Culture",
   "date_created": "2026-06-11",
+  "text_from": "title",
   "repeated": ""
  },
  {
@@ -2207,6 +2427,7 @@
   "essay_type": "Advantages and Disadvantages",
   "topic": "Work and Careers / Science and Technology",
   "date_created": "2026-06-11",
+  "text_from": "title",
   "repeated": ""
  },
  {
@@ -2217,6 +2438,7 @@
   "essay_type": "Discussion",
   "topic": "Education",
   "date_created": "2026-06-08",
+  "text_from": "title",
   "repeated": ""
  },
  {
@@ -2227,6 +2449,7 @@
   "essay_type": "Two-Part Question",
   "topic": "Environment / Society and Culture / Science and Technology",
   "date_created": "2026-06-07",
+  "text_from": "title",
   "repeated": ""
  },
  {
@@ -2237,6 +2460,7 @@
   "essay_type": "Positive or Negative Development",
   "topic": "Science and Technology",
   "date_created": "2026-06-04",
+  "text_from": "title",
   "repeated": ""
  },
  {
@@ -2247,6 +2471,7 @@
   "essay_type": "Causes, Problems and Solutions",
   "topic": "",
   "date_created": "2026-01-13",
+  "text_from": "title",
   "repeated": ""
  },
  {
@@ -2257,6 +2482,7 @@
   "essay_type": "Positive or Negative Development",
   "topic": "Society and Culture",
   "date_created": "2026-01-13",
+  "text_from": "title",
   "repeated": ""
  },
  {
@@ -2267,6 +2493,7 @@
   "essay_type": "Agree or Disagree",
   "topic": "Society and Culture",
   "date_created": "2026-01-13",
+  "text_from": "title",
   "repeated": ""
  },
  {
@@ -2277,16 +2504,18 @@
   "essay_type": "Discussion",
   "topic": "Health / Education",
   "date_created": "2026-01-08",
+  "text_from": "title",
   "repeated": ""
  },
  {
   "source": "Actual Tests",
   "quiz_id": 7556,
   "quiz_title": "[11/10/2025] Screen time limit vs. Reading habits for children",
-  "prompt": "Some people say that parents should place restrictions on the hours of their children spend watching TV and playing computer games, and encourage them to spend this time reading books instead. Do you agree or disagree?​",
+  "prompt": "Some people say that parents should place restrictions on the hours of their children spend watching TV and playing computer games, and encourage them to spend this time reading books instead. Do you agree or disagree?",
   "essay_type": "Agree or Disagree",
   "topic": "Society and Culture / Education",
   "date_created": "2025-11-10",
+  "text_from": "title",
   "repeated": ""
  },
  {
@@ -2297,6 +2526,7 @@
   "essay_type": "Agree or Disagree",
   "topic": "Society and Culture",
   "date_created": "2025-10-14",
+  "text_from": "title",
   "repeated": ""
  },
  {
@@ -2307,16 +2537,18 @@
   "essay_type": "Discussion",
   "topic": "Education",
   "date_created": "2025-10-14",
+  "text_from": "title",
   "repeated": ""
  },
  {
   "source": "Actual Tests",
   "quiz_id": 5530,
   "quiz_title": "[12/07/2025] Air Travel Costs: Environment vs Accessibility",
-  "prompt": "Many people think cheap air travel should be encouraged because it gives ordinary people freedom to travel further. However, others think this leads to environmental problems, so air travel should be more expensive in order to discourage people from havin",
+  "prompt": "Many people think cheap air travel should be encouraged because it gives ordinary people freedom to travel further. However, others think this leads to environmental problems, so air travel should be more expensive in order to discourage people from having it. Discuss both sides and give your own opinion.",
   "essay_type": "Discussion",
   "topic": "Society and Culture",
   "date_created": "2025-09-19",
+  "text_from": "content_writing (title was cut at 255 characters)",
   "repeated": ""
  },
  {
@@ -2327,6 +2559,7 @@
   "essay_type": "Agree or Disagree",
   "topic": "Society and Culture",
   "date_created": "2025-09-19",
+  "text_from": "title",
   "repeated": ""
  },
  {
@@ -2337,16 +2570,18 @@
   "essay_type": "Agree or Disagree",
   "topic": "Society and Culture",
   "date_created": "2025-09-19",
+  "text_from": "title",
   "repeated": ""
  },
  {
   "source": "Actual Tests",
   "quiz_id": 5519,
   "quiz_title": "[15/07/2025] - The Importance of Space Exploration",
-  "prompt": "Some people think that space exploration is a waste of resources, while others think that it’s essential for mankind to continue to explore the universe in which we live. Discuss both views and give your opinion",
+  "prompt": "Some people think that space exploration is a waste of resources, while others think that it’s essential for mankind to continue to explore the universe in which we live. Discuss both views and give your opinion.",
   "essay_type": "Discussion",
   "topic": "Government & Criminal Justice / Science and Technology",
   "date_created": "2025-09-18",
+  "text_from": "title",
   "repeated": ""
  },
  {
@@ -2357,6 +2592,7 @@
   "essay_type": "Discussion",
   "topic": "Entertainment",
   "date_created": "2025-09-18",
+  "text_from": "title",
   "repeated": ""
  },
  {
@@ -2367,6 +2603,7 @@
   "essay_type": "Advantages and Disadvantages",
   "topic": "Education",
   "date_created": "2025-09-17",
+  "text_from": "title",
   "repeated": ""
  },
  {
@@ -2377,6 +2614,7 @@
   "essay_type": "Causes, Problems and Solutions",
   "topic": "Society and Culture",
   "date_created": "2025-09-12",
+  "text_from": "title",
   "repeated": ""
  },
  {
@@ -2387,6 +2625,7 @@
   "essay_type": "Discussion",
   "topic": "Society and Culture",
   "date_created": "2025-09-12",
+  "text_from": "title",
   "repeated": ""
  },
  {
@@ -2397,6 +2636,7 @@
   "essay_type": "Advantages and Disadvantages",
   "topic": "Society and Culture",
   "date_created": "2025-09-12",
+  "text_from": "title",
   "repeated": ""
  },
  {
@@ -2407,6 +2647,7 @@
   "essay_type": "Agree or Disagree",
   "topic": "Science and Technology",
   "date_created": "2025-09-11",
+  "text_from": "title",
   "repeated": ""
  },
  {
@@ -2417,6 +2658,7 @@
   "essay_type": "Agree or Disagree",
   "topic": "Society and Culture / Science and Technology",
   "date_created": "2025-09-11",
+  "text_from": "title",
   "repeated": ""
  },
  {
@@ -2427,6 +2669,7 @@
   "essay_type": "Agree or Disagree",
   "topic": "Society and Culture",
   "date_created": "2025-09-07",
+  "text_from": "title",
   "repeated": ""
  },
  {
@@ -2437,16 +2680,18 @@
   "essay_type": "Agree or Disagree",
   "topic": "Society and Culture",
   "date_created": "2025-09-05",
+  "text_from": "title",
   "repeated": ""
  },
  {
   "source": "Actual Tests",
   "quiz_id": 5445,
   "quiz_title": "[26/03/2023] - Air travel affordability",
-  "prompt": "Some believe cheap air travel should be encouraged to give ordinary people travel freedom. Others think this causes environmental problems, so flights should be more expensive to discourage travel. Discuss both views and give your opinion.",
+  "prompt": "Many people think cheap air travel should be encouraged because it gives ordinary people freedom to travel further. However, others think this leads to environmental problems, so air travel should be more expensive in order to discourage people from having it. Discuss both views and give your own opinion.",
   "essay_type": "Discussion",
   "topic": "Environment",
   "date_created": "2025-09-05",
+  "text_from": "content_writing",
   "repeated": ""
  },
  {
@@ -2457,6 +2702,7 @@
   "essay_type": "Two-Part Question",
   "topic": "Science and Technology",
   "date_created": "2025-09-05",
+  "text_from": "title",
   "repeated": ""
  },
  {
@@ -2467,16 +2713,18 @@
   "essay_type": "Agree or Disagree",
   "topic": "Environment",
   "date_created": "2025-09-05",
+  "text_from": "title",
   "repeated": "yes"
  },
  {
   "source": "Actual Tests",
   "quiz_id": 5439,
   "quiz_title": "[25/03/2023] - Vehicle-free cities: pros and cons",
-  "prompt": "Some cities have vehicle-free days when private cars, trucks and motorcycles are banned from the city center. People are encouraged to use public transportation such as buses, taxis and the metro on vehicle-free days. To what extent do you think the advan",
+  "prompt": "Some cities have vehicle-free days when private cars, trucks and motorcycles are banned from the city center. People are encouraged to use public transportation such as buses, taxis and the metro on vehicle-free days. To what extent do you think the advantages of this outweigh the disadvantages?",
   "essay_type": "Advantages and Disadvantages",
   "topic": "Environment / Travel and Transportation",
   "date_created": "2025-09-05",
+  "text_from": "content_writing (title was cut at 255 characters)",
   "repeated": ""
  },
  {
@@ -2487,6 +2735,7 @@
   "essay_type": "Agree or Disagree",
   "topic": "Entertainment / Education",
   "date_created": "2025-08-29",
+  "text_from": "title",
   "repeated": ""
  },
  {
@@ -2497,6 +2746,7 @@
   "essay_type": "Agree or Disagree",
   "topic": "Urbanization and Housing",
   "date_created": "2025-08-29",
+  "text_from": "title",
   "repeated": ""
  },
  {
@@ -2507,6 +2757,7 @@
   "essay_type": "Agree or Disagree",
   "topic": "Economics",
   "date_created": "2025-08-29",
+  "text_from": "title",
   "repeated": "yes"
  },
  {
@@ -2517,6 +2768,7 @@
   "essay_type": "Discussion",
   "topic": "Health",
   "date_created": "2025-08-28",
+  "text_from": "title",
   "repeated": ""
  },
  {
@@ -2527,6 +2779,7 @@
   "essay_type": "Agree or Disagree",
   "topic": "Society and Culture",
   "date_created": "2025-08-28",
+  "text_from": "title",
   "repeated": ""
  },
  {
@@ -2537,16 +2790,18 @@
   "essay_type": "Agree or Disagree",
   "topic": "Economics / Society and Culture",
   "date_created": "2025-08-28",
+  "text_from": "title",
   "repeated": ""
  },
  {
   "source": "Actual Tests",
   "quiz_id": 5424,
   "quiz_title": "[09/04/2023] - Funding elite athletes vs. youth sports",
-  "prompt": "Many countries are spending a huge amount of money on supporting their competitors to take part in some worldwide competitions. Others argue that it would be better if these countries could spend money on the children to take part in sports.To what extent",
+  "prompt": "Many countries are spending a huge amount of money on supporting their competitors to take part in some worldwide competitions. Others argue that it would be better if these countries could spend money on the children to take part in sports. To what extent do you agree or disagree?",
   "essay_type": "Agree or Disagree",
   "topic": "Society and Culture / Education",
   "date_created": "2025-08-28",
+  "text_from": "title",
   "repeated": ""
  },
  {
@@ -2557,6 +2812,7 @@
   "essay_type": "Discussion",
   "topic": "Government & Criminal Justice / Society and Culture",
   "date_created": "2025-08-21",
+  "text_from": "title",
   "repeated": ""
  },
  {
@@ -2567,6 +2823,7 @@
   "essay_type": "Causes, Problems and Solutions",
   "topic": "Society and Culture",
   "date_created": "2025-08-21",
+  "text_from": "title",
   "repeated": ""
  },
  {
@@ -2577,26 +2834,29 @@
   "essay_type": "Agree or Disagree",
   "topic": "Society and Culture",
   "date_created": "2025-08-21",
+  "text_from": "title",
   "repeated": ""
  },
  {
   "source": "Actual Tests",
   "quiz_id": 5395,
   "quiz_title": "[20/04/2023] - Out-of-Town Stores: Gains and Losses",
-  "prompt": "In some countries, small town-centre shops are going out of business because people tend to drive to large out-of-town stores. As a result, people without cars have limited access to out-of town stores, and it may result in an increase in the use of cars.",
+  "prompt": "In some countries, small town-centre shops are going out of business because people tend to drive to large out-of-town stores. As a result, people without cars have limited access to out-of town stores, and it may result in an increase in the use of cars. Do you think the disadvantages of this change outweigh its advantages?",
   "essay_type": "Advantages and Disadvantages",
   "topic": "Urbanization and Housing / Society and Culture",
   "date_created": "2025-08-20",
+  "text_from": "content_writing (title was cut at 255 characters)",
   "repeated": ""
  },
  {
   "source": "Actual Tests",
   "quiz_id": 5394,
   "quiz_title": "[03/05/2023] - Elite Competitions and the Future of Youth Sports",
-  "prompt": "Many countries are spending a huge amount of money on supporting their competitors to take part in some worldwide competitions. Others argue that it would be better if these countries could spend money on their children to take part in sports. To what ext",
+  "prompt": "Many countries are spending a huge amount of money on supporting their competitors to take part in some worldwide competitions. Others argue that it would be better if these countries could spend money on their children to take part in sports. To what extent do you agree or disagree?",
   "essay_type": "Agree or Disagree",
   "topic": "Society and Culture / Entertainment / Other Topics",
   "date_created": "2025-08-20",
+  "text_from": "content_writing (title was cut at 255 characters)",
   "repeated": ""
  },
  {
@@ -2607,6 +2867,7 @@
   "essay_type": "Agree or Disagree",
   "topic": "Environment",
   "date_created": "2025-08-20",
+  "text_from": "title",
   "repeated": "yes"
  },
  {
@@ -2617,6 +2878,7 @@
   "essay_type": "Discussion",
   "topic": "Government & Criminal Justice",
   "date_created": "2025-08-10",
+  "text_from": "title",
   "repeated": ""
  },
  {
@@ -2627,6 +2889,7 @@
   "essay_type": "Discussion",
   "topic": "Economics / Government & Criminal Justice",
   "date_created": "2025-08-10",
+  "text_from": "title",
   "repeated": "yes"
  },
  {
@@ -2637,6 +2900,7 @@
   "essay_type": "Discussion",
   "topic": "Entertainment",
   "date_created": "2025-08-08",
+  "text_from": "title",
   "repeated": ""
  },
  {
@@ -2647,6 +2911,7 @@
   "essay_type": "Discussion",
   "topic": "Environment",
   "date_created": "2025-08-08",
+  "text_from": "title",
   "repeated": ""
  },
  {
@@ -2657,6 +2922,7 @@
   "essay_type": "Agree or Disagree",
   "topic": "Society and Culture",
   "date_created": "2025-08-07",
+  "text_from": "title",
   "repeated": ""
  },
  {
@@ -2667,6 +2933,7 @@
   "essay_type": "Agree or Disagree",
   "topic": "Society and Culture",
   "date_created": "2025-08-07",
+  "text_from": "title",
   "repeated": ""
  },
  {
@@ -2677,6 +2944,7 @@
   "essay_type": "Discussion",
   "topic": "Society and Culture",
   "date_created": "2025-08-04",
+  "text_from": "title",
   "repeated": ""
  },
  {
@@ -2687,6 +2955,7 @@
   "essay_type": "Discussion",
   "topic": "Environment / Education",
   "date_created": "2025-08-04",
+  "text_from": "title",
   "repeated": ""
  },
  {
@@ -2697,6 +2966,7 @@
   "essay_type": "Discussion",
   "topic": "Society and Culture / Entertainment",
   "date_created": "2025-08-02",
+  "text_from": "title",
   "repeated": ""
  },
  {
@@ -2707,6 +2977,7 @@
   "essay_type": "Positive or Negative Development",
   "topic": "Society and Culture",
   "date_created": "2025-07-31",
+  "text_from": "title",
   "repeated": ""
  },
  {
@@ -2717,6 +2988,7 @@
   "essay_type": "Discussion",
   "topic": "Government & Criminal Justice",
   "date_created": "2025-07-31",
+  "text_from": "title",
   "repeated": ""
  },
  {
@@ -2727,6 +2999,7 @@
   "essay_type": "Discussion",
   "topic": "Entertainment / Entertainment",
   "date_created": "2025-07-31",
+  "text_from": "title",
   "repeated": ""
  },
  {
@@ -2737,6 +3010,7 @@
   "essay_type": "Agree or Disagree",
   "topic": "Science and Technology",
   "date_created": "2025-07-29",
+  "text_from": "title",
   "repeated": ""
  },
  {
@@ -2747,6 +3021,7 @@
   "essay_type": "Agree or Disagree / Positive or Negative Development",
   "topic": "Travel and Transportation",
   "date_created": "2025-07-27",
+  "text_from": "title",
   "repeated": ""
  },
  {
@@ -2757,6 +3032,7 @@
   "essay_type": "Discussion",
   "topic": "Work and Careers / Education",
   "date_created": "2025-07-26",
+  "text_from": "title",
   "repeated": ""
  },
  {
@@ -2767,6 +3043,7 @@
   "essay_type": "Discussion",
   "topic": "Society and Culture",
   "date_created": "2025-07-24",
+  "text_from": "title",
   "repeated": ""
  },
  {
@@ -2777,6 +3054,7 @@
   "essay_type": "Two-Part Question",
   "topic": "Science and Technology",
   "date_created": "2025-07-23",
+  "text_from": "title",
   "repeated": ""
  },
  {
@@ -2787,6 +3065,7 @@
   "essay_type": "Agree or Disagree",
   "topic": "Society and Culture / Science and Technology",
   "date_created": "2025-07-21",
+  "text_from": "title",
   "repeated": ""
  },
  {
@@ -2797,6 +3076,7 @@
   "essay_type": "Agree or Disagree",
   "topic": "Society and Culture",
   "date_created": "2025-07-19",
+  "text_from": "title",
   "repeated": ""
  },
  {
@@ -2807,6 +3087,7 @@
   "essay_type": "Agree or Disagree",
   "topic": "Education",
   "date_created": "2025-07-19",
+  "text_from": "title",
   "repeated": ""
  },
  {
@@ -2817,6 +3098,7 @@
   "essay_type": "Positive or Negative Development",
   "topic": "Education",
   "date_created": "2025-07-18",
+  "text_from": "title",
   "repeated": ""
  },
  {
@@ -2827,6 +3109,7 @@
   "essay_type": "Discussion",
   "topic": "Government & Criminal Justice",
   "date_created": "2025-07-18",
+  "text_from": "title",
   "repeated": ""
  },
  {
@@ -2837,6 +3120,7 @@
   "essay_type": "Discussion",
   "topic": "Society and Culture",
   "date_created": "2025-07-17",
+  "text_from": "title",
   "repeated": "yes"
  },
  {
@@ -2847,6 +3131,7 @@
   "essay_type": "Agree or Disagree",
   "topic": "Society and Culture",
   "date_created": "2025-07-17",
+  "text_from": "title",
   "repeated": ""
  },
  {
@@ -2857,6 +3142,7 @@
   "essay_type": "Agree or Disagree",
   "topic": "Society and Culture",
   "date_created": "2025-07-17",
+  "text_from": "title",
   "repeated": ""
  },
  {
@@ -2867,6 +3153,7 @@
   "essay_type": "Positive or Negative Development",
   "topic": "Society and Culture / Science and Technology",
   "date_created": "2025-07-16",
+  "text_from": "title",
   "repeated": ""
  },
  {
@@ -2877,6 +3164,7 @@
   "essay_type": "Agree or Disagree",
   "topic": "Society and Culture",
   "date_created": "2025-07-16",
+  "text_from": "title",
   "repeated": ""
  },
  {
@@ -2887,6 +3175,7 @@
   "essay_type": "Agree or Disagree",
   "topic": "Society and Culture",
   "date_created": "2025-07-12",
+  "text_from": "title",
   "repeated": ""
  },
  {
@@ -2897,6 +3186,7 @@
   "essay_type": "Agree or Disagree",
   "topic": "Society and Culture",
   "date_created": "2025-07-12",
+  "text_from": "title",
   "repeated": ""
  },
  {
@@ -2907,6 +3197,7 @@
   "essay_type": "Agree or Disagree",
   "topic": "Urbanization and Housing / Travel and Transportation",
   "date_created": "2025-07-11",
+  "text_from": "title",
   "repeated": ""
  },
  {
@@ -2917,6 +3208,7 @@
   "essay_type": "Agree or Disagree",
   "topic": "Education",
   "date_created": "2025-07-11",
+  "text_from": "title",
   "repeated": ""
  },
  {
@@ -2927,6 +3219,7 @@
   "essay_type": "Advantages and Disadvantages",
   "topic": "Health",
   "date_created": "2025-07-08",
+  "text_from": "title",
   "repeated": "yes"
  },
  {
@@ -2937,6 +3230,7 @@
   "essay_type": "Agree or Disagree",
   "topic": "Education",
   "date_created": "2025-07-08",
+  "text_from": "title",
   "repeated": ""
  },
  {
@@ -2947,6 +3241,7 @@
   "essay_type": "Two-Part Question",
   "topic": "Education",
   "date_created": "2025-07-08",
+  "text_from": "title",
   "repeated": ""
  },
  {
@@ -2957,6 +3252,7 @@
   "essay_type": "Advantages and Disadvantages / Two-Part Question",
   "topic": "Society and Culture",
   "date_created": "2025-07-07",
+  "text_from": "title",
   "repeated": ""
  },
  {
@@ -2967,6 +3263,7 @@
   "essay_type": "Agree or Disagree",
   "topic": "Society and Culture",
   "date_created": "2025-07-07",
+  "text_from": "title",
   "repeated": ""
  },
  {
@@ -2977,6 +3274,7 @@
   "essay_type": "Agree or Disagree",
   "topic": "Environment",
   "date_created": "2025-07-01",
+  "text_from": "title",
   "repeated": ""
  },
  {
@@ -2987,6 +3285,7 @@
   "essay_type": "Agree or Disagree",
   "topic": "Society and Culture",
   "date_created": "2025-07-01",
+  "text_from": "title",
   "repeated": ""
  },
  {
@@ -2997,6 +3296,7 @@
   "essay_type": "Positive or Negative Development",
   "topic": "Entertainment",
   "date_created": "2025-07-01",
+  "text_from": "title",
   "repeated": ""
  },
  {
@@ -3007,6 +3307,7 @@
   "essay_type": "Advantages and Disadvantages",
   "topic": "Science and Technology",
   "date_created": "2025-06-27",
+  "text_from": "title",
   "repeated": ""
  },
  {
@@ -3017,6 +3318,7 @@
   "essay_type": "Agree or Disagree",
   "topic": "Education",
   "date_created": "2025-06-27",
+  "text_from": "title",
   "repeated": "yes"
  },
  {
@@ -3027,6 +3329,7 @@
   "essay_type": "Two-Part Question",
   "topic": "Work and Careers",
   "date_created": "2025-06-16",
+  "text_from": "title",
   "repeated": ""
  },
  {
@@ -3037,6 +3340,7 @@
   "essay_type": "Two-Part Question",
   "topic": "Urbanization and Housing",
   "date_created": "2025-06-16",
+  "text_from": "title",
   "repeated": ""
  },
  {
@@ -3047,6 +3351,7 @@
   "essay_type": "Agree or Disagree",
   "topic": "Society and Culture",
   "date_created": "2025-06-16",
+  "text_from": "title",
   "repeated": ""
  },
  {
@@ -3057,6 +3362,7 @@
   "essay_type": "Two-Part Question",
   "topic": "Society and Culture",
   "date_created": "2025-06-13",
+  "text_from": "title",
   "repeated": ""
  },
  {
@@ -3067,6 +3373,7 @@
   "essay_type": "Two-Part Question",
   "topic": "Society and Culture",
   "date_created": "2025-06-13",
+  "text_from": "title",
   "repeated": ""
  },
  {
@@ -3077,16 +3384,18 @@
   "essay_type": "Two-Part Question",
   "topic": "Society and Culture",
   "date_created": "2025-06-13",
+  "text_from": "title",
   "repeated": ""
  },
  {
   "source": "Actual Tests",
   "quiz_id": 4719,
   "quiz_title": "[09/05/2025] Should government support only be provided for scientific research?",
-  "prompt": "[09/05/2025] Should government support only be provided for scientific research?",
+  "prompt": "Money offered for post graduate research is limited; as a consequence, some people argue that financial support from the government should only be provided for scientific research rather than research for less useful subjects. Do you agree or disagree?",
   "essay_type": "Agree or Disagree",
   "topic": "Society and Culture",
   "date_created": "2025-06-13",
+  "text_from": "content_writing",
   "repeated": ""
  },
  {
@@ -3097,6 +3406,7 @@
   "essay_type": "Two-Part Question",
   "topic": "Urbanization and Housing",
   "date_created": "2025-06-13",
+  "text_from": "title",
   "repeated": ""
  },
  {
@@ -3107,6 +3417,7 @@
   "essay_type": "Two-Part Question",
   "topic": "Society and Culture",
   "date_created": "2025-06-13",
+  "text_from": "title",
   "repeated": ""
  },
  {
@@ -3117,6 +3428,7 @@
   "essay_type": "Two-Part Question",
   "topic": "Health",
   "date_created": "2025-06-13",
+  "text_from": "title",
   "repeated": ""
  },
  {
@@ -3127,6 +3439,7 @@
   "essay_type": "Two-Part Question",
   "topic": "Society and Culture",
   "date_created": "2025-06-11",
+  "text_from": "title",
   "repeated": ""
  },
  {
@@ -3137,6 +3450,7 @@
   "essay_type": "Two-Part Question",
   "topic": "Society and Culture / Other Topics",
   "date_created": "2025-06-11",
+  "text_from": "title",
   "repeated": ""
  },
  {
@@ -3147,6 +3461,7 @@
   "essay_type": "Agree or Disagree",
   "topic": "Society and Culture / Other Topics",
   "date_created": "2025-06-07",
+  "text_from": "title",
   "repeated": ""
  },
  {
@@ -3157,6 +3472,7 @@
   "essay_type": "Agree or Disagree",
   "topic": "Society and Culture",
   "date_created": "2025-06-06",
+  "text_from": "title",
   "repeated": ""
  },
  {
@@ -3167,6 +3483,7 @@
   "essay_type": "Advantages and Disadvantages",
   "topic": "Work and Careers",
   "date_created": "2025-06-06",
+  "text_from": "title",
   "repeated": ""
  },
  {
@@ -3177,6 +3494,7 @@
   "essay_type": "Discussion",
   "topic": "Society and Culture",
   "date_created": "2025-06-01",
+  "text_from": "title",
   "repeated": ""
  },
  {
@@ -3187,6 +3505,7 @@
   "essay_type": "Discussion",
   "topic": "Society and Culture",
   "date_created": "2025-06-01",
+  "text_from": "title",
   "repeated": ""
  },
  {
@@ -3197,6 +3516,7 @@
   "essay_type": "Advantages and Disadvantages",
   "topic": "Society and Culture",
   "date_created": "2025-05-31",
+  "text_from": "title",
   "repeated": "yes"
  },
  {
@@ -3207,16 +3527,18 @@
   "essay_type": "Agree or Disagree",
   "topic": "Society and Culture",
   "date_created": "2025-05-31",
+  "text_from": "title",
   "repeated": ""
  },
  {
   "source": "Actual Tests",
   "quiz_id": 4658,
   "quiz_title": "[10/10/2024] Economic growth: against poverty or at the expense of the environment?",
-  "prompt": "[10/10/2024] Economic growth: against poverty or at the expense of the environment?",
+  "prompt": "Some people say economic growth is the only way to end world poverty and hunger, while others say economic growth is damaging the environment and must stop. Discuss both views and give your own opinion.",
   "essay_type": "Discussion",
   "topic": "Environment / Economics",
   "date_created": "2025-05-30",
+  "text_from": "content_writing",
   "repeated": ""
  },
  {
@@ -3227,6 +3549,7 @@
   "essay_type": "Positive or Negative Development",
   "topic": "Society and Culture",
   "date_created": "2025-05-30",
+  "text_from": "title",
   "repeated": ""
  },
  {
@@ -3237,6 +3560,7 @@
   "essay_type": "Agree or Disagree",
   "topic": "Health / Entertainment / Science and Technology",
   "date_created": "2025-05-30",
+  "text_from": "title",
   "repeated": ""
  },
  {
@@ -3247,6 +3571,7 @@
   "essay_type": "Positive or Negative Development",
   "topic": "Society and Culture",
   "date_created": "2025-05-29",
+  "text_from": "title",
   "repeated": ""
  },
  {
@@ -3257,6 +3582,7 @@
   "essay_type": "Agree or Disagree",
   "topic": "Environment",
   "date_created": "2025-05-24",
+  "text_from": "title",
   "repeated": ""
  },
  {
@@ -3267,16 +3593,18 @@
   "essay_type": "Discussion",
   "topic": "Work and Careers / Education",
   "date_created": "2025-05-21",
+  "text_from": "title",
   "repeated": ""
  },
  {
   "source": "Actual Tests",
   "quiz_id": 4121,
   "quiz_title": "[14/01/2025] Should new teachers and doctors be required to work in rural areas?",
-  "prompt": "In many countries, good schools and medical facilities are available only in cities. Some people think new teachers and doctors should be required to work in rural areas for a few years, but others think everyone should be free to choose where they work.",
+  "prompt": "In many countries, good schools and medical facilities are available only in cities. Some people think new teachers and doctors should be required to work in rural areas for a few years, but others think everyone should be free to choose where they work. Discuss both views and give your opinion.",
   "essay_type": "Discussion",
   "topic": "Work and Careers / Society and Culture",
   "date_created": "2025-05-19",
+  "text_from": "content_writing (title was cut at 255 characters)",
   "repeated": ""
  },
  {
@@ -3287,6 +3615,7 @@
   "essay_type": "Discussion",
   "topic": "Government & Criminal Justice",
   "date_created": "2025-05-19",
+  "text_from": "title",
   "repeated": ""
  },
  {
@@ -3297,6 +3626,7 @@
   "essay_type": "Agree or Disagree",
   "topic": "Society and Culture",
   "date_created": "2025-05-17",
+  "text_from": "title",
   "repeated": ""
  },
  {
@@ -3307,16 +3637,18 @@
   "essay_type": "Positive or Negative Development",
   "topic": "Society and Culture",
   "date_created": "2025-05-17",
+  "text_from": "title",
   "repeated": ""
  },
  {
   "source": "Actual Tests",
   "quiz_id": 4113,
   "quiz_title": "[07/11/2024] Junk food impacts",
-  "prompt": "Experts agree that eating too much junk food negatively impacts health. While some believe education can address this problem, others doubt its effectiveness. Discuss both views and give your own opinions",
+  "prompt": "Experts agree that eating too much junk food negatively impacts health. While some believe education can address this problem, others doubt its effectiveness. Discuss both views and give your own opinions.",
   "essay_type": "Discussion",
   "topic": "Health",
   "date_created": "2025-05-16",
+  "text_from": "title",
   "repeated": ""
  },
  {
@@ -3327,6 +3659,7 @@
   "essay_type": "Agree or Disagree",
   "topic": "Government & Criminal Justice",
   "date_created": "2025-05-16",
+  "text_from": "title",
   "repeated": ""
  },
  {
@@ -3337,6 +3670,7 @@
   "essay_type": "Positive or Negative Development",
   "topic": "Travel and Transportation",
   "date_created": "2025-05-16",
+  "text_from": "title",
   "repeated": ""
  },
  {
@@ -3347,6 +3681,7 @@
   "essay_type": "Agree or Disagree",
   "topic": "Government & Criminal Justice",
   "date_created": "2025-05-16",
+  "text_from": "title",
   "repeated": ""
  },
  {
@@ -3357,6 +3692,7 @@
   "essay_type": "Advantages and Disadvantages",
   "topic": "Society and Culture",
   "date_created": "2025-05-16",
+  "text_from": "title",
   "repeated": ""
  },
  {
@@ -3367,6 +3703,7 @@
   "essay_type": "Discussion",
   "topic": "Society and Culture",
   "date_created": "2025-05-16",
+  "text_from": "title",
   "repeated": ""
  },
  {
@@ -3377,6 +3714,7 @@
   "essay_type": "Discussion",
   "topic": "Science and Technology",
   "date_created": "2025-05-15",
+  "text_from": "title",
   "repeated": ""
  },
  {
@@ -3387,6 +3725,7 @@
   "essay_type": "Positive or Negative Development",
   "topic": "Society and Culture",
   "date_created": "2025-05-15",
+  "text_from": "title",
   "repeated": ""
  },
  {
@@ -3397,6 +3736,7 @@
   "essay_type": "Agree or Disagree",
   "topic": "Society and Culture",
   "date_created": "2025-05-15",
+  "text_from": "title",
   "repeated": ""
  },
  {
@@ -3407,6 +3747,7 @@
   "essay_type": "Discussion",
   "topic": "Society and Culture",
   "date_created": "2025-05-15",
+  "text_from": "title",
   "repeated": ""
  },
  {
@@ -3417,6 +3758,7 @@
   "essay_type": "Discussion",
   "topic": "Economics",
   "date_created": "2025-05-15",
+  "text_from": "title",
   "repeated": ""
  },
  {
@@ -3427,6 +3769,7 @@
   "essay_type": "Agree or Disagree",
   "topic": "Government & Criminal Justice",
   "date_created": "2025-05-15",
+  "text_from": "title",
   "repeated": ""
  },
  {
@@ -3437,6 +3780,7 @@
   "essay_type": "Agree or Disagree",
   "topic": "Society and Culture",
   "date_created": "2025-05-15",
+  "text_from": "title",
   "repeated": ""
  },
  {
@@ -3447,6 +3791,7 @@
   "essay_type": "Advantages and Disadvantages",
   "topic": "Society and Culture",
   "date_created": "2025-05-15",
+  "text_from": "title",
   "repeated": ""
  },
  {
@@ -3457,6 +3802,7 @@
   "essay_type": "Discussion",
   "topic": "Science and Technology",
   "date_created": "2025-05-14",
+  "text_from": "title",
   "repeated": ""
  },
  {
@@ -3467,6 +3813,7 @@
   "essay_type": "Discussion",
   "topic": "Society and Culture",
   "date_created": "2025-05-14",
+  "text_from": "title",
   "repeated": ""
  },
  {
@@ -3477,6 +3824,7 @@
   "essay_type": "Agree or Disagree",
   "topic": "Society and Culture",
   "date_created": "2025-05-11",
+  "text_from": "title",
   "repeated": ""
  },
  {
@@ -3487,16 +3835,18 @@
   "essay_type": "Advantages and Disadvantages",
   "topic": "Society and Culture",
   "date_created": "2025-03-13",
+  "text_from": "title",
   "repeated": "yes"
  },
  {
   "source": "Actual Tests",
   "quiz_id": 3509,
   "quiz_title": "[13/2/2025] Should unhealthy foods be banned?",
-  "prompt": "Some people think that shops should not be allowed to sell any food or drink that has scientifically been proven to have bad effects on people’s health. To what extent do you agree or disagree？",
+  "prompt": "Some people think that shops should not be allowed to sell any food or drink that has scientifically been proven to have bad effects on people’s health. To what extent do you agree or disagree?",
   "essay_type": "Agree or Disagree",
   "topic": "Health",
   "date_created": "2025-03-13",
+  "text_from": "title",
   "repeated": ""
  },
  {
@@ -3507,6 +3857,7 @@
   "essay_type": "Discussion",
   "topic": "Society and Culture",
   "date_created": "2025-03-13",
+  "text_from": "title",
   "repeated": ""
  },
  {
@@ -3517,6 +3868,7 @@
   "essay_type": "Causes, Problems and Solutions",
   "topic": "Society and Culture",
   "date_created": "2025-01-15",
+  "text_from": "title",
   "repeated": "yes"
  },
  {
@@ -3527,6 +3879,7 @@
   "essay_type": "Agree or Disagree",
   "topic": "Work and Careers",
   "date_created": "2025-01-09",
+  "text_from": "title",
   "repeated": ""
  },
  {
@@ -3537,6 +3890,7 @@
   "essay_type": "Agree or Disagree",
   "topic": "Travel and Transportation",
   "date_created": "2025-01-09",
+  "text_from": "title",
   "repeated": ""
  },
  {
@@ -3547,6 +3901,7 @@
   "essay_type": "Agree or Disagree",
   "topic": "Society and Culture",
   "date_created": "2024-12-15",
+  "text_from": "title",
   "repeated": ""
  },
  {
@@ -3557,6 +3912,7 @@
   "essay_type": "Discussion",
   "topic": "Work and Careers",
   "date_created": "2024-12-15",
+  "text_from": "title",
   "repeated": ""
  },
  {
@@ -3567,6 +3923,7 @@
   "essay_type": "Agree or Disagree",
   "topic": "Work and Careers",
   "date_created": "2024-12-15",
+  "text_from": "title",
   "repeated": "yes"
  },
  {
@@ -3577,6 +3934,7 @@
   "essay_type": "Discussion",
   "topic": "Society and Culture",
   "date_created": "2024-11-16",
+  "text_from": "title",
   "repeated": ""
  },
  {
@@ -3587,6 +3945,7 @@
   "essay_type": "Agree or Disagree",
   "topic": "Government & Criminal Justice",
   "date_created": "2024-10-14",
+  "text_from": "title",
   "repeated": "yes"
  },
  {
@@ -3597,6 +3956,7 @@
   "essay_type": "Causes, Problems and Solutions",
   "topic": "Environment",
   "date_created": "2024-10-07",
+  "text_from": "title",
   "repeated": ""
  },
  {
@@ -3607,6 +3967,7 @@
   "essay_type": "Discussion",
   "topic": "Society and Culture",
   "date_created": "2024-09-27",
+  "text_from": "title",
   "repeated": ""
  },
  {
@@ -3617,6 +3978,7 @@
   "essay_type": "Causes, Problems and Solutions",
   "topic": "Government & Criminal Justice",
   "date_created": "2024-09-27",
+  "text_from": "title",
   "repeated": ""
  },
  {
@@ -3627,6 +3989,7 @@
   "essay_type": "Agree or Disagree",
   "topic": "Government & Criminal Justice",
   "date_created": "2024-09-27",
+  "text_from": "title",
   "repeated": "yes"
  },
  {
@@ -3637,16 +4000,18 @@
   "essay_type": "Agree or Disagree",
   "topic": "Education",
   "date_created": "2024-09-27",
+  "text_from": "title",
   "repeated": ""
  },
  {
   "source": "Actual Tests",
   "quiz_id": 2180,
   "quiz_title": "The perfect society",
-  "prompt": "Throughout history, people have dreamed of living in a perfect society, but they have not agreed on what an ideal society would be like. What do you think is the most important element of a perfect society in the modern world? How can we work towards...",
+  "prompt": "Throughout history, people have dreamed of living in a perfect society, but they have not agreed on what an ideal society would be like. What do you think is the most important element of a perfect society in the modern world? How can we work towards achieving an ideal society?",
   "essay_type": "Two-Part Question",
   "topic": "Society and Culture",
   "date_created": "2024-09-23",
+  "text_from": "content_writing",
   "repeated": ""
  },
  {
@@ -3657,6 +4022,7 @@
   "essay_type": "Agree or Disagree",
   "topic": "Society and Culture",
   "date_created": "2024-09-23",
+  "text_from": "title",
   "repeated": ""
  },
  {
@@ -3667,6 +4033,7 @@
   "essay_type": "Agree or Disagree",
   "topic": "Society and Culture",
   "date_created": "2024-09-23",
+  "text_from": "title",
   "repeated": ""
  },
  {
@@ -3677,6 +4044,7 @@
   "essay_type": "Causes, Problems and Solutions",
   "topic": "Education",
   "date_created": "2024-09-23",
+  "text_from": "title",
   "repeated": ""
  },
  {
@@ -3687,6 +4055,7 @@
   "essay_type": "Agree or Disagree",
   "topic": "Entertainment",
   "date_created": "2024-09-23",
+  "text_from": "title",
   "repeated": ""
  },
  {
@@ -3697,6 +4066,7 @@
   "essay_type": "Discussion",
   "topic": "Other Topics",
   "date_created": "2024-09-21",
+  "text_from": "title",
   "repeated": "yes"
  },
  {
@@ -3707,6 +4077,7 @@
   "essay_type": "Causes, Problems and Solutions",
   "topic": "Work and Careers",
   "date_created": "2024-09-20",
+  "text_from": "title",
   "repeated": ""
  },
  {
@@ -3717,6 +4088,7 @@
   "essay_type": "Discussion",
   "topic": "Society and Culture",
   "date_created": "2024-09-19",
+  "text_from": "title",
   "repeated": ""
  },
  {
@@ -3727,6 +4099,7 @@
   "essay_type": "Agree or Disagree",
   "topic": "Work and Careers",
   "date_created": "2024-09-19",
+  "text_from": "title",
   "repeated": ""
  },
  {
@@ -3737,6 +4110,7 @@
   "essay_type": "Agree or Disagree",
   "topic": "Work and Careers",
   "date_created": "2024-09-19",
+  "text_from": "title",
   "repeated": ""
  },
  {
@@ -3747,6 +4121,7 @@
   "essay_type": "Advantages and Disadvantages",
   "topic": "Science and Technology",
   "date_created": "2024-09-18",
+  "text_from": "title",
   "repeated": ""
  },
  {
@@ -3757,6 +4132,7 @@
   "essay_type": "Agree or Disagree",
   "topic": "Government & Criminal Justice",
   "date_created": "2024-09-18",
+  "text_from": "title",
   "repeated": ""
  },
  {
@@ -3767,6 +4143,7 @@
   "essay_type": "Causes, Problems and Solutions",
   "topic": "Work and Careers",
   "date_created": "2024-09-18",
+  "text_from": "title",
   "repeated": ""
  },
  {
@@ -3777,6 +4154,7 @@
   "essay_type": "Causes, Problems and Solutions",
   "topic": "Education",
   "date_created": "2024-09-18",
+  "text_from": "title",
   "repeated": ""
  },
  {
@@ -3787,6 +4165,7 @@
   "essay_type": "Two-Part Question",
   "topic": "Environment",
   "date_created": "2024-09-18",
+  "text_from": "title",
   "repeated": ""
  },
  {
@@ -3797,6 +4176,7 @@
   "essay_type": "Agree or Disagree",
   "topic": "Work and Careers",
   "date_created": "2024-09-18",
+  "text_from": "title",
   "repeated": ""
  },
  {
@@ -3807,6 +4187,7 @@
   "essay_type": "Causes, Problems and Solutions",
   "topic": "Environment",
   "date_created": "2025-10-14",
+  "text_from": "title",
   "repeated": ""
  },
  {
@@ -3817,6 +4198,7 @@
   "essay_type": "Discussion",
   "topic": "Society and Culture",
   "date_created": "2025-10-13",
+  "text_from": "title",
   "repeated": ""
  },
  {
@@ -3827,6 +4209,7 @@
   "essay_type": "Discussion",
   "topic": "Education",
   "date_created": "2025-10-13",
+  "text_from": "title",
   "repeated": ""
  },
  {
@@ -3837,6 +4220,7 @@
   "essay_type": "Discussion",
   "topic": "Society and Culture",
   "date_created": "2025-10-13",
+  "text_from": "title",
   "repeated": "yes"
  },
  {
@@ -3847,6 +4231,7 @@
   "essay_type": "Two-Part Question",
   "topic": "Society and Culture",
   "date_created": "2025-09-29",
+  "text_from": "title",
   "repeated": "yes"
  },
  {
@@ -3857,6 +4242,7 @@
   "essay_type": "Agree or Disagree",
   "topic": "Society and Culture",
   "date_created": "2025-09-29",
+  "text_from": "title",
   "repeated": ""
  },
  {
@@ -3867,6 +4253,7 @@
   "essay_type": "Advantages and Disadvantages",
   "topic": "Entertainment / Education",
   "date_created": "2025-09-29",
+  "text_from": "title",
   "repeated": ""
  },
  {
@@ -3877,6 +4264,7 @@
   "essay_type": "Two-Part Question",
   "topic": "Health",
   "date_created": "2025-09-28",
+  "text_from": "title",
   "repeated": ""
  },
  {
@@ -3887,6 +4275,7 @@
   "essay_type": "Causes, Problems and Solutions",
   "topic": "Environment",
   "date_created": "2025-09-28",
+  "text_from": "title",
   "repeated": ""
  },
  {
@@ -3897,6 +4286,7 @@
   "essay_type": "Agree or Disagree",
   "topic": "Environment",
   "date_created": "2025-09-27",
+  "text_from": "title",
   "repeated": ""
  },
  {
@@ -3907,16 +4297,18 @@
   "essay_type": "Agree or Disagree",
   "topic": "Economics",
   "date_created": "2025-09-17",
+  "text_from": "title",
   "repeated": ""
  },
  {
   "source": "Forecast T9-12/2025",
   "quiz_id": 5485,
   "quiz_title": "[Forecast T9-T12/2025] - Learning methods for practical skills",
-  "prompt": "Some people think that adults should learn practical skills by themselves, while others believe that learning from a teacher in a classroom is better. Discuss both views and give your own opinion",
+  "prompt": "Some people think that adults should learn practical skills by themselves, while others believe that learning from a teacher in a classroom is better. Discuss both views and give your own opinion.",
   "essay_type": "Discussion",
   "topic": "Education",
   "date_created": "2025-09-17",
+  "text_from": "title",
   "repeated": ""
  },
  {
@@ -3927,16 +4319,18 @@
   "essay_type": "Positive or Negative Development",
   "topic": "Work and Careers",
   "date_created": "2025-09-17",
+  "text_from": "title",
   "repeated": ""
  },
  {
   "source": "Forecast T9-12/2025",
   "quiz_id": 3341,
   "quiz_title": "[Forecast T9-T12/2025] Robots performing tasks at home and work",
-  "prompt": "Today, there are many tasks at home or work that have been done by robots. Is this a positive or negative development？",
+  "prompt": "Today, there are many tasks at home or work that have been done by robots. Is this a positive or negative development?",
   "essay_type": "Positive or Negative Development",
   "topic": "Science and Technology",
   "date_created": "2025-01-07",
+  "text_from": "title",
   "repeated": ""
  },
  {
@@ -3947,6 +4341,7 @@
   "essay_type": "Advantages and Disadvantages",
   "topic": "Science and Technology",
   "date_created": "2026-08-27",
+  "text_from": "title",
   "repeated": ""
  },
  {
@@ -3957,6 +4352,7 @@
   "essay_type": "Discussion",
   "topic": "Society and Culture",
   "date_created": "2026-08-26",
+  "text_from": "title",
   "repeated": "yes"
  },
  {
@@ -3967,6 +4363,7 @@
   "essay_type": "Discussion",
   "topic": "Society and Culture",
   "date_created": "2026-08-26",
+  "text_from": "title",
   "repeated": ""
  },
  {
@@ -3977,6 +4374,7 @@
   "essay_type": "Advantages and Disadvantages",
   "topic": "Education",
   "date_created": "2026-07-28",
+  "text_from": "title",
   "repeated": ""
  },
  {
@@ -3987,6 +4385,7 @@
   "essay_type": "Discussion",
   "topic": "Economics / Society and Culture",
   "date_created": "2026-07-28",
+  "text_from": "title",
   "repeated": ""
  },
  {
@@ -3997,6 +4396,7 @@
   "essay_type": "Agree or Disagree",
   "topic": "Society and Culture",
   "date_created": "2026-07-27",
+  "text_from": "title",
   "repeated": ""
  },
  {
@@ -4007,6 +4407,7 @@
   "essay_type": "Discussion",
   "topic": "Science and Technology",
   "date_created": "2026-06-27",
+  "text_from": "title",
   "repeated": ""
  },
  {
@@ -4017,6 +4418,7 @@
   "essay_type": "Discussion",
   "topic": "Science and Technology",
   "date_created": "2026-01-14",
+  "text_from": "title",
   "repeated": "yes"
  },
  {
@@ -4027,6 +4429,7 @@
   "essay_type": "Discussion",
   "topic": "Society and Culture",
   "date_created": "2026-01-14",
+  "text_from": "title",
   "repeated": "yes"
  },
  {
@@ -4037,16 +4440,18 @@
   "essay_type": "Agree or Disagree",
   "topic": "Education",
   "date_created": "2026-01-14",
+  "text_from": "title",
   "repeated": ""
  },
  {
   "source": "IELTS Insights",
   "quiz_id": 6132,
   "quiz_title": "[IELTS INSIGHTS] - Subject-specific or Mixed-ability?",
-  "prompt": "Some people think that schools should select students according to their academic abilities, while others believe that it is better to have students with different abilities studying together. Discuss both views and state your own opinion",
+  "prompt": "Some people think that schools should select students according to their academic abilities, while others believe that it is better to have students with different abilities studying together. Discuss both views and state your own opinion.",
   "essay_type": "Discussion",
   "topic": "Education",
   "date_created": "2025-10-15",
+  "text_from": "title",
   "repeated": ""
  },
  {
@@ -4057,6 +4462,7 @@
   "essay_type": "Agree or Disagree",
   "topic": "Society and Culture",
   "date_created": "2025-10-15",
+  "text_from": "title",
   "repeated": ""
  },
  {
@@ -4067,6 +4473,7 @@
   "essay_type": "Two-Part Question",
   "topic": "Society and Culture",
   "date_created": "2025-10-15",
+  "text_from": "title",
   "repeated": ""
  },
  {
@@ -4077,6 +4484,7 @@
   "essay_type": "Two-Part Question",
   "topic": "Society and Culture / Entertainment",
   "date_created": "2025-09-27",
+  "text_from": "title",
   "repeated": "yes"
  },
  {
@@ -4087,6 +4495,7 @@
   "essay_type": "Agree or Disagree",
   "topic": "Society and Culture",
   "date_created": "2025-06-01",
+  "text_from": "title",
   "repeated": ""
  },
  {
@@ -4097,6 +4506,7 @@
   "essay_type": "Advantages and Disadvantages",
   "topic": "Society and Culture",
   "date_created": "2025-05-25",
+  "text_from": "title",
   "repeated": "yes"
  }
 ]
