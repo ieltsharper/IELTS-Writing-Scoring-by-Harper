@@ -8,7 +8,9 @@ import { essayLabel } from '../category';
 import { ApiError, bool, type Ctx, type EssayRow, num, parseJson } from '../context';
 import { clearDashboardCache } from '../dashboardCache';
 import { MAX_CELL } from '../db';
-import { archiveEssay, trashEssayFiles } from '../drive';
+import { archiveEssay, renameEssayFolder, trashEssayFiles } from '../drive';
+import { type SendOutcome, sendEmail } from '../email';
+import { resultJob } from '../emailJobs';
 import type { ActionDef } from '../router';
 import type { Row } from '../schema';
 import { Reader } from '../validate';
@@ -379,8 +381,66 @@ function deleteEssay(ctx: Ctx, payload: unknown) {
   return { deleted: true };
 }
 
+/**
+ * The teacher picked the wrong student for an essay: move the essay, with its score and
+ * error log, to another student. When the essay is already scored and `notify` is set, the
+ * result email goes to the new student (the first one was sent to the old student, if at all).
+ */
+function changeEssayStudent(ctx: Ctx, payload: unknown) {
+  const r = new Reader(payload);
+  const essayId = r.id('essayId');
+  const studentId = r.id('studentId');
+  const notify = r.bool('notify');
+  r.done();
+  const essay = loadEssay(ctx, essayId);
+  const student = ctx.db.byId('Users', studentId);
+  if (!student || student.role === 'admin') {
+    throw new ApiError('not_found', 'Student not found.', { studentId: 'Unknown student' });
+  }
+  if (essay.student_id === studentId) {
+    throw new ApiError('conflict', 'This essay already belongs to that student.');
+  }
+  if (essay.status === 'draft') {
+    throw new ApiError('conflict', 'Drafts cannot be moved to another student.');
+  }
+  if (essay.parent_essay_id || ctx.db.findOne('Essays', (e) => e.parent_essay_id === essay.id)) {
+    throw new ApiError(
+      'conflict',
+      'This essay is part of a rewrite. Rewrites must stay with the same student, so delete the rewrite first.',
+    );
+  }
+  if (
+    essay.assignment_id &&
+    ctx.db.findOne(
+      'Essays',
+      (e) =>
+        e.assignment_id === essay.assignment_id && e.student_id === studentId && e.id !== essay.id,
+    )
+  ) {
+    throw new ApiError('conflict', `${student.name} has already submitted this assignment.`);
+  }
+
+  const oldStudentId = essay.student_id;
+  ctx.db.update('Essays', (e) => e.id === essay.id, { student_id: studentId });
+  ctx.db.update('ErrorLog', (x) => x.essay_id === essay.id, { student_id: studentId });
+  renameEssayFolder(ctx, essay.id);
+  clearDashboardCache(ctx, oldStudentId);
+  clearDashboardCache(ctx, studentId);
+
+  let email: SendOutcome | 'none' = 'none';
+  if (notify && essay.status === 'scored') {
+    // A new version, so the "already sent" check for the old student does not block it.
+    email = sendEmail(
+      ctx,
+      resultJob(ctx, loadEssay(ctx, essay.id), 'result', `moved-${ctx.now.getTime()}`),
+    );
+  }
+  return { studentId, studentName: student.name, email };
+}
+
 export const adminActions: Record<string, ActionDef> = {
   'admin.essays.delete': { write: true, handler: (ctx, p) => deleteEssay(ctx, p) },
+  'admin.essays.changeStudent': { write: true, handler: (ctx, p) => changeEssayStudent(ctx, p) },
   'admin.queue': { write: false, handler: (ctx, p) => queue(ctx, p) },
   'admin.essay': { write: false, handler: (ctx, p) => adminEssay(ctx, p) },
   'admin.essayImage': {

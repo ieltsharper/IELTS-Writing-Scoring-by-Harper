@@ -42,6 +42,7 @@ import {
 } from '../../ui/components';
 import { type CategoryValues, categoryFields } from '../../ui/categoryFields';
 import { copyText } from '../../ui/clipboard';
+import { changeStudentControl } from './changeStudent';
 import { deleteEssayButton } from './deleteEssay';
 import { exportFeedbackButton } from './exportFeedback';
 import { precheckPanel } from './precheckPanel';
@@ -1146,6 +1147,12 @@ function buildScoring(data: AdminEssayResponse, reload: () => void): Child {
     'btn btn-small btn-danger',
   );
   const exportBtn = exportFeedbackButton(data);
+  const change = changeStudentControl(
+    { id: essay.id, scored: essay.queueStatus === 'scored' },
+    data.student ? { id: data.student.id, name: data.student.name } : null,
+    () => dirty,
+    reload,
+  );
   const pageEl = page(
     `Score: ${data.student?.name ?? 'Student'} – ${essay.topic}`,
     h(
@@ -1154,10 +1161,13 @@ function buildScoring(data: AdminEssayResponse, reload: () => void): Child {
       link('/admin', '← Back to the queue'),
       ' ',
       exportBtn ? [exportBtn.button, ' ', exportBtn.status, ' '] : null,
+      change.button,
+      ' ',
       del.button,
       ' ',
       del.status,
     ),
+    change.panel,
     h('div', { class: 'scoring-layout' }, essayPanel, referencePanel, formPanel),
   );
   // The scoring page uses the full screen width so the three panels have room.
