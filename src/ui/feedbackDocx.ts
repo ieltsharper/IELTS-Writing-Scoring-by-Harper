@@ -10,7 +10,7 @@ import {
   type Criterion,
   type TaskType,
 } from '../../shared/constants';
-import { formatBand } from '../../shared/band';
+import { formatBand, formatComponentBand } from '../../shared/band';
 import { inlineLayout } from '../../shared/inlineLayout';
 import { buildZip } from './zipWriter';
 
@@ -162,9 +162,9 @@ function scoreTable(input: FeedbackDocInput): string {
     `<w:tblCellMar><w:left w:w="100" w:type="dxa"/><w:right w:w="100" w:type="dxa"/></w:tblCellMar></w:tblPr>` +
     `<w:tblGrid><w:gridCol w:w="${w1}"/><w:gridCol w:w="${w2}"/></w:tblGrid>` +
     row('Criterion', 'Band', { head: true }) +
-    CRITERIA.map((c) => row(criterionLabel(c, input.taskType), formatBand(input.criteria[c]))).join(
-      '',
-    ) +
+    CRITERIA.map((c) =>
+      row(criterionLabel(c, input.taskType), formatComponentBand(input.criteria[c])),
+    ).join('') +
     row('Overall', formatBand(input.overall), { bold: true }) +
     `</w:tbl>`
   );

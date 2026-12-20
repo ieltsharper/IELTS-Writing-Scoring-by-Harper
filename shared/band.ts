@@ -42,3 +42,40 @@ export function formatBand(value: number | null | undefined): string {
   if (value === null || value === undefined || Number.isNaN(value)) return '–';
   return value.toFixed(1);
 }
+
+/**
+ * Display form of a criterion score. The real exam gives whole bands for each
+ * criterion, so a half band is written as the whole band above it with a minus:
+ * 6.5 → "7.0-", 5.5 → "6.0-". Whole bands stay as "7.0". The stored number does
+ * not change (it is still 6.5), so averages and the overall band are unaffected.
+ * Use formatBand for overall bands, which may end in .5.
+ */
+export function formatComponentBand(value: number | null | undefined): string {
+  if (value === null || value === undefined || Number.isNaN(value)) return '–';
+  if (Number.isInteger(value)) return value.toFixed(1);
+  return `${(Math.floor(value) + 1).toFixed(1)}-`;
+}
+
+/**
+ * Read a criterion score typed by hand. Accepts "7", "7.0", "6.5", "7-", "7.0-"
+ * (a half band below 7), and "6+" (a half band above 6). Empty text is "no score".
+ * Returns ok: false for anything else, including bands outside 0 to 9.
+ */
+export function parseBandInput(
+  text: string,
+): { ok: true; value: number | null } | { ok: false } {
+  const t = text
+    .trim()
+    .replace(/[\u2212\u2013\u2014]/g, '-')
+    .replace(',', '.')
+    .replace(/\s+/g, '');
+  if (t === '') return { ok: true, value: null };
+  // The sign only follows a whole band ("7-", "7.0-"); "6.5-" is not a score.
+  const signed = /^(\d+)(?:\.0+)?([-+])$/.exec(t);
+  const value = signed
+    ? Number(signed[1]) + (signed[2] === '-' ? -0.5 : 0.5)
+    : /^\d+(?:\.\d+)?$/.test(t)
+      ? Number(t)
+      : NaN;
+  return isValidBand(value) ? { ok: true, value } : { ok: false };
+}

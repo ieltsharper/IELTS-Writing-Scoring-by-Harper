@@ -1,6 +1,6 @@
 // Email content: table-based HTML that renders in Gmail and Outlook, plus a
 // plain-text version. All dynamic text goes through escapeHtml.
-import { formatBand } from '../../shared/band';
+import { formatBand, formatComponentBand } from '../../shared/band';
 import { CRITERIA, CRITERION_SHORT, type Criterion } from '../../shared/constants';
 import { markdownToEmailHtml, markdownToPlainText } from '../../shared/emailMarkdown';
 import { escapeHtml as e } from '../../shared/escape';
@@ -258,7 +258,7 @@ function buildResultEmail(d: ResultEmailData, compact: boolean): MailMessage {
   const rows = d.criteria
     .map(
       (c) =>
-        `<tr><td style="padding:6px 8px;border-bottom:1px solid #e5e7eb">${e(c.label)}</td><td align="right" style="padding:6px 8px;border-bottom:1px solid #e5e7eb;font-weight:bold">${e(formatBand(c.score))}</td></tr>`,
+        `<tr><td style="padding:6px 8px;border-bottom:1px solid #e5e7eb">${e(c.label)}</td><td align="right" style="padding:6px 8px;border-bottom:1px solid #e5e7eb;font-weight:bold">${e(formatComponentBand(c.score))}</td></tr>`,
     )
     .join('');
   const rewrite = d.rewriteDue
@@ -312,7 +312,7 @@ function buildResultEmail(d: ResultEmailData, compact: boolean): MailMessage {
     '',
     `${d.taskTypeLabel} · ${d.topic} · ${d.modeLabel}`,
     `Overall band: ${formatBand(d.overall)}`,
-    ...d.criteria.map((c) => `${c.label}: ${formatBand(c.score)}`),
+    ...d.criteria.map((c) => `${c.label}: ${formatComponentBand(c.score)}`),
     ...(d.rewriteDue ? ['', `Rewrite required by ${d.rewriteDue}.`] : []),
     ...(d.generalComment.trim() || d.feedback.some((x) => x.text.trim())
       ? [

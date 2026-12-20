@@ -96,7 +96,9 @@ test('student submits an essay; admin scores it with Claude and an external tool
       },
     ],
   };
-  await page.getByRole('button', { name: 'Paste Claude draft' }).click();
+  // The right half walks through the stages; stage 1 (Claude) is open first.
+  const stage = (name: RegExp) =>
+    page.getByRole('navigation', { name: 'Scoring stages' }).getByRole('button', { name }).click();
   await page
     .getByLabel('Claude reply')
     .fill('```json\n' + JSON.stringify(claudeReply, null, 2) + '\n```');
@@ -108,18 +110,19 @@ test('student submits an essay; admin scores it with Claude and an external tool
   await expect(page.locator('mark.err')).toHaveCount(2);
 
   // ---- Pastes one external result ----
+  await stage(/Other tools/);
   await page.getByRole('tab', { name: 'AI4IELTS' }).click();
   const ai = page
     .getByRole('tabpanel')
     .filter({ has: page.getByRole('button', { name: 'Save AI4IELTS result' }) });
-  await ai.getByLabel('Task Response').selectOption('7.5');
-  await ai.getByLabel('Grammatical Range and Accuracy').selectOption('7.0');
+  await ai.getByLabel('Task Response').fill('7.5');
+  await ai.getByLabel('Grammatical Range and Accuracy').fill('7.0');
   await ai.getByLabel(/AI4IELTS feedback/).fill('Great essay! <script>alert(1)</script>');
   await ai.getByRole('button', { name: 'Save AI4IELTS result' }).click();
   await expect(page.getByText(/AI4IELTS result saved/)).toBeVisible();
 
   // ---- Loads Claude's reconciled result (notes, then revised JSON) into the form ----
-  await page.getByRole('tab', { name: 'Claude draft' }).click();
+  await stage(/Reconcile/);
   const reconciled = {
     ...claudeReply,
     scores: { task: 7, coherence: 6.5, lexical: 6, grammar: 6.5 },
@@ -135,15 +138,20 @@ test('student submits an essay; admin scores it with Claude and an external tool
   await page.getByRole('button', { name: 'Load reconciled result into form' }).click();
   await page.getByRole('dialog').getByRole('button', { name: 'Load into form' }).click();
   await expect(page.getByText(/Claude’s reconciled result is loaded/)).toBeVisible();
-  await expect(page.locator('select[name="score-grammar"]')).toHaveValue('6.5');
+  // Loading jumps to the Scores stage; a half band shows as the band below it with a minus.
+  await expect(page.locator('input[name="score-grammar"]')).toHaveValue('7.0-');
   await expect(page.locator('output.overall')).toHaveText('Overall band 6.5');
   await expect(page.locator('mark.err')).toHaveCount(2);
 
   // ---- Edits a score ----
-  await page.locator('select[name="score-grammar"]').selectOption('5.0');
+  await page.locator('input[name="score-grammar"]').fill('6-');
+  await page.locator('input[name="score-grammar"]').blur();
+  await expect(page.locator('input[name="score-grammar"]')).toHaveValue('6.0-');
+  await page.locator('input[name="score-grammar"]').fill('5');
   await expect(page.locator('output.overall')).toHaveText('Overall band 6.0'); // (7+6.5+6+5)/4 = 6.125 → 6.0
 
   // ---- Sets a rewrite ----
+  await stage(/Finish/);
   await page.getByLabel('Rewrite required').check();
   await page.locator('input[name="rewrite.dueDate"]').fill('2099-01-31');
   await page
@@ -151,7 +159,7 @@ test('student submits an essay; admin scores it with Claude and an external tool
     .fill('Fix the spelling and agreement errors.');
 
   // ---- Adds a sample essay at the teacher's band, drafted with Claude ----
-  await page.getByLabel('Band of the sample').selectOption('7.5');
+  await page.getByLabel('Band of the sample').fill('7.5');
   await page.getByText('Draft the sample with Claude').click();
   await page.getByRole('button', { name: 'Copy sample prompt' }).click();
   await expect(page.getByText('Sample prompt copied.')).toBeVisible();

@@ -1,5 +1,60 @@
 import { describe, expect, it } from 'vitest';
-import { isValidBand, overallBand, roundBand } from '../../shared/band';
+import {
+  formatComponentBand,
+  isValidBand,
+  overallBand,
+  parseBandInput,
+  roundBand,
+} from '../../shared/band';
+
+describe('component band display and input', () => {
+  it.each([
+    [6, '6.0'],
+    [6.5, '7.0-'],
+    [5.5, '6.0-'],
+    [0.5, '1.0-'],
+    [8.5, '9.0-'],
+    [9, '9.0'],
+    [0, '0.0'],
+  ])('shows %s as %s', (value, text) => {
+    expect(formatComponentBand(value)).toBe(text);
+  });
+
+  it('shows a dash when there is no score', () => {
+    expect(formatComponentBand(null)).toBe('–');
+    expect(formatComponentBand(undefined)).toBe('–');
+  });
+
+  it.each([
+    ['7', 7],
+    ['7.0', 7],
+    ['6.5', 6.5],
+    ['7-', 6.5],
+    ['7.0-', 6.5],
+    [' 7 - ', 6.5],
+    ['7\u2212', 6.5],
+    ['6+', 6.5],
+    ['6,5', 6.5],
+    ['', null],
+    ['  ', null],
+  ])('reads %j as %s', (text, value) => {
+    expect(parseBandInput(text)).toEqual({ ok: true, value });
+  });
+
+  it.each(['7.3', '10', '9.5', '9+', '0-', '6.5-', 'abc', '--', '-7', '7--'])(
+    'rejects %j',
+    (text) => {
+      expect(parseBandInput(text)).toEqual({ ok: false });
+    },
+  );
+
+  it('round-trips every half band', () => {
+    for (let i = 0; i <= 18; i++) {
+      const v = i / 2;
+      expect(parseBandInput(formatComponentBand(v))).toEqual({ ok: true, value: v });
+    }
+  });
+});
 
 describe('band rounding (acceptance check)', () => {
   it.each([

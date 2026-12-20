@@ -1,5 +1,11 @@
-// Admin scoring page: essay panel | reference panel (Claude + external tools) | score form.
-import { overallBand } from '../../../shared/band';
+// Admin scoring page: the essay on the left half, the scoring stages (Claude, other tools,
+// reconcile, scores, errors, finish) on the right half with a fixed footer for save/submit.
+import {
+  formatBand,
+  formatComponentBand,
+  overallBand,
+  parseBandInput,
+} from '../../../shared/band';
 import {
   buildClaudePrompt,
   buildReconcilePrompt,
@@ -36,7 +42,6 @@ import {
   link,
   notice,
   page,
-  selectEl,
   table,
   toast,
 } from '../../ui/components';
@@ -48,7 +53,7 @@ import { exportFeedbackButton } from './exportFeedback';
 import { precheckPanel } from './precheckPanel';
 import { openResultPreview, type ServerPreview } from './resultPreview';
 import { essayText, highlightLegend, selectionOffsets } from '../../ui/essayText';
-import { formatBand, formatDateTime, modeLabel, signed, taskLabel } from '../../ui/format';
+import { formatDateTime, modeLabel, signed, taskLabel } from '../../ui/format';
 import { remoteImage } from '../../ui/image';
 import { plainText } from '../../ui/markdown';
 import { tabs } from '../../ui/tabs';
@@ -77,15 +82,48 @@ interface FormState {
   notifyAgain: boolean;
 }
 
-const BAND_OPTIONS = Array.from({ length: 19 }, (_, i) => (i / 2).toFixed(1));
+/**
+ * A text box for a band score. Type 7, 6.5 or 7- (a half band below 7); when you leave the box
+ * it is tidied to the exam style: 6.5 shows as 7.0-. Empty means "no score". The stored value
+ * stays a plain number (6.5). `kind: 'overall'` keeps .5 as .5, for the bands that can end in .5.
+ */
+function bandInput(opts: {
+  name: string;
+  value: number | null;
+  kind?: 'component' | 'overall';
+  placeholder?: string;
+  onChange: (value: number | null) => void;
+}): HTMLInputElement {
+  const fmt = opts.kind === 'overall' ? formatBand : formatComponentBand;
+  const input = h('input', {
+    type: 'text',
+    name: opts.name,
+    class: 'band-input',
+    inputmode: 'text',
+    autocomplete: 'off',
+    spellcheck: 'false',
+    maxlength: '6',
+    placeholder: opts.placeholder ?? '7.0 or 7.0-',
+    value: opts.value === null ? '' : fmt(opts.value),
+  });
+  const read = () => {
+    const parsed = parseBandInput(input.value);
+    if (parsed.ok) input.removeAttribute('aria-invalid');
+    else input.setAttribute('aria-invalid', 'true');
+    opts.onChange(parsed.ok ? parsed.value : null);
+    return parsed;
+  };
+  input.addEventListener('input', read);
+  input.addEventListener('blur', () => {
+    const parsed = read();
+    if (parsed.ok && parsed.value !== null) input.value = fmt(parsed.value);
+  });
+  return input;
+}
 
-function bandSelect(name: string, value: number | null, placeholder = '–'): HTMLSelectElement {
-  return selectEl(
-    name,
-    BAND_OPTIONS.map((b) => ({ value: b, label: b })),
-    value === null || value === undefined ? '' : value.toFixed(1),
-    placeholder,
-  );
+/** True when a band box in this container holds text that is not a valid score. */
+function hasInvalidBand(root: ParentNode): boolean {
+  return root.querySelector('input.band-input[aria-invalid="true"]') !== null;
 }
 
 function localDate(d: Date): string {
@@ -137,6 +175,11 @@ function buildScoring(data: AdminEssayResponse, reload: () => void): Child {
   let requestId = newRequestId();
   let dirty = false;
   let lastDraft: ClaudeDraft | null = data.claudeDraft?.parsed ?? null;
+  // Stage navigation lives in the right half; these are wired up once the stepper is built.
+  let reconcileSaved = Boolean(data.reconcile?.rawText);
+  let stageIndex = 0;
+  let refreshSteps: () => void = () => {};
+  let goStage: (i: number) => void = () => {};
   const sourceValues = new Map<string, SourceFeedbackView>(
     data.sourceFeedback.map((s) => [s.sourceId, s]),
   );
@@ -192,6 +235,13 @@ function buildScoring(data: AdminEssayResponse, reload: () => void): Child {
     'Select text in the essay to tag an error.',
   );
 
+  // With text selected while another stage is open, offer a shortcut to the tagger (stage 5).
+  const tagJump = h('button', { type: 'button', class: 'btn btn-small', hidden: true }, 'Tag it in stage 5');
+  tagJump.addEventListener('click', () => goStage(STAGE_ERRORS));
+  const updateTagJump = () => {
+    tagJump.hidden = !selection || stageIndex === STAGE_ERRORS;
+  };
+
   const renderText = () => {
     const el = essayText(
       essay.body,
@@ -210,6 +260,7 @@ function buildScoring(data: AdminEssayResponse, reload: () => void): Child {
       })),
       (id) => {
         activeKey = id;
+        goStage(STAGE_ERRORS);
         renderText();
         document
           .getElementById(`row-${id}`)
@@ -225,6 +276,7 @@ function buildScoring(data: AdminEssayResponse, reload: () => void): Child {
       errorsBox
         .querySelectorAll<HTMLButtonElement>('[data-place]')
         .forEach((b) => (b.disabled = !selection));
+      updateTagJump();
     };
     el.addEventListener('mouseup', track);
     el.addEventListener('keyup', track);
@@ -234,7 +286,7 @@ function buildScoring(data: AdminEssayResponse, reload: () => void): Child {
 
   const essayPanel = h(
     'section',
-    { 'aria-labelledby': 'essay-heading' },
+    { class: 'split-left', 'aria-labelledby': 'essay-heading' },
     h('h2', { id: 'essay-heading' }, 'Essay'),
     h(
       'p',
@@ -269,7 +321,7 @@ function buildScoring(data: AdminEssayResponse, reload: () => void): Child {
       ? remoteImage('admin.essayImage', { essayId: essay.id }, 'Chart or diagram for this task')
       : null,
     h('h3', null, 'Essay text'),
-    selectionInfo,
+    h('p', { class: 'selection-row' }, selectionInfo, ' ', tagJump),
     highlightLegend(),
     textHolder,
     essay.precheck ? precheckPanel(essay.precheck, essay.body) : null,
@@ -306,6 +358,7 @@ function buildScoring(data: AdminEssayResponse, reload: () => void): Child {
     overallOut.textContent = vals.every((v) => v !== null)
       ? `Overall band ${formatBand(overallBand(vals as number[]))}`
       : 'Overall band: enter all four scores';
+    refreshSteps();
   };
 
   const scoreBox = h('div', { class: 'score-inputs' });
@@ -320,13 +373,16 @@ function buildScoring(data: AdminEssayResponse, reload: () => void): Child {
     replace(
       scoreBox,
       ...CRITERIA.map((c) => {
-        const sel = bandSelect(`score-${c}`, state.scores[c]);
-        sel.addEventListener('change', () => {
-          state.scores[c] = sel.value === '' ? null : Number(sel.value);
-          dirty = true;
-          updateOverall();
+        const box = bandInput({
+          name: `score-${c}`,
+          value: state.scores[c],
+          onChange: (v) => {
+            state.scores[c] = v;
+            dirty = true;
+            updateOverall();
+          },
         });
-        return field({ label: criterionLabel(c, taskType), control: sel, name: `scores.${c}` });
+        return field({ label: criterionLabel(c, taskType), control: box, name: `scores.${c}` });
       }),
     );
     updateOverall();
@@ -455,6 +511,7 @@ function buildScoring(data: AdminEssayResponse, reload: () => void): Child {
   );
 
   const renderErrors = () => {
+    refreshSteps();
     const sorted = [...state.errors].sort((a, b) => (a.start ?? Infinity) - (b.start ?? Infinity));
     if (sorted.length === 0) {
       replace(errorsBox, h('p', { class: 'hint' }, 'No errors tagged yet.'));
@@ -617,12 +674,17 @@ function buildScoring(data: AdminEssayResponse, reload: () => void): Child {
 
   // Optional sample essay for the student: the teacher sets its band; Claude can draft it.
   const renderSample = () => {
-    const band = bandSelect('sample.band', state.sample.band, 'Choose…');
-    band.id = 'sample-band';
-    band.addEventListener('change', () => {
-      state.sample.band = band.value === '' ? null : Number(band.value);
-      dirty = true;
+    const band = bandInput({
+      name: 'sample.band',
+      value: state.sample.band,
+      kind: 'overall',
+      placeholder: '7.5',
+      onChange: (v) => {
+        state.sample.band = v;
+        dirty = true;
+      },
     });
+    band.id = 'sample-band';
     const text = h('textarea', { name: 'sample.text', rows: '14', maxlength: '10000' });
     text.value = state.sample.text;
     const words = h('p', { class: 'hint', 'aria-live': 'polite' });
@@ -766,6 +828,8 @@ function buildScoring(data: AdminEssayResponse, reload: () => void): Child {
 
   const reconcileView = h('div');
   const showReconcile = (text: string | null, at?: string) => {
+    reconcileSaved = Boolean(text);
+    refreshSteps();
     replace(
       reconcileView,
       text
@@ -792,38 +856,33 @@ function buildScoring(data: AdminEssayResponse, reload: () => void): Child {
       body: essay.body,
       recurringErrors: data.recurringErrors,
     });
-  const copyBtn = h('button', { type: 'button', class: 'btn' }, 'Copy for Claude');
-  copyBtn.addEventListener('click', async () => {
-    try {
-      await copyText(claudePromptText());
-      toast(
-        taskType === 'task1_academic'
-          ? 'Copied. Paste it into your Claude Project and attach the chart image.'
-          : 'Copied. Paste it into your Claude Project.',
-      );
-    } catch (err) {
-      toast(errorMessage(err), 'error');
-    }
-  });
-  const pasteBtn = h('button', { type: 'button', class: 'btn' }, 'Paste Claude draft');
-
+  // Returns the problems and, for each, the stage that fixes it. The first one is opened for the teacher.
   const validate = (forSubmit: boolean): string[] => {
-    const problems: string[] = [];
+    const found: Array<{ stage: number; text: string }> = [];
+    const add = (stage: number, text: string) => found.push({ stage, text });
+    if (hasInvalidBand(stageScores))
+      add(
+        STAGE_SCORES,
+        'Fix the scores marked red. Use 7, 6.5 or 7- (a half band below 7).',
+      );
     if (taskType === 'task1_academic' && !state.category.diagramType)
-      problems.push('Choose the diagram type.');
+      add(STAGE_FINISH, 'Choose the diagram type.');
     if (taskType === 'task2' && (!state.category.topicId || !state.category.essayType))
-      problems.push('Choose the topic and the essay type.');
+      add(STAGE_FINISH, 'Choose the topic and the essay type.');
     if (forSubmit && CRITERIA.some((c) => state.scores[c] === null))
-      problems.push('Enter all four criterion scores.');
+      add(STAGE_SCORES, 'Enter all four criterion scores.');
     if (state.errors.some((e) => !e.categoryId))
-      problems.push('Choose a category for every flagged error.');
+      add(STAGE_ERRORS, 'Choose a category for every flagged error.');
     if (forSubmit && state.errors.some((e) => e.start === null))
-      problems.push('Place or delete every unplaced error.');
+      add(STAGE_ERRORS, 'Place or delete every unplaced error.');
     if (state.rewrite.required && !state.rewrite.dueDate)
-      problems.push('Choose a rewrite due date.');
-    if (state.sample.text.trim() && state.sample.band === null)
-      problems.push('Choose the band of the sample essay.');
-    return problems;
+      add(STAGE_FINISH, 'Choose a rewrite due date.');
+    if (hasInvalidBand(stageFinish))
+      add(STAGE_FINISH, 'Fix the sample band marked red. Use a band such as 7.5.');
+    else if (state.sample.text.trim() && state.sample.band === null)
+      add(STAGE_FINISH, 'Choose the band of the sample essay.');
+    if (found.length) goStage(Math.min(...found.map((f) => f.stage)));
+    return found.map((f) => f.text);
   };
 
   const payload = (submit: boolean) => ({
@@ -968,20 +1027,40 @@ function buildScoring(data: AdminEssayResponse, reload: () => void): Child {
     renderText();
   };
 
-  const formPanel = h(
-    'section',
-    { 'aria-labelledby': 'form-heading' },
-    h('h2', { id: 'form-heading' }, 'Score'),
-    reconcileView,
-    h('div', { class: 'actions' }, copyBtn, pasteBtn),
+  // ---------- Stages (right half) ----------
+  // Stage 1 Claude · 2 Other tools · 3 Reconcile · 4 Scores · 5 Errors · 6 Finish.
+  const STAGE_SCORES = 3;
+  const STAGE_ERRORS = 4;
+  const STAGE_FINISH = 5;
+
+  const stageScores = h(
+    'div',
+    null,
+    h('h3', null, 'Band scores'),
+    h(
+      'p',
+      { class: 'hint' },
+      'Type 7, 6.5 or 7- (a half band below 7). Each box tidies itself: 6.5 becomes 7.0-. Claude’s draft and the reconciled result fill these boxes for you.',
+    ),
     scoreBox,
     h('p', null, overallOut),
-    topicBox,
+    reconcileView,
+    generalBox,
+    feedbackBox,
+  );
+  const stageErrors = h(
+    'div',
+    null,
+    h('h3', null, 'Tag errors'),
     tagger,
     h('h3', null, 'Tagged errors'),
     errorsBox,
-    generalBox,
-    feedbackBox,
+  );
+  const stageFinish = h(
+    'div',
+    null,
+    h('h3', null, 'Topic and type'),
+    topicBox,
     sampleEssayBox,
     rewriteBox,
     h(
@@ -1002,17 +1081,16 @@ function buildScoring(data: AdminEssayResponse, reload: () => void): Child {
           h('label', { for: 'notify-again' }, 'Notify student again (re-send the result email)'),
         )
       : null,
-    h('div', { class: 'actions sticky-actions' }, saveBtn, submitBtn),
-    formStatus,
     emailEventsBox(data, reload),
   );
 
-  // ---------- Reference panel ----------
+  // ---------- Reference stages ----------
   const claudePanel = buildClaudePanel({
     data,
     claudePromptText,
     onParsed: (draft) => {
       lastDraft = draft;
+      refreshSteps();
     },
     onLoad: async (draft, kind) => {
       const errorsOnly = kind === 'errors';
@@ -1087,7 +1165,8 @@ function buildScoring(data: AdminEssayResponse, reload: () => void): Child {
             : null,
         ),
       );
-      document.getElementById('form-heading')?.scrollIntoView({ behavior: 'smooth' });
+      // Take the teacher to the scores to review what was loaded.
+      goStage(errorsOnly ? STAGE_ERRORS : STAGE_SCORES);
     },
     onReconcileCopy: async () => {
       const sources = data.sources
@@ -1114,30 +1193,124 @@ function buildScoring(data: AdminEssayResponse, reload: () => void): Child {
     onReconcileSaved: (text, at) => showReconcile(text, at),
   });
 
+  // Perplexity first: its argument check is the one that feeds the reconcile prompt.
   const sourceTabs = data.sources
     .filter((s) => s.name !== 'Claude' && (s.active || sourceValues.has(s.id)))
+    .sort((a, b) => Number(/perplexity/i.test(b.name)) - Number(/perplexity/i.test(a.name)))
     .map((s) => ({
       id: s.id,
       label: s.name,
-      panel: sourcePanel(data, s, sourceValues),
+      panel: sourcePanel(data, s, sourceValues, () => refreshSteps()),
     }));
-  const reference = tabs(
-    [{ id: 'claude', label: 'Claude draft', panel: claudePanel.element }, ...sourceTabs],
-    'Reference material',
+  const stageOthers = h(
+    'div',
+    null,
+    h('h3', null, 'Results from other tools'),
+    h(
+      'p',
+      { class: 'hint' },
+      'Paste each tool’s feedback and, if it gave them, its scores. These are for reference only and are never shown to the student.',
+    ),
+    sourceTabs.length
+      ? tabs(sourceTabs, 'Other tools').element
+      : h('p', { class: 'hint' }, 'No other tools are set up. Skip to the next stage.'),
   );
-  pasteBtn.addEventListener('click', () => {
-    reference.select('claude');
-    claudePanel.focusPaste();
-  });
 
-  const referencePanel = h(
+  const stages: Array<{ label: string; title: string; el: HTMLElement; done: () => boolean }> = [
+    {
+      label: 'Claude',
+      title: 'Copy for Claude and paste its reply',
+      el: claudePanel.claudeStep,
+      done: () => lastDraft !== null,
+    },
+    {
+      label: 'Other tools',
+      title: 'Results from Perplexity and other tools',
+      el: stageOthers,
+      done: () => [...sourceValues.values()].some((v) => v.feedbackText.trim() !== ''),
+    },
+    {
+      label: 'Reconcile',
+      title: 'Reconcile with Claude',
+      el: claudePanel.reconcileStep,
+      done: () => reconcileSaved,
+    },
+    {
+      label: 'Scores',
+      title: 'Band scores and feedback',
+      el: stageScores,
+      done: () => CRITERIA.every((c) => state.scores[c] !== null),
+    },
+    {
+      label: 'Errors',
+      title: 'Tag errors in the essay',
+      el: stageErrors,
+      done: () => state.errors.length > 0,
+    },
+    {
+      label: 'Finish',
+      title: 'Topic, rewrite, sample essay and send',
+      el: stageFinish,
+      done: () => false,
+    },
+  ];
+  const stepper = h('nav', { class: 'stepper', 'aria-label': 'Scoring stages' });
+  const stepButtons = stages.map((_s, i) => {
+    const btn = h('button', { type: 'button', class: 'step' });
+    btn.addEventListener('click', () => goStage(i));
+    stepper.appendChild(btn);
+    return btn;
+  });
+  const stageBody = h('div', { class: 'stage-body' }, ...stages.map((stage) => stage.el));
+  const prevBtn = h('button', { type: 'button', class: 'btn' }, '← Back');
+  const nextBtn = h('button', { type: 'button', class: 'btn' }, 'Next →');
+  prevBtn.addEventListener('click', () => goStage(stageIndex - 1));
+  nextBtn.addEventListener('click', () => goStage(stageIndex + 1));
+
+  refreshSteps = () => {
+    stages.forEach((s, i) => {
+      const done = s.done();
+      const btn = stepButtons[i];
+      btn.className = `step${i === stageIndex ? ' step-current' : ''}${done ? ' step-done' : ''}`;
+      btn.textContent = `${done ? '✓' : i + 1} ${s.label}`;
+      if (i === stageIndex) btn.setAttribute('aria-current', 'step');
+      else btn.removeAttribute('aria-current');
+      btn.title = s.title;
+      s.el.hidden = i !== stageIndex;
+    });
+    prevBtn.disabled = stageIndex === 0;
+    nextBtn.disabled = stageIndex === stages.length - 1;
+  };
+  goStage = (i: number) => {
+    stageIndex = Math.min(stages.length - 1, Math.max(0, i));
+    refreshSteps();
+    stageBody.scrollTop = 0;
+    updateTagJump();
+  };
+  // Edits made inside a stage can change a ✓ (typing scores, saving a note): re-check shortly after.
+  stageBody.addEventListener('input', () => refreshSteps());
+  stageBody.addEventListener('change', () => refreshSteps());
+
+  const stagePanel = h(
     'section',
-    { 'aria-labelledby': 'ref-heading' },
-    h('h2', { id: 'ref-heading' }, 'Reference (admin only)'),
-    reference.element,
+    { class: 'split-right', 'aria-label': 'Scoring' },
+    stepper,
+    stageBody,
+    h(
+      'div',
+      { class: 'split-footer' },
+      formStatus,
+      h(
+        'div',
+        { class: 'split-actions' },
+        h('div', { class: 'actions' }, prevBtn, nextBtn),
+        h('div', { class: 'actions' }, saveBtn, submitBtn),
+      ),
+    ),
   );
 
   renderAll();
+  goStage(0);
   const del = deleteEssayButton(
     { id: essay.id, topic: essay.topic, studentName: data.student?.name ?? 'the student' },
     () => {
@@ -1168,9 +1341,9 @@ function buildScoring(data: AdminEssayResponse, reload: () => void): Child {
       del.status,
     ),
     change.panel,
-    h('div', { class: 'scoring-layout' }, essayPanel, referencePanel, formPanel),
+    h('div', { class: 'scoring-split' }, essayPanel, stagePanel),
   );
-  // The scoring page uses the full screen width so the three panels have room.
+  // The scoring page uses the full screen width: essay on the left, stages on the right.
   pageEl.classList.add('page-wide');
   return pageEl;
 }
@@ -1293,15 +1466,32 @@ function sourcePanel(
   data: AdminEssayResponse,
   source: { id: string; name: string },
   values: Map<string, SourceFeedbackView>,
+  onSaved: () => void,
 ): HTMLElement {
   const existing = values.get(source.id);
-  const selects = Object.fromEntries(
+  // Scores are optional: an empty box means the tool gave none.
+  const scoreValues = Object.fromEntries(
+    CRITERIA.map((c) => [c, existing?.scores[c] ?? null]),
+  ) as Record<Criterion, number | null>;
+  let overallValue: number | null = existing?.overall ?? null;
+  const boxes = Object.fromEntries(
     CRITERIA.map((c) => [
       c,
-      bandSelect(`${source.id}-${c}`, existing?.scores[c] ?? null, 'Not given'),
+      bandInput({
+        name: `${source.id}-${c}`,
+        value: scoreValues[c],
+        placeholder: 'Not given',
+        onChange: (v) => (scoreValues[c] = v),
+      }),
     ]),
-  ) as Record<Criterion, HTMLSelectElement>;
-  const overall = bandSelect(`${source.id}-overall`, existing?.overall ?? null, 'Not given');
+  ) as Record<Criterion, HTMLInputElement>;
+  const overall = bandInput({
+    name: `${source.id}-overall`,
+    value: overallValue,
+    kind: 'overall',
+    placeholder: 'Not given',
+    onChange: (v) => (overallValue = v),
+  });
   const text = h('textarea', { rows: '8', maxlength: String(LIMITS.rawText) });
   text.value = existing?.feedbackText ?? '';
   const status = h('div', { 'aria-live': 'polite' });
@@ -1310,19 +1500,23 @@ function sourcePanel(
     { type: 'button', class: 'btn btn-primary' },
     `Save ${source.name} result`,
   );
-  save.addEventListener('click', () =>
-    busy(save, 'Saving…', async () => {
+  const root = h('div');
+  save.addEventListener('click', () => {
+    if (hasInvalidBand(root)) {
+      replace(status, notice('error', 'Fix the scores marked red first. Use 7, 6.5 or 7-.'));
+      return;
+    }
+    return busy(save, 'Saving…', async () => {
       try {
         const saved = await api<SourceFeedbackView>('admin.saveSourceFeedback', {
           essayId: data.essay.id,
           sourceId: source.id,
-          scores: Object.fromEntries(
-            CRITERIA.map((c) => [c, selects[c].value === '' ? null : Number(selects[c].value)]),
-          ),
-          overall: overall.value === '' ? null : Number(overall.value),
+          scores: scoreValues,
+          overall: overallValue,
           feedbackText: text.value,
         });
         values.set(source.id, saved);
+        onSaved();
         replace(
           status,
           notice(
@@ -1333,32 +1527,33 @@ function sourcePanel(
       } catch (err) {
         replace(status, errorBox(err));
       }
-    }),
-  );
+    });
+  });
   const isPerplexity = /perplexity/i.test(source.name);
-  return h(
-    'div',
-    null,
-    biasLine(data, source.id, source.name),
-    isPerplexity
-      ? h(
-          'p',
-          { class: 'hint' },
-          'Paste the argument check here. It feeds the Task Response / Task Achievement review in the reconcile prompt.',
-        )
-      : null,
-    h(
-      'div',
-      { class: 'score-inputs' },
-      ...CRITERIA.map((c) =>
-        field({ label: criterionLabel(c, data.essay.taskType), control: selects[c] }),
+  root.append(
+    ...[
+      biasLine(data, source.id, source.name),
+      isPerplexity
+        ? h(
+            'p',
+            { class: 'hint' },
+            'Paste the argument check here. It feeds the Task Response / Task Achievement review in the reconcile prompt.',
+          )
+        : null,
+      h(
+        'div',
+        { class: 'score-inputs' },
+        ...CRITERIA.map((c) =>
+          field({ label: criterionLabel(c, data.essay.taskType), control: boxes[c] }),
+        ),
       ),
-    ),
-    field({ label: 'Overall (optional)', control: overall }),
-    field({ label: `${source.name} feedback (pasted as plain text)`, control: text }),
-    save,
-    status,
+      field({ label: 'Overall (optional)', control: overall }),
+      field({ label: `${source.name} feedback (pasted as plain text)`, control: text }),
+      save,
+      status,
+    ].filter((x): x is HTMLElement => x !== null),
   );
+  return root;
 }
 
 function buildClaudePanel(opts: {
@@ -1413,7 +1608,9 @@ function buildClaudePanel(opts: {
         h(
           'p',
           null,
-          CRITERIA.map((c) => `${CRITERION_SHORT[c]} ${formatBand(draft.scores[c])}`).join(' · '),
+          CRITERIA.map((c) => `${CRITERION_SHORT[c]} ${formatComponentBand(draft.scores[c])}`).join(
+            ' · ',
+          ),
         ),
         h(
           'p',
@@ -1530,7 +1727,7 @@ function buildClaudePanel(opts: {
           reconcileStatus,
           notice(
             'success',
-            `Reconciled result: overall ${formatBand(parsed.value.overall)} (${CRITERIA.map((c) => `${CRITERION_SHORT[c]} ${formatBand(parsed.value.scores[c])}`).join(' · ')}).`,
+            `Reconciled result: overall ${formatBand(parsed.value.overall)} (${CRITERIA.map((c) => `${CRITERION_SHORT[c]} ${formatComponentBand(parsed.value.scores[c])}`).join(' · ')}).`,
           ),
         );
         opts.onLoad(parsed.value, 'reconciled');
@@ -1540,15 +1737,31 @@ function buildClaudePanel(opts: {
     });
   });
 
-  const element = h(
+  const copyBtn = h('button', { type: 'button', class: 'btn btn-primary' }, 'Copy for Claude');
+  copyBtn.addEventListener('click', async () => {
+    try {
+      await copyText(opts.claudePromptText());
+      toast(
+        essay.taskType === 'task1_academic'
+          ? 'Copied. Paste it into your Claude Project and attach the chart image.'
+          : 'Copied. Paste it into your Claude Project.',
+      );
+    } catch (err) {
+      toast(errorMessage(err), 'error');
+    }
+  });
+
+  // Copy + paste of Claude's first draft (stage 1).
+  const claudeStep = h(
     'div',
     null,
-    h('h3', null, '1. Copy for Claude'),
+    h('h3', null, 'Copy for Claude'),
     h(
       'p',
       { class: 'hint' },
       'Copies the task, prompt, topic, word count, the essay (as data) and the student’s recurring errors.',
     ),
+    copyBtn,
     showPreview,
     essay.taskType === 'task1_academic'
       ? notice(
@@ -1556,20 +1769,26 @@ function buildClaudePanel(opts: {
           'Task 1 Academic: download the chart image (under the prompt) and attach it in the Claude chat.',
         )
       : null,
-    h('h3', null, '2. Paste Claude draft'),
+    h('h3', null, 'Paste Claude’s reply'),
     reply,
     h('div', { class: 'actions' }, check),
     result,
-    h('h3', null, '3. Reconcile with other tools'),
+  );
+
+  // Reconcile with the other tools (stage 3).
+  const reconcileStep = h(
+    'div',
+    null,
+    h('h3', null, 'Reconcile with the other tools'),
     h(
       'p',
       { class: 'hint' },
-      'After pasting the other tools’ results in their tabs, copy this prompt into the same Claude chat and paste the whole answer below. Claude ends it with the revised result, which you can load into the form.',
+      'After saving the other tools’ results in stage 2, copy this prompt into the same Claude chat and paste the whole answer below. Claude ends it with the revised result, which you can load into the form.',
     ),
     copyReconcile,
     field({ label: 'Reconcile notes (Claude’s whole answer)', control: reconcileText }),
     h('div', { class: 'actions' }, loadReconciled, saveReconcile),
     reconcileStatus,
   );
-  return { element, focusPaste: () => reply.focus() };
+  return { claudeStep, reconcileStep, focusPaste: () => reply.focus() };
 }

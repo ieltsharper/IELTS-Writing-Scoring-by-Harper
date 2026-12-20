@@ -11,7 +11,7 @@ import type { Highlight, RewriteImprovement, TopError } from '../../shared/dashb
 import { type Child, h } from '../dom';
 import { chartBox, COLORS } from '../ui/charts';
 import { empty, field, selectEl, table } from '../ui/components';
-import { formatBand, formatDate, modeLabel, signed } from '../ui/format';
+import { formatBand, formatComponentBand, formatDate, modeLabel, signed } from '../ui/format';
 
 export interface DashboardStats {
   bandOverTime: Array<{
@@ -45,13 +45,14 @@ export function rewriteImprovementsSection(
       ['Essay', ...keys.map((k) => (k === 'overall' ? 'Overall' : CRITERION_SHORT[k]))],
       list.map((x) => [
         h('a', { href: `#${href(x.rewriteId)}` }, x.topic),
-        ...keys.map((k) =>
-          h(
+        ...keys.map((k) => {
+          const fmt = k === 'overall' ? formatBand : formatComponentBand;
+          return h(
             'span',
             { class: x.change[k] > 0 ? 'up' : x.change[k] < 0 ? 'down' : '' },
-            `${formatBand(x.original[k])} → ${formatBand(x.rewrite[k])} (${signed(x.change[k])})`,
-          ),
-        ),
+            `${fmt(x.original[k])} → ${fmt(x.rewrite[k])} (${signed(x.change[k])})`,
+          );
+        }),
       ]),
       'Band change per criterion (TA/TR, CC, LR, GRA) and overall',
     ),

@@ -14,6 +14,7 @@ import { essayText, highlightLegend } from '../../ui/essayText';
 import {
   countdown,
   formatBand,
+  formatComponentBand,
   formatDateTime,
   modeLabel,
   signed,
@@ -28,7 +29,7 @@ export function scoreTable(score: ScoreView, taskType: TaskType): HTMLElement {
   return table(
     ['Criterion', 'Band'],
     [
-      ...CRITERIA.map((c) => [criterionLabel(c, taskType), formatBand(score.criteria[c])]),
+      ...CRITERIA.map((c) => [criterionLabel(c, taskType), formatComponentBand(score.criteria[c])]),
       [h('strong', null, 'Overall'), h('strong', null, formatBand(score.overall))],
     ],
   );
@@ -40,19 +41,24 @@ export function comparisonTable(
   rewrite: ScoreView,
   taskType: TaskType,
 ): HTMLElement {
-  const row = (label: string, a: number, b: number) => [
+  const row = (label: string, a: number, b: number, fmt: (v: number) => string) => [
     label,
-    formatBand(a),
-    formatBand(b),
+    fmt(a),
+    fmt(b),
     h('span', { class: b > a ? 'up' : b < a ? 'down' : '' }, signed(b - a)),
   ];
   return table(
     ['Criterion', 'Original', 'Rewrite', 'Change'],
     [
       ...CRITERIA.map((c) =>
-        row(criterionLabel(c, taskType), original.criteria[c], rewrite.criteria[c]),
+        row(
+          criterionLabel(c, taskType),
+          original.criteria[c],
+          rewrite.criteria[c],
+          formatComponentBand,
+        ),
       ),
-      row('Overall', original.overall, rewrite.overall),
+      row('Overall', original.overall, rewrite.overall, formatBand),
     ],
     'Improvement from original to rewrite',
   );

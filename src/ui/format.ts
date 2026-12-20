@@ -1,8 +1,8 @@
 // Display helpers. Times are stored in UTC and shown in the browser's time zone.
-import { formatBand } from '../../shared/band';
+import { formatBand, formatComponentBand } from '../../shared/band';
 import { MODE_LABELS, type Mode, TASK_TYPE_LABELS, type TaskType } from '../../shared/constants';
 
-export { formatBand };
+export { formatBand, formatComponentBand };
 
 export function localTimeZone(): string {
   try {

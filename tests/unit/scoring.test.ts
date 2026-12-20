@@ -134,7 +134,7 @@ describe('Submit score', () => {
     const mail = app.svc.mail.outbox.at(-1)!;
     expect(mail.to).toBe('demo.binh@example.com');
     expect(mail.subject).toContain('Band 6.0');
-    expect(mail.text).toContain('Task Response: 6.5');
+    expect(mail.text).toContain('Task Response: 7.0-');
     expect(mail.text).toContain('Subject-verb agreement');
     expect(mail.html).toContain('#/essays/' + essayId);
   });
