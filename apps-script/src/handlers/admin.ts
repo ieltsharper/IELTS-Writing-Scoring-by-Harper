@@ -2,13 +2,15 @@
 import { overallBand } from '../../../shared/band';
 import { parseClaudeReply } from '../../../shared/claude';
 import { CRITERIA, LIMITS, TASK_TYPES } from '../../../shared/constants';
+import { relocateErrors } from '../../../shared/excerpt';
 import { parsePrecheck } from '../../../shared/precheck';
+import { countWords } from '../../../shared/wordCount';
 import { calibrationFor } from '../calibration';
 import { essayLabel } from '../category';
 import { ApiError, bool, type Ctx, type EssayRow, num, parseJson } from '../context';
 import { clearDashboardCache } from '../dashboardCache';
 import { MAX_CELL } from '../db';
-import { archiveEssay, renameEssayFolder, trashEssayFiles } from '../drive';
+import { addEditedEssayDoc, archiveEssay, renameEssayFolder, trashEssayFiles } from '../drive';
 import { type SendOutcome, sendEmail } from '../email';
 import { resultJob } from '../emailJobs';
 import type { ActionDef } from '../router';
@@ -438,8 +440,54 @@ function changeEssayStudent(ctx: Ctx, payload: unknown) {
   return { studentId, studentName: student.name, email };
 }
 
+/**
+ * The teacher corrects the text of a student's essay (e.g. a paper essay that was typed in
+ * wrongly). The word count follows. Tagged errors stay where the same words still stand, are
+ * looked up again otherwise, and become "unplaced" when their words are gone, so the teacher
+ * can place or delete them on the scoring page. Nothing is emailed.
+ */
+function editEssayText(ctx: Ctx, payload: unknown) {
+  const r = new Reader(payload);
+  const essayId = r.id('essayId');
+  const body = r.str('body', { max: LIMITS.body, trim: false });
+  r.done();
+  const essay = loadEssay(ctx, essayId);
+  if (essay.status === 'draft') {
+    throw new ApiError('conflict', 'The student is still writing this essay.');
+  }
+  const wordCount = countWords(body);
+  if (wordCount === 0)
+    throw new ApiError('bad_request', 'The essay cannot be empty.', { body: 'Required' });
+  if (body === essay.body) return { changed: false, wordCount, unplaced: 0, driveStatus: null };
+
+  const rows = ctx.db.find('ErrorLog', (x) => x.essay_id === essay.id);
+  const spans = relocateErrors(
+    body,
+    rows.map((x) => ({
+      excerpt: x.excerpt,
+      start: num(x.start_offset),
+      end: num(x.end_offset),
+    })),
+  );
+  ctx.db.update('Essays', (e) => e.id === essay.id, { body, word_count: wordCount });
+  let unplaced = 0;
+  rows.forEach((row, i) => {
+    const span = spans[i];
+    if (!span) unplaced++;
+    ctx.db.update('ErrorLog', (x) => x.id === row.id, {
+      start_offset: span ? span.start : '',
+      end_offset: span ? span.end : '',
+    });
+  });
+  clearDashboardCache(ctx, essay.student_id);
+  // The Drive folder keeps the original document; the corrected text is added next to it.
+  const driveStatus = essay.drive_folder_id ? addEditedEssayDoc(ctx, essay.id) : null;
+  return { changed: true, wordCount, unplaced, driveStatus };
+}
+
 export const adminActions: Record<string, ActionDef> = {
   'admin.essays.delete': { write: true, handler: (ctx, p) => deleteEssay(ctx, p) },
+  'admin.essays.editText': { write: true, handler: (ctx, p) => editEssayText(ctx, p) },
   'admin.essays.changeStudent': { write: true, handler: (ctx, p) => changeEssayStudent(ctx, p) },
   'admin.queue': { write: false, handler: (ctx, p) => queue(ctx, p) },
   'admin.essay': { write: false, handler: (ctx, p) => adminEssay(ctx, p) },

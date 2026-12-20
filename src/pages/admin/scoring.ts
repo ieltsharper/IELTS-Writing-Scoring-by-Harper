@@ -1,11 +1,6 @@
 // Admin scoring page: the essay on the left half, the scoring stages (Claude, other tools,
 // reconcile, scores, errors, finish) on the right half with a fixed footer for save/submit.
-import {
-  formatBand,
-  formatComponentBand,
-  overallBand,
-  parseBandInput,
-} from '../../../shared/band';
+import { formatBand, formatComponentBand, overallBand, parseBandInput } from '../../../shared/band';
 import {
   buildClaudePrompt,
   buildReconcilePrompt,
@@ -48,6 +43,7 @@ import {
 import { type CategoryValues, categoryFields } from '../../ui/categoryFields';
 import { copyText } from '../../ui/clipboard';
 import { changeStudentControl } from './changeStudent';
+import { editEssayControl } from './editEssay';
 import { deleteEssayButton } from './deleteEssay';
 import { exportFeedbackButton } from './exportFeedback';
 import { precheckPanel } from './precheckPanel';
@@ -236,7 +232,11 @@ function buildScoring(data: AdminEssayResponse, reload: () => void): Child {
   );
 
   // With text selected while another stage is open, offer a shortcut to the tagger (stage 5).
-  const tagJump = h('button', { type: 'button', class: 'btn btn-small', hidden: true }, 'Tag it in stage 5');
+  const tagJump = h(
+    'button',
+    { type: 'button', class: 'btn btn-small', hidden: true },
+    'Tag it in stage 5',
+  );
   tagJump.addEventListener('click', () => goStage(STAGE_ERRORS));
   const updateTagJump = () => {
     tagJump.hidden = !selection || stageIndex === STAGE_ERRORS;
@@ -861,10 +861,7 @@ function buildScoring(data: AdminEssayResponse, reload: () => void): Child {
     const found: Array<{ stage: number; text: string }> = [];
     const add = (stage: number, text: string) => found.push({ stage, text });
     if (hasInvalidBand(stageScores))
-      add(
-        STAGE_SCORES,
-        'Fix the scores marked red. Use 7, 6.5 or 7- (a half band below 7).',
-      );
+      add(STAGE_SCORES, 'Fix the scores marked red. Use 7, 6.5 or 7- (a half band below 7).');
     if (taskType === 'task1_academic' && !state.category.diagramType)
       add(STAGE_FINISH, 'Choose the diagram type.');
     if (taskType === 'task2' && (!state.category.topicId || !state.category.essayType))
@@ -1326,6 +1323,11 @@ function buildScoring(data: AdminEssayResponse, reload: () => void): Child {
     () => dirty,
     reload,
   );
+  const edit = editEssayControl(
+    { id: essay.id, body: essay.body, scored: essay.status === 'scored' },
+    () => dirty,
+    reload,
+  );
   const pageEl = page(
     `Score: ${data.student?.name ?? 'Student'} – ${essay.topic}`,
     h(
@@ -1336,11 +1338,14 @@ function buildScoring(data: AdminEssayResponse, reload: () => void): Child {
       exportBtn ? [exportBtn.button, ' ', exportBtn.status, ' '] : null,
       change.button,
       ' ',
+      edit.button,
+      ' ',
       del.button,
       ' ',
       del.status,
     ),
     change.panel,
+    edit.panel,
     h('div', { class: 'scoring-split' }, essayPanel, stagePanel),
   );
   // The scoring page uses the full screen width: essay on the left, stages on the right.

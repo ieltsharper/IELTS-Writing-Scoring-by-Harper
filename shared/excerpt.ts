@@ -75,3 +75,35 @@ export function placeExcerpts(
     return span;
   });
 }
+
+export interface PlacedError {
+  excerpt: string;
+  start: number | null;
+  end: number | null;
+}
+
+/**
+ * After the essay text was edited: keep each error where it is when the same words still stand
+ * at its offsets, otherwise look the excerpt up again, and leave it unplaced (null offsets) when
+ * the words are gone. Errors are handled in essay order so repeated words keep their own spots.
+ */
+export function relocateErrors(newBody: string, errors: PlacedError[]): Array<Span | null> {
+  const result: Array<Span | null> = errors.map(() => null);
+  const order = errors
+    .map((e, i) => ({ e, i }))
+    .sort((a, b) => (a.e.start ?? Infinity) - (b.e.start ?? Infinity));
+  const taken: Span[] = [];
+  for (const { e, i } of order) {
+    const stays =
+      e.start !== null &&
+      e.end !== null &&
+      e.end > e.start &&
+      newBody.slice(e.start, e.end) === e.excerpt;
+    const span = stays ? { start: e.start!, end: e.end! } : findExcerpt(newBody, e.excerpt, taken);
+    if (span) {
+      taken.push(span);
+      result[i] = span;
+    }
+  }
+  return result;
+}

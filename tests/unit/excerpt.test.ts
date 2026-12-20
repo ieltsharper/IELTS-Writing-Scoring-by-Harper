@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { findExcerpt, placeExcerpts } from '../../shared/excerpt';
+import { findExcerpt, placeExcerpts, relocateErrors } from '../../shared/excerpt';
 
 describe('excerpt to offset matching', () => {
   const body = 'He go to school. He go to work. They goes home.';
@@ -31,5 +31,35 @@ describe('excerpt to offset matching', () => {
 
   it('returns null for missing excerpts', () => {
     expect(placeExcerpts(body, ['missing'])).toEqual([null]);
+  });
+});
+
+describe('relocateErrors', () => {
+  const err = (excerpt: string, start: number | null, end: number | null) => ({
+    excerpt,
+    start,
+    end,
+  });
+
+  it('keeps an error whose words did not move', () => {
+    expect(relocateErrors('I goed home', [err('goed', 2, 6)])).toEqual([{ start: 2, end: 6 }]);
+  });
+
+  it('finds the words again after text was added before them', () => {
+    expect(relocateErrors('Yesterday I goed home', [err('goed', 2, 6)])).toEqual([
+      { start: 12, end: 16 },
+    ]);
+  });
+
+  it('leaves an error unplaced when its words are gone', () => {
+    expect(relocateErrors('I went home', [err('goed', 2, 6)])).toEqual([null]);
+  });
+
+  it('keeps repeated words on their own occurrences', () => {
+    const body = 'He go. She go.';
+    expect(relocateErrors(body, [err('go', 11, 13), err('go', 3, 5)])).toEqual([
+      { start: 11, end: 13 },
+      { start: 3, end: 5 },
+    ]);
   });
 });

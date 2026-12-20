@@ -118,6 +118,26 @@ export function renameEssayFolder(ctx: Ctx, essayId: string): void {
   }
 }
 
+/**
+ * Add the corrected essay text to the essay's Drive folder as a new document. The first
+ * document is kept, so the file shows what the student originally wrote.
+ */
+export function addEditedEssayDoc(ctx: Ctx, essayId: string): 'ok' | 'failed' {
+  try {
+    const essay = ctx.db.byId('Essays', essayId);
+    if (!essay || !essay.drive_folder_id) throw new Error('No Drive folder');
+    ctx.svc.drive.createDoc(
+      essay.drive_folder_id,
+      `Essay (corrected ${ctx.nowIso.slice(0, 10)}) - ${TASK_TYPE_LABELS[essay.task_type as TaskType]}`,
+      [`Word count: ${essay.word_count}`, '', 'Essay', essay.body],
+    );
+    return 'ok';
+  } catch (err) {
+    ctx.svc.log(`Drive edited essay failed for ${essayId}: ${(err as Error).message}`);
+    return 'failed';
+  }
+}
+
 export function trashEssayFiles(ctx: Ctx, essay: EssayRow): void {
   try {
     if (essay.drive_folder_id) ctx.svc.drive.trashFolder(essay.drive_folder_id);
