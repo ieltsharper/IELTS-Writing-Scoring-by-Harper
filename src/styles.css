@@ -1242,6 +1242,27 @@ h1 {
   margin-bottom: 20px;
 }
 
+/* Title on the left, the page's main button on the right. */
+.page-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 16px;
+  margin-bottom: 20px;
+}
+
+.page-head h1 {
+  margin: 0;
+}
+
+.btn-add::before {
+  content: '+' / '';
+  margin-right: 8px;
+  font-size: 1.25em;
+  line-height: 1;
+}
+
 h2 {
   font-size: 1.2rem;
   font-weight: 700;
@@ -1890,4 +1911,38 @@ input[aria-invalid='true'] {
 }
 .precheck-list p:last-child {
   margin-bottom: 0;
+}
+
+/* ---- Teacher pages: toolbars, filters and wide tables ---- */
+.scoring-tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+/* Delete sits apart from the buttons used every day. */
+.scoring-tools > .btn-danger-outline {
+  margin-left: auto;
+}
+
+.row-title {
+  font-weight: 600;
+}
+
+/* Lets a wide table scroll inside its card instead of widening the page. */
+.grid-2 > section {
+  min-width: 0;
+}
+
+@media (max-width: 720px) {
+  .filters {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  }
+
+  .filters .field {
+    min-width: 0;
+  }
 }

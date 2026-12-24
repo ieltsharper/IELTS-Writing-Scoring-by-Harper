@@ -7,7 +7,7 @@ import { busy, confirmDialog, errorBox, toast } from '../../ui/components';
 export function deleteEssayButton(
   essay: { id: string; topic: string; studentName: string },
   onDeleted: () => void,
-  className = 'btn btn-small btn-danger',
+  className = 'btn btn-small btn-danger-outline',
 ): { button: HTMLElement; status: HTMLElement } {
   const button = h('button', { type: 'button', class: className }, 'Delete');
   const status = h('span', { 'aria-live': 'polite' });
@@ -17,6 +17,7 @@ export function deleteEssayButton(
       message: `“${essay.topic}” by ${essay.studentName}, with its score, feedback and error log, will be removed and its Drive folder moved to the trash. This cannot be undone.`,
       confirmLabel: 'Delete essay',
       danger: true,
+      focusCancel: true,
     });
     if (!ok) return;
     await busy(button, 'Deleting…', async () => {

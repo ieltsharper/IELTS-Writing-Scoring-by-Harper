@@ -45,6 +45,7 @@ import { copyText } from '../../ui/clipboard';
 import { changeStudentControl } from './changeStudent';
 import { editEssayControl } from './editEssay';
 import { deleteEssayButton } from './deleteEssay';
+import { queuePath } from './queue';
 import { exportFeedbackButton } from './exportFeedback';
 import { precheckPanel } from './precheckPanel';
 import { openResultPreview, type ServerPreview } from './resultPreview';
@@ -218,7 +219,10 @@ function buildScoring(data: AdminEssayResponse, reload: () => void): Child {
     },
     notifyAgain: false,
   };
-  setUnsavedCheck(() => dirty);
+  // Pasted text that has its own Save button also counts as unsaved work.
+  const pastes: Array<() => boolean> = [];
+  const unsaved = () => dirty || pastes.some((pending) => pending());
+  setUnsavedCheck(unsaved);
   onLeave(() => setUnsavedCheck(null));
 
   // ---------- Essay panel ----------
@@ -314,7 +318,7 @@ function buildScoring(data: AdminEssayResponse, reload: () => void): Child {
           ]
         : null,
     ),
-    driveStatusBox(data, reload),
+    driveStatusBox(data, reload, unsaved),
     h('h3', null, 'Prompt'),
     h('p', { class: 'prompt-text' }, essay.prompt),
     essay.hasImage
@@ -1078,7 +1082,7 @@ function buildScoring(data: AdminEssayResponse, reload: () => void): Child {
           h('label', { for: 'notify-again' }, 'Notify student again (re-send the result email)'),
         )
       : null,
-    emailEventsBox(data, reload),
+    emailEventsBox(data, reload, unsaved),
   );
 
   // ---------- Reference stages ----------
@@ -1188,6 +1192,7 @@ function buildScoring(data: AdminEssayResponse, reload: () => void): Child {
       }
     },
     onReconcileSaved: (text, at) => showReconcile(text, at),
+    pastes,
   });
 
   // Perplexity first: its argument check is the one that feeds the reconcile prompt.
@@ -1197,7 +1202,7 @@ function buildScoring(data: AdminEssayResponse, reload: () => void): Child {
     .map((s) => ({
       id: s.id,
       label: s.name,
-      panel: sourcePanel(data, s, sourceValues, () => refreshSteps()),
+      panel: sourcePanel(data, s, sourceValues, () => refreshSteps(), pastes),
     }));
   const stageOthers = h(
     'div',
@@ -1307,14 +1312,14 @@ function buildScoring(data: AdminEssayResponse, reload: () => void): Child {
   );
 
   renderAll();
-  goStage(0);
+  // An essay that is already scored is opened to correct its scores, not to start again.
+  goStage(essay.status === 'scored' ? STAGE_SCORES : 0);
   const del = deleteEssayButton(
     { id: essay.id, topic: essay.topic, studentName: data.student?.name ?? 'the student' },
     () => {
       setUnsavedCheck(null);
-      navigate('/admin');
+      navigate(queuePath());
     },
-    'btn btn-small btn-danger',
   );
   const exportBtn = exportFeedbackButton(data);
   const change = changeStudentControl(
@@ -1331,18 +1336,14 @@ function buildScoring(data: AdminEssayResponse, reload: () => void): Child {
   const pageEl = page(
     `Score: ${data.student?.name ?? 'Student'} – ${essay.topic}`,
     h(
-      'p',
-      null,
-      link('/admin', '← Back to the queue'),
-      ' ',
-      exportBtn ? [exportBtn.button, ' ', exportBtn.status, ' '] : null,
+      'div',
+      { class: 'scoring-tools' },
+      link(queuePath(), '← Back to the queue'),
+      exportBtn ? [exportBtn.button, exportBtn.status] : null,
       change.button,
-      ' ',
       edit.button,
-      ' ',
-      del.button,
-      ' ',
       del.status,
+      del.button,
     ),
     change.panel,
     edit.panel,
@@ -1362,9 +1363,14 @@ function apiFieldList(err: unknown): Child {
   );
 }
 
-function driveStatusBox(data: AdminEssayResponse, reload: () => void): Child {
+function driveStatusBox(
+  data: AdminEssayResponse,
+  reload: () => void,
+  unsaved: () => boolean,
+): Child {
   const status = data.essay.driveStatus;
-  if (status === 'ok') return h('p', { class: 'hint' }, 'Copied to Google Drive.');
+  const copied = () => h('p', { class: 'hint' }, 'Copied to Google Drive.');
+  if (status === 'ok') return copied();
   if (status === 'failed' || status === 'pending' || status === '') {
     const btn = h('button', { type: 'button', class: 'btn btn-small' }, 'Retry Drive copy');
     const out = h('span', { 'aria-live': 'polite' });
@@ -1378,23 +1384,30 @@ function driveStatusBox(data: AdminEssayResponse, reload: () => void): Child {
             res.driveStatus === 'ok' ? 'Copied to Drive.' : 'Drive copy failed again.',
             res.driveStatus === 'ok' ? 'info' : 'error',
           );
-          reload();
+          // Reloading would drop scores and feedback that are not saved yet.
+          if (!unsaved()) reload();
+          else if (res.driveStatus === 'ok') box.replaceWith(copied());
         } catch (err) {
           replace(out, errorBox(err));
         }
       }),
     );
-    return notice(
+    const box = notice(
       status === 'failed' ? 'error' : 'warning',
       status === 'failed' ? 'Drive copy failed. ' : 'Not yet copied to Drive. ',
       btn,
       out,
     );
+    return box;
   }
   return null;
 }
 
-function emailEventsBox(data: AdminEssayResponse, reload: () => void): Child {
+function emailEventsBox(
+  data: AdminEssayResponse,
+  reload: () => void,
+  unsaved: () => boolean,
+): Child {
   const events = data.emailEvents;
   if (!events.length) return null;
   const lastByKey = new Map<string, (typeof events)[number]>();
@@ -1420,7 +1433,13 @@ function emailEventsBox(data: AdminEssayResponse, reload: () => void): Child {
               .join(', ') || 'nothing to resend'
           }.`,
         );
-        reload();
+        // Reloading would drop scores and feedback that are not saved yet.
+        if (!unsaved()) return reload();
+        btn.hidden = true;
+        replace(
+          out,
+          h('p', { class: 'hint' }, 'Done. This table updates after you save and reload the page.'),
+        );
       } catch (err) {
         replace(out, errorBox(err));
       }
@@ -1472,6 +1491,7 @@ function sourcePanel(
   source: { id: string; name: string },
   values: Map<string, SourceFeedbackView>,
   onSaved: () => void,
+  pastes: Array<() => boolean>,
 ): HTMLElement {
   const existing = values.get(source.id);
   // Scores are optional: an empty box means the tool gave none.
@@ -1499,6 +1519,8 @@ function sourcePanel(
   });
   const text = h('textarea', { rows: '8', maxlength: String(LIMITS.rawText) });
   text.value = existing?.feedbackText ?? '';
+  let savedText = text.value;
+  pastes.push(() => text.value !== savedText);
   const status = h('div', { 'aria-live': 'polite' });
   const save = h(
     'button',
@@ -1512,14 +1534,16 @@ function sourcePanel(
       return;
     }
     return busy(save, 'Saving…', async () => {
+      const sentText = text.value;
       try {
         const saved = await api<SourceFeedbackView>('admin.saveSourceFeedback', {
           essayId: data.essay.id,
           sourceId: source.id,
           scores: scoreValues,
           overall: overallValue,
-          feedbackText: text.value,
+          feedbackText: sentText,
         });
+        savedText = sentText;
         values.set(source.id, saved);
         onSaved();
         replace(
@@ -1568,6 +1592,7 @@ function buildClaudePanel(opts: {
   onLoad: (draft: ClaudeDraft, kind: 'draft' | 'reconciled' | 'errors') => void;
   onReconcileCopy: () => void;
   onReconcileSaved: (text: string, at: string) => void;
+  pastes: Array<() => boolean>;
 }) {
   const { data } = opts;
   const essay = data.essay;
@@ -1649,11 +1674,13 @@ function buildClaudePanel(opts: {
     }
     opts.onParsed(parsed.value);
     void busy(check, 'Saving…', async () => {
+      const sentReply = reply.value;
       try {
         const saved = await api<{ createdAt: string }>('admin.saveClaudeDraft', {
           essayId: essay.id,
-          rawText: reply.value,
+          rawText: sentReply,
         });
+        savedReply = sentReply;
         showParsed(parsed.value, saved.createdAt);
       } catch (err) {
         replace(result, errorBox(err));
@@ -1665,6 +1692,8 @@ function buildClaudePanel(opts: {
     reply.value = data.claudeDraft.rawText;
     showParsed(data.claudeDraft.parsed, data.claudeDraft.createdAt);
   }
+  let savedReply = reply.value;
+  opts.pastes.push(() => reply.value !== savedReply);
 
   const showPreview = h(
     'details',
@@ -1682,15 +1711,19 @@ function buildClaudePanel(opts: {
     maxlength: String(LIMITS.rawText),
   });
   reconcileText.value = data.reconcile?.rawText ?? '';
+  let savedNotes = reconcileText.value;
+  opts.pastes.push(() => reconcileText.value !== savedNotes);
   const reconcileStatus = h('div', { 'aria-live': 'polite' });
   const copyReconcile = h('button', { type: 'button', class: 'btn' }, 'Copy reconcile prompt');
   copyReconcile.addEventListener('click', () => opts.onReconcileCopy());
   const saveNotes = async () => {
+    const sentNotes = reconcileText.value;
     const res = await api<{ createdAt: string }>('admin.saveReconcile', {
       essayId: essay.id,
-      rawText: reconcileText.value,
+      rawText: sentNotes,
     });
-    opts.onReconcileSaved(reconcileText.value, res.createdAt);
+    savedNotes = sentNotes;
+    opts.onReconcileSaved(sentNotes, res.createdAt);
   };
   const saveReconcile = h('button', { type: 'button', class: 'btn' }, 'Save reconcile notes');
   saveReconcile.addEventListener('click', () =>

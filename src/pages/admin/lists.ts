@@ -37,7 +37,6 @@ function itemRow(
   key: 'label' | 'name',
   action: string,
   extra: Record<string, unknown>,
-  reload: () => void,
 ): HTMLElement {
   const input = h('input', {
     value: item[key] ?? '',
@@ -50,25 +49,38 @@ function itemRow(
     'aria-label': `${item[key]} active`,
   });
   const save = h('button', { type: 'button', class: 'btn btn-small' }, 'Save');
-  const save1 = async () => {
+  // The row updates in place, so names still being typed in other rows are kept.
+  const store = async (name: string, isActive: boolean) => {
     try {
-      await api(action, { id: item.id, [key]: input.value, active: active.checked, ...extra });
+      await api(action, { id: item.id, [key]: name, active: isActive, ...extra });
+      item[key] = name;
+      item.active = isActive;
       invalidateConfig();
+      row.classList.toggle('inactive', !isActive);
+      input.setAttribute('aria-label', `Rename ${name}`);
+      active.setAttribute('aria-label', `${name} active`);
       toast('Saved.');
-      reload();
     } catch (err) {
+      active.checked = item.active;
       toast(err instanceof Error ? err.message : 'Could not save', 'error');
     }
   };
-  save.addEventListener('click', () => busy(save, 'Saving…', save1));
-  active.addEventListener('change', () => void save1());
-  return h(
+  save.addEventListener('click', () =>
+    busy(save, 'Saving…', () => store(input.value.trim(), active.checked)),
+  );
+  active.addEventListener('change', async () => {
+    active.disabled = true;
+    await store(item[key] ?? '', active.checked);
+    active.disabled = false;
+  });
+  const row = h(
     'li',
     { class: `list-row${item.active ? '' : ' inactive'}` },
     input,
     h('label', { class: 'inline' }, active, ' Active'),
     save,
   );
+  return row;
 }
 
 function addForm(
@@ -123,8 +135,8 @@ function simpleSection(
     { class: 'card' },
     h('h2', null, title),
     h('p', { class: 'hint' }, intro),
-    h('ul', { class: 'plain-list' }, ...items.map((i) => itemRow(i, key, action, {}, reload))),
-    addForm(`New ${title.toLowerCase().replace(/s$/, '')}`, key, action, reload),
+    h('ul', { class: 'plain-list' }, ...items.map((i) => itemRow(i, key, action, {}))),
+    addForm(`New ${title.toLowerCase().replace(/(?<=ss)es$|s$/, '')}`, key, action, reload),
   );
 }
 
@@ -215,9 +227,7 @@ export function listsPage(): Node {
                 { class: 'plain-list' },
                 ...data.categories
                   .filter((x) => x.criterion === c)
-                  .map((i) =>
-                    itemRow(i, 'label', 'admin.categories.save', { criterion: c }, reload),
-                  ),
+                  .map((i) => itemRow(i, 'label', 'admin.categories.save', { criterion: c })),
               ),
             ),
           ),

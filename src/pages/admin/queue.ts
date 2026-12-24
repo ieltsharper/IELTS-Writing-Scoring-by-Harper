@@ -13,7 +13,7 @@ import {
   field,
   link,
   notice,
-  page,
+  pageWithAction,
   selectEl,
   table,
   toast,
@@ -30,6 +30,10 @@ const STATUS_KIND: Record<string, string> = {
   scored: 'success',
 };
 
+/** The queue with the filters last used, for the way back from a scoring page. */
+let lastQueuePath = '/admin';
+export const queuePath = () => lastQueuePath;
+
 export function queuePage(ctx: RouteContext): Node {
   const q = ctx.query;
   const filters = {
@@ -39,9 +43,11 @@ export function queuePage(ctx: RouteContext): Node {
     assignmentId: q.get('assignmentId') ?? '',
   };
   const payload = Object.fromEntries(Object.entries(filters).filter(([, v]) => v));
-  return page(
+  const search = new URLSearchParams(payload).toString();
+  lastQueuePath = `/admin${search ? `?${search}` : ''}`;
+  return pageWithAction(
     'Scoring queue',
-    h('p', null, link('/admin/essays/new', 'Add an essay', { class: 'btn btn-primary' })),
+    link('/admin/essays/new', 'Add an essay', { class: 'btn btn-primary btn-add' }),
     async(
       () => api<QueueResponse>('admin.queue', payload),
       (data, reload) => {
@@ -151,7 +157,7 @@ function queueRow(item: QueueItem, reload: () => void) {
   return [
     item.studentName,
     [
-      h('strong', null, item.topic),
+      link(`/admin/score/${item.id}`, item.topic, { class: 'row-title' }),
       h('br'),
       `${taskLabel(item.taskType)} · ${item.wordCount} words`,
       item.isRewrite ? [' ', badge('Rewrite', 'info')] : null,

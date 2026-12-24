@@ -2,7 +2,7 @@
 import { TASK_TYPE_LABELS, TIME_LIMITS, type TaskType } from '../../../shared/constants';
 import { api, ApiClientError } from '../../api';
 import { h, replace } from '../../dom';
-import { navigate, type RouteContext } from '../../router';
+import { navigate, type RouteContext, setUnsavedCheck } from '../../router';
 import { getConfig } from '../../state';
 import {
   async,
@@ -14,6 +14,7 @@ import {
   field,
   link,
   page,
+  pageWithAction,
   selectEl,
   showFieldErrors,
   table,
@@ -37,13 +38,9 @@ interface AssignmentListItem {
 }
 
 export function assignmentsPage(): Node {
-  return page(
+  return pageWithAction(
     'Assignments',
-    h(
-      'p',
-      null,
-      link('/admin/assignments/new', 'Create an assignment', { class: 'btn btn-primary' }),
-    ),
+    link('/admin/assignments/new', 'Create an assignment', { class: 'btn btn-primary btn-add' }),
     async(
       () => api<AssignmentListItem[]>('admin.assignments.list'),
       (list) =>
@@ -74,6 +71,8 @@ function toLocalInput(d: Date): string {
 }
 
 export function newAssignmentPage(): Node {
+  let changed = false;
+  setUnsavedCheck(() => changed);
   return page(
     'Create an assignment',
     async(
@@ -147,6 +146,7 @@ export function newAssignmentPage(): Node {
         // Task 2: pick the question from the prompt bank (fills prompt, topic and essay type).
         const bank = promptBankPicker((picked) => {
           prompt.value = picked.prompt;
+          changed = true;
           category.setValues(categoryForBankPrompt(picked, config.topics));
           if (!title.value.trim()) title.value = `Task 2: ${picked.prompt.slice(0, 60).trim()}…`;
           toast('Question added. Check the title, topic and essay type.');
@@ -226,6 +226,8 @@ export function newAssignmentPage(): Node {
           status,
         );
         sync();
+        form.addEventListener('input', () => (changed = true));
+        form.addEventListener('change', () => (changed = true));
         form.addEventListener('submit', (e) => {
           e.preventDefault();
           void busy(submit, 'Creating…', async () => {
@@ -251,6 +253,7 @@ export function newAssignmentPage(): Node {
                 .map(([k, n]) => `${n} ${k}`)
                 .join(', ');
               toast(`Assignment created.${sent ? ` Emails: ${sent}.` : ''}`);
+              changed = false;
               navigate(`/admin/assignments/${res.id}`);
             } catch (err) {
               if (err instanceof ApiClientError) showFieldErrors(form, err.fields);

@@ -7,6 +7,16 @@ export function page(title: string, ...children: Child[]): HTMLElement {
   return h('section', { class: 'page' }, h('h1', { tabindex: '-1' }, title), ...children);
 }
 
+/** A page whose main action sits at the right end of the title's row. */
+export function pageWithAction(title: string, action: Child, ...children: Child[]): HTMLElement {
+  return h(
+    'section',
+    { class: 'page' },
+    h('div', { class: 'page-head' }, h('h1', { tabindex: '-1' }, title), action),
+    ...children,
+  );
+}
+
 export function loading(text = 'Loading…'): HTMLElement {
   return h(
     'div',
@@ -144,6 +154,8 @@ export function confirmDialog(opts: {
   confirmLabel: string;
   cancelLabel?: string;
   danger?: boolean;
+  /** Start on Cancel, so a stray Enter cannot confirm. */
+  focusCancel?: boolean;
 }): Promise<boolean> {
   return new Promise((resolve) => {
     const titleId = uid('dlg');
@@ -157,7 +169,7 @@ export function confirmDialog(opts: {
         { class: 'actions' },
         h(
           'button',
-          { type: 'button', class: 'btn', onclick: () => close(false) },
+          { type: 'button', class: 'btn', onclick: () => close(false), 'data-cancel': '' },
           opts.cancelLabel ?? 'Cancel',
         ),
         h(
@@ -186,7 +198,9 @@ export function confirmDialog(opts: {
     });
     document.body.appendChild(dialog);
     dialog.showModal();
-    dialog.querySelector<HTMLButtonElement>('[data-confirm]')?.focus();
+    dialog
+      .querySelector<HTMLButtonElement>(opts.focusCancel ? '[data-cancel]' : '[data-confirm]')
+      ?.focus();
   });
 }
 

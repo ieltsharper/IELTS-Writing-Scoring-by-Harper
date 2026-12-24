@@ -52,36 +52,63 @@ interface StudentRow {
   hasPassword: boolean;
 }
 
+/** Lower case without accents, so "nguyen" also finds "Nguyễn". */
+const plain = (text: string) =>
+  text.normalize('NFD').replace(/\p{M}/gu, '').replace(/đ/gi, 'd').toLowerCase();
+
+function studentList(rows: StudentRow[]): HTMLElement {
+  const search = h('input', { type: 'search', placeholder: 'Name, email or class' });
+  const holder = h('div');
+  const draw = () => {
+    const words = plain(search.value).split(/\s+/).filter(Boolean);
+    const list = rows.filter((s) => {
+      const text = plain(`${s.name} ${s.email} ${s.className}`);
+      return words.every((w) => text.includes(w));
+    });
+    replace(
+      holder,
+      list.length
+        ? table(
+            [
+              'Student',
+              'Class',
+              'Essays',
+              'Average band',
+              'Target',
+              'Last essay',
+              'Overdue rewrites',
+              'Password',
+            ],
+            list.map((s) => [
+              link(`/admin/students/${s.id}`, s.name),
+              s.className || '–',
+              `${s.scored} scored · ${s.pending} pending`,
+              formatBand(s.averageBand),
+              formatBand(s.targetBand),
+              formatDateTime(s.lastSubmittedAt),
+              s.overdueRewrites ? badge(String(s.overdueRewrites), 'danger') : '0',
+              s.hasPassword ? 'Set' : badge('Not set', 'warning'),
+            ]),
+          )
+        : empty('No student matches this search.'),
+    );
+  };
+  search.addEventListener('input', draw);
+  draw();
+  return h(
+    'div',
+    null,
+    h('div', { class: 'filters' }, field({ label: 'Find a student', control: search })),
+    holder,
+  );
+}
+
 export function studentsPage(): Node {
   return page(
     'Students',
     async(
       () => api<StudentRow[]>('admin.students'),
-      (rows) =>
-        rows.length
-          ? table(
-              [
-                'Student',
-                'Class',
-                'Essays',
-                'Average band',
-                'Target',
-                'Last essay',
-                'Overdue rewrites',
-                'Password',
-              ],
-              rows.map((s) => [
-                link(`/admin/students/${s.id}`, s.name),
-                s.className || '–',
-                `${s.scored} scored · ${s.pending} pending`,
-                formatBand(s.averageBand),
-                formatBand(s.targetBand),
-                formatDateTime(s.lastSubmittedAt),
-                s.overdueRewrites ? badge(String(s.overdueRewrites), 'danger') : '0',
-                s.hasPassword ? 'Set' : badge('Not set', 'warning'),
-              ]),
-            )
-          : empty('No students have signed up yet.'),
+      (rows) => (rows.length ? studentList(rows) : empty('No students have signed up yet.')),
       'Loading students…',
     ),
   );
@@ -145,6 +172,22 @@ export function studentOverviewPage(ctx: RouteContext): Node {
           );
           navigate(`/admin/students/${o.student.id}${q.toString() ? `?${q}` : ''}`);
         }),
+        h('h2', null, 'Essays'),
+        o.essays.length
+          ? table(
+              ['Essay', 'Task', 'Mode', 'Status', 'Band', 'Submitted'],
+              o.essays.map((e) => [
+                e.status === 'draft'
+                  ? `${e.topic} (draft)`
+                  : link(`/admin/score/${e.id}`, [e.topic, e.parentEssayId ? ' (rewrite)' : '']),
+                taskLabel(e.taskType),
+                modeLabel(e.mode),
+                statusBadge(e.studentStatus),
+                formatBand(e.overall),
+                formatDateTime(e.submittedAt),
+              ]),
+            )
+          : empty('No essays yet.'),
         highlightsSection(o.stats.highlights),
         rewriteImprovementsSection(o.stats.rewriteImprovements, (id) => `/admin/score/${id}`),
         h(
@@ -167,22 +210,6 @@ export function studentOverviewPage(ctx: RouteContext): Node {
             )
           : empty('No errors recorded.'),
         topErrorsSection(o.stats.topErrors),
-        h('h2', null, 'Essays'),
-        o.essays.length
-          ? table(
-              ['Essay', 'Task', 'Mode', 'Status', 'Band', 'Submitted'],
-              o.essays.map((e) => [
-                e.status === 'draft'
-                  ? `${e.topic} (draft)`
-                  : link(`/admin/score/${e.id}`, [e.topic, e.parentEssayId ? ' (rewrite)' : '']),
-                taskLabel(e.taskType),
-                modeLabel(e.mode),
-                statusBadge(e.studentStatus),
-                formatBand(e.overall),
-                formatDateTime(e.submittedAt),
-              ]),
-            )
-          : empty('No essays yet.'),
         h('h2', null, 'Assignments compared with the class'),
         o.assignments.length
           ? table(
