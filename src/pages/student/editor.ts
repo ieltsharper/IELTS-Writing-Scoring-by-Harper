@@ -4,7 +4,16 @@ import { MIN_WORDS, TASK_TYPE_LABELS, TIME_LIMITS, type TaskType } from '../../.
 import { countWords } from '../../../shared/wordCount';
 import { api, ApiClientError } from '../../api';
 import { h, replace } from '../../dom';
-import { navigate, onLeave, type RouteContext, setUnsavedCheck } from '../../router';
+import { dropCopy, openDraft, withTimeout } from '../../draftCopy';
+import { essayKey, practiceTexts } from '../../keptEssay';
+import {
+  navigate,
+  onLeave,
+  replaceAddress,
+  type RouteContext,
+  setUnsavedCheck,
+} from '../../router';
+import { getToken, getUser } from '../../session';
 import { getConfig } from '../../state';
 import type { AppConfig, EssayDetail, EssaySummary } from '../../types';
 import {
@@ -24,18 +33,32 @@ import {
 } from '../../ui/components';
 import { clock, formatDateTime, modeLabel, taskLabel } from '../../ui/format';
 import { categoryFields } from '../../ui/categoryFields';
+import { otherVersion } from '../../ui/keptText';
 import { categoryForBankPrompt, promptBankPicker } from '../../ui/promptBank';
 import { type PickedImage, readImageFile, remoteImage, IMAGE_ACCEPT } from '../../ui/image';
 
-const LOCAL_SAVE_MS = 15_000;
 const SERVER_SAVE_MS = 120_000;
+const PRACTICE_SAVE_MS = 60_000;
+/** A request without an answer for this long is given up, so the next one can be sent. */
+const SAVE_TIMEOUT_MS = 45_000;
+const UPLOAD_TIMEOUT_MS = 180_000;
+const isLocked = (err: unknown) => err instanceof ApiClientError && err.code === 'forbidden';
+
+/** The last save of a practice essay; it may still be under way after leaving the page. */
+let lastPracticeSave: Promise<unknown> = Promise.resolve();
+/** Opening the form again before that save is done could make a second draft. */
+const practiceSaved = () =>
+  Promise.race([lastPracticeSave, new Promise((resolve) => setTimeout(resolve, 10_000))]);
 
 export function newEssayPage(ctx: RouteContext): Node {
   const mode = ctx.query.get('mode');
   if (mode === 'practice') {
     return page(
       'Practice essay',
-      async(getConfig, (config) => practiceEditor(config, null, null)),
+      async(
+        () => practiceSaved().then(getConfig),
+        (config) => practiceEditor(config, null, null),
+      ),
     );
   }
   if (mode === 'test') {
@@ -301,7 +324,7 @@ function practiceEditor(
     if (!file) return;
     try {
       pendingImage = await readImageFile(file);
-      dirty = true;
+      touched();
       showImage();
       showFieldErrors(form, {});
     } catch (err) {
@@ -321,10 +344,55 @@ function practiceEditor(
   const bank = promptBankPicker((picked) => {
     prompt.value = picked.prompt;
     category.setValues(categoryForBankPrompt(picked, config.topics));
-    dirty = true;
+    touched();
     toast('Question added. Check the topic and essay type.');
     prompt.focus();
   });
+  // ---- The copy kept in this browser ----
+  const texts = () =>
+    practiceTexts({
+      ...category.values(),
+      body: body.value,
+      prompt: prompt.value,
+      taskType: taskSel.value,
+      testDate: testDate.value,
+    });
+  let key = parent
+    ? `rewrite-${parent.id}`
+    : essay
+      ? essayKey(essay)
+      : `new-${getUser()?.id ?? ''}`;
+  let draft = openDraft(
+    key,
+    practiceTexts({
+      body: essay?.body ?? '',
+      prompt: source?.prompt ?? '',
+      taskType: source?.taskType ?? 'task2',
+      topicId: source?.topicId,
+      diagramType: source?.diagramType,
+      essayType: source?.essayType,
+      testDate: essay?.testDate,
+    }),
+  );
+  /** Counts the changes, to see whether something was typed while a save was under way. */
+  let changes = 0;
+  const touched = () => {
+    changes++;
+    dirty = true;
+    draft.write(texts());
+  };
+  const show = (kept: string[]) => {
+    if (!isRewrite) {
+      const [, question, taskType, topicId, diagramType, essayType] = kept;
+      prompt.value = question;
+      taskSel.value = taskType;
+      category.setValues({ topicId, diagramType, essayType });
+      syncTaskType();
+    }
+    testDate.value = kept[6];
+    body.value = kept[0];
+    body.dispatchEvent(new Event('input'));
+  };
   const syncTaskType = () => {
     const task1 = taskSel.value === 'task1_academic';
     bank.hidden = taskSel.value !== 'task2' || isRewrite;
@@ -368,14 +436,152 @@ function practiceEditor(
     image: pendingImage ?? undefined,
   });
 
-  const afterSave = (saved: EssayDetail) => {
+  // ---- Saving: one request at a time, by the button, every minute and when leaving ----
+  let left = false;
+  let submitting = false;
+  let saving = 0;
+  let queue: Promise<unknown> = Promise.resolve();
+  /** The body of a new essay whose save had no answer: the server may have created it. */
+  let unanswered = draft.restored && !currentId && !isRewrite ? draft.texts[0] : null;
+  const session = getToken();
+
+  const adopt = (saved: EssayDetail) => {
+    if (currentId && currentId !== saved.id) return;
+    if (!currentId && !isRewrite) {
+      // From now on the text belongs to this essay, not to "the new essay".
+      const now = texts();
+      const newKey = key;
+      key = essayKey(saved);
+      draft = openDraft(key, practiceTexts(saved));
+      draft.write(now);
+      dropCopy(newKey);
+    }
     currentId = saved.id;
-    pendingImage = null;
     hasImage = saved.hasImage;
-    dirty = false;
+    draft.saved(practiceTexts(saved));
+    if (left) return;
     deleteBtn.hidden = isRewrite;
-    history.replaceState(null, '', `#/write/${saved.id}`);
+    restoredNote.remove();
+    replaceAddress(`/write/${saved.id}`);
   };
+
+  /** Finds the draft made by a save whose answer was lost, so it is not made twice. */
+  const findUnanswered = async (sent: string) => {
+    if (!sent.trim()) return;
+    const words = countWords(sent);
+    const mine = await api<EssaySummary[]>('essays.listMine');
+    for (const e of mine) {
+      if (e.status !== 'draft' || e.mode !== 'practice' || e.parentEssayId) continue;
+      if (e.wordCount !== words) continue;
+      const found = await api<EssayDetail>('essays.get', { id: e.id });
+      if (found.body.trim() === sent.trim()) return adopt(found);
+    }
+  };
+
+  const saveOnce = async (): Promise<EssayDetail> => {
+    // It waited its turn, and by now another student may have logged in on this computer.
+    if (getToken() !== session) throw new Error('Logged out');
+    if (!currentId && unanswered !== null) {
+      await findUnanswered(unanswered);
+      unanswered = null;
+    }
+    const at = changes;
+    const image = pendingImage;
+    const sent = payload();
+    draft.sending(texts());
+    try {
+      const saved = await withTimeout(
+        api<EssayDetail>('essays.saveDraft', sent),
+        image ? UPLOAD_TIMEOUT_MS : SAVE_TIMEOUT_MS,
+        // Too late: it may have put older text on the server, so save again.
+        (late) => {
+          adopt(late);
+          dirty = true;
+        },
+      );
+      adopt(saved);
+      if (pendingImage === image) pendingImage = null;
+      dirty = changes !== at;
+      return saved;
+    } catch (err) {
+      const answered = err instanceof ApiClientError && err.code !== 'network';
+      if (!currentId && !isRewrite && !answered) unanswered = sent.body;
+      throw err;
+    }
+  };
+  const save = (): Promise<EssayDetail> => {
+    saving++;
+    const run = queue.then(saveOnce).finally(() => saving--);
+    queue = run.catch(() => undefined);
+    lastPracticeSave = queue;
+    return run;
+  };
+  /** The server only takes a practice essay with its topic (or diagram type). */
+  const canSave = () =>
+    Boolean(body.value.trim()) && (isRewrite || !Object.keys(category.errors()).length);
+
+  const autosaveNote = h('p', { class: 'save-status', 'aria-live': 'polite' });
+  const autosave = async () => {
+    if (!dirty || saving || submitting) return;
+    if (!canSave()) {
+      if (body.value.trim() && draft.stored) {
+        autosaveNote.textContent =
+          'Your text is kept in this browser. Choose the topic and type above to save it online too.';
+      }
+      return;
+    }
+    try {
+      await save();
+      autosaveNote.textContent = `Saved automatically at ${new Date().toLocaleTimeString()}.`;
+    } catch (err) {
+      if (left) return;
+      if (isLocked(err)) return openSubmitted();
+      autosaveNote.textContent = draft.stored
+        ? 'Not saved online yet. Your text is kept in this browser.'
+        : 'Not saved yet. Copy your text to be safe.';
+    }
+  };
+  /** Submitted already, for example in another tab: its page shows any text it did not get. */
+  const openSubmitted = () => {
+    dirty = false;
+    navigate(`/essays/${currentId}`);
+  };
+  const autosaveTimer = window.setInterval(() => void autosave(), PRACTICE_SAVE_MS);
+  onLeave(() => {
+    left = true;
+    window.clearInterval(autosaveTimer);
+    if (!dirty || submitting) return;
+    if (getToken() && canSave()) void save().catch(() => undefined);
+    else if (draft.stored && body.value.trim()) {
+      toast('Your essay is kept in this browser. Open it here again to continue.');
+    }
+  });
+
+  const restoredNote = h('div');
+  if (draft.restored && !essay && !isRewrite) {
+    const again = draft.texts[2] === 'task1_academic' ? ' Attach the chart image again.' : '';
+    replace(
+      restoredNote,
+      notice(
+        'info',
+        h('p', null, `This is the essay you were writing here before.${again}`),
+        h(
+          'button',
+          {
+            type: 'button',
+            class: 'btn btn-small',
+            onclick: () => {
+              if (!window.confirm('Delete this text and start with an empty page?')) return;
+              dirty = false;
+              dropCopy(key);
+              navigate('/new?mode=practice');
+            },
+          },
+          'Start with an empty page',
+        ),
+      ),
+    );
+  }
 
   const saveBtn = h('button', { type: 'button', class: 'btn' }, 'Save draft');
   const submitBtn = h('button', { type: 'submit', class: 'btn btn-primary' }, 'Submit');
@@ -388,11 +594,12 @@ function practiceEditor(
   saveBtn.addEventListener('click', () =>
     busy(saveBtn, 'Saving…', async () => {
       try {
-        const saved = await api<EssayDetail>('essays.saveDraft', payload());
-        afterSave(saved);
+        const saved = await save();
         replace(status, notice('success', `Draft saved at ${formatDateTime(saved.savedAt)}.`));
         showFieldErrors(form, {});
       } catch (err) {
+        if (left) return;
+        if (isLocked(err)) return openSubmitted();
         if (err instanceof ApiClientError) showFieldErrors(form, err.fields);
         replace(status, errorBox(err));
       }
@@ -411,6 +618,7 @@ function practiceEditor(
     try {
       await api('essays.deleteDraft', { id: currentId });
       dirty = false;
+      dropCopy(key);
       toast('Draft deleted.');
       navigate('/essays');
     } catch (err) {
@@ -418,9 +626,24 @@ function practiceEditor(
     }
   });
 
+  const others = otherVersion(draft, (kept) => {
+    show(kept);
+    touched();
+  });
+  /** Nothing can be changed while it is sent: it would not be part of the submitted essay. */
+  const lock = (on: boolean) => {
+    submitting = on;
+    body.readOnly = on;
+    prompt.readOnly = on || isRewrite;
+    others.hidden = on;
+    if (startFromOriginal) startFromOriginal.disabled = on;
+  };
+
   const form = h(
     'form',
     { class: 'card editor', novalidate: true },
+    restoredNote,
+    others,
     isRewrite && parent?.rewrite
       ? notice(
           'info',
@@ -457,15 +680,29 @@ function practiceEditor(
     field({ label: 'Your essay', control: body, name: 'body' }),
     startFromOriginal,
     wordCountBox(() => taskSel.value as TaskType, body),
+    autosaveNote,
     h('div', { class: 'actions' }, saveBtn, submitBtn, deleteBtn),
     status,
   );
   syncTaskType();
-  for (const el of [taskSel, prompt, body, testDate]) {
-    el.addEventListener('input', () => (dirty = true));
+  if (draft.restored) {
+    show(draft.texts);
+    dirty = true;
   }
-  category.onChange(() => (dirty = true));
-  setUnsavedCheck(() => dirty);
+  for (const el of [taskSel, prompt, body, testDate]) {
+    el.addEventListener('input', touched);
+  }
+  category.onChange(touched);
+  // Text brought back from this browser goes to the server straight away.
+  if (dirty && (currentId || isRewrite)) void autosave();
+  // The image cannot be kept in the browser, only the text.
+  const kept = () => draft.stored && !pendingImage;
+  setUnsavedCheck(() => dirty && !kept(), {
+    kept,
+    save: async () => {
+      if (dirty && canSave() && !submitting) await save();
+    },
+  });
 
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
@@ -485,15 +722,23 @@ function practiceEditor(
     });
     if (!ok) return;
     await busy(submitBtn, 'Submitting and saving to Drive…', async () => {
+      lock(true);
       try {
         // Save first so a new essay has an ID (and the image is uploaded).
-        const saved = await api<EssayDetail>('essays.saveDraft', payload());
-        afterSave(saved);
-        await api('essays.submit', { ...payload(), id: saved.id, image: undefined });
+        const saved = await save();
+        await withTimeout(
+          api('essays.submit', { ...payload(), id: saved.id, image: undefined }),
+          UPLOAD_TIMEOUT_MS,
+          () => undefined,
+        );
         dirty = false;
+        dropCopy(key);
         toast('Essay submitted. Your teacher will score it soon.');
-        navigate(`/essays/${saved.id}`);
+        if (!left) navigate(`/essays/${saved.id}`);
       } catch (err) {
+        lock(false);
+        if (left) return;
+        if (isLocked(err)) return openSubmitted();
         if (err instanceof ApiClientError) showFieldErrors(form, err.fields);
         replace(status, errorBox(err));
       }
@@ -600,38 +845,36 @@ function testSetup(config: AppConfig): HTMLElement {
   return form;
 }
 
-interface LocalCopy {
-  body: string;
-  pasteAttempts: number;
-  at: string;
-}
-
-function localKey(id: string) {
-  return `ielts.autosave.${id}`;
-}
-
-function readLocal(id: string): LocalCopy | null {
+/** The copy that earlier versions of this page kept: read once, then removed. */
+function takeOldCopy(essay: EssayDetail): string | null {
+  const key = `ielts.autosave.${essay.id}`;
   try {
-    const raw = localStorage.getItem(localKey(id));
-    return raw ? (JSON.parse(raw) as LocalCopy) : null;
+    const raw = localStorage.getItem(key);
+    if (!raw) return null;
+    localStorage.removeItem(key);
+    const copy = JSON.parse(raw) as { body: string; at: string };
+    const newer = Date.parse(copy.at) > Date.parse(essay.savedAt);
+    return newer && copy.body !== essay.body ? copy.body : null;
   } catch {
     return null;
   }
 }
 
-function writeLocal(id: string, copy: LocalCopy) {
+/** Paste attempts not yet sent, so a reload does not forget them. */
+const pasteKey = (id: string) => `ielts.paste.${id}`;
+function keptPastes(id: string): number {
   try {
-    localStorage.setItem(localKey(id), JSON.stringify(copy));
+    return Number(localStorage.getItem(pasteKey(id))) || 0;
   } catch {
-    // storage full or unavailable
+    return 0;
   }
 }
-
-function clearLocal(id: string) {
+function keepPastes(id: string, n: number | null) {
   try {
-    localStorage.removeItem(localKey(id));
+    if (n === null) localStorage.removeItem(pasteKey(id));
+    else localStorage.setItem(pasteKey(id), String(n));
   } catch {
-    // ignore
+    // Storage is full or blocked: the next save still sends the number.
   }
 }
 
@@ -640,7 +883,8 @@ export function timedEditor(essay: EssayDetail): HTMLElement {
   const skew = essay.serverNow ? Date.parse(essay.serverNow) - Date.now() : 0;
   const deadline = essay.deadlineAt ? Date.parse(essay.deadlineAt) : Date.now();
   const serverNow = () => Date.now() + skew;
-  let pasteAttempts = essay.pasteAttempts;
+  let pasteAttempts = Math.max(essay.pasteAttempts, keptPastes(essay.id));
+  let left = false;
   let submitted = false;
   let submitting = false;
   let lastServerBody = essay.body;
@@ -653,12 +897,16 @@ export function timedEditor(essay: EssayDetail): HTMLElement {
     autocomplete: 'off',
     'aria-label': 'Your essay',
   });
-  const local = readLocal(essay.id);
-  body.value = essay.body;
-  if (local && Date.parse(local.at) > Date.parse(essay.savedAt) && local.body !== essay.body) {
-    body.value = local.body; // the browser copy is newer (e.g. connection dropped)
-    pasteAttempts = Math.max(pasteAttempts, local.pasteAttempts);
+  // The copy in this browser is newer when a save never reached the server.
+  const key = essayKey(essay);
+  const draft = openDraft(key, [essay.body]);
+  body.value = draft.texts[0];
+  const old = takeOldCopy(essay);
+  if (old !== null && !draft.restored) {
+    body.value = old;
+    draft.write([old]);
   }
+  body.addEventListener('input', () => draft.write([body.value]));
 
   const timer = h('div', { class: 'timer', role: 'timer', 'aria-live': 'off' });
   const announce = h('p', { class: 'sr-only', 'aria-live': 'assertive' });
@@ -670,7 +918,7 @@ export function timedEditor(essay: EssayDetail): HTMLElement {
     e.preventDefault();
     pasteAttempts++;
     pasteNote.textContent = 'Pasting is not allowed in Test mode. Please type your answer.';
-    writeLocal(essay.id, { body: body.value, pasteAttempts, at: new Date().toISOString() });
+    keepPastes(essay.id, pasteAttempts);
   };
   body.addEventListener('paste', blockPaste);
   body.addEventListener('drop', blockPaste);
@@ -678,29 +926,50 @@ export function timedEditor(essay: EssayDetail): HTMLElement {
     if (e.inputType === 'insertFromPaste' || e.inputType === 'insertFromDrop') blockPaste(e);
   });
 
-  const saveLocal = () =>
-    writeLocal(essay.id, { body: body.value, pasteAttempts, at: new Date().toISOString() });
+  /** Submitted already, for example when the time ran out: that page shows any unsent text. */
+  const openSubmitted = () => {
+    submitted = true;
+    keepPastes(essay.id, null);
+    if (!left) navigate(`/essays/${essay.id}`);
+  };
+  const others = otherVersion(draft, (texts) => {
+    body.value = texts[0];
+    body.dispatchEvent(new Event('input'));
+  });
+  /** Nothing can be typed or swapped while it is sent: it would not be submitted. */
+  const lock = (on: boolean) => {
+    body.readOnly = on;
+    others.hidden = on;
+  };
 
   const saveServer = async () => {
     if (submitted || submitting) return;
-    try {
-      const saved = await api<EssayDetail>('essays.saveDraft', {
-        id: essay.id,
-        body: body.value,
-        pasteAttempts,
-      });
+    const taken = (saved: EssayDetail) => {
       lastServerBody = saved.body;
+      draft.saved([saved.body]);
+    };
+    draft.sending([body.value]);
+    try {
+      const saved = await withTimeout(
+        api<EssayDetail>('essays.saveDraft', { id: essay.id, body: body.value, pasteAttempts }),
+        SAVE_TIMEOUT_MS,
+        taken,
+      );
+      taken(saved);
       saveStatus.textContent = `Saved to the server at ${new Date().toLocaleTimeString()}.`;
     } catch (err) {
-      if (err instanceof ApiClientError && err.code === 'forbidden') return;
-      saveStatus.textContent = 'Could not reach the server. Your text is saved in this browser.';
+      if (isLocked(err)) return submitting ? undefined : openSubmitted();
+      saveStatus.textContent = draft.stored
+        ? 'Could not reach the server. Your text is saved in this browser.'
+        : 'Could not reach the server. Keep this page open.';
     }
   };
 
   const doSubmit = async (auto: boolean) => {
     if (submitted || submitting) return;
     submitting = true;
-    saveLocal();
+    lock(true);
+    draft.sending([body.value]);
     replace(
       status,
       notice(
@@ -709,25 +978,23 @@ export function timedEditor(essay: EssayDetail): HTMLElement {
       ),
     );
     try {
-      await api('essays.submit', {
-        id: essay.id,
-        body: body.value,
-        pasteAttempts,
-        autoSubmitted: auto,
-      });
-      submitted = true;
-      clearLocal(essay.id);
+      await withTimeout(
+        api('essays.submit', {
+          id: essay.id,
+          body: body.value,
+          pasteAttempts,
+          autoSubmitted: auto,
+        }),
+        UPLOAD_TIMEOUT_MS,
+        () => undefined,
+      );
+      dropCopy(key);
       toast(auto ? 'Time is up — your essay was submitted.' : 'Essay submitted.');
-      navigate(`/essays/${essay.id}`);
+      openSubmitted();
     } catch (err) {
       submitting = false;
-      if (err instanceof ApiClientError && err.code === 'forbidden') {
-        // Already submitted (for example from another tab).
-        submitted = true;
-        clearLocal(essay.id);
-        navigate(`/essays/${essay.id}`);
-        return;
-      }
+      if (isLocked(err)) return openSubmitted();
+      lock(deadline - serverNow() <= 0);
       replace(
         status,
         errorBox(err),
@@ -759,26 +1026,26 @@ export function timedEditor(essay: EssayDetail): HTMLElement {
   };
 
   const tickTimer = window.setInterval(tick, 1000);
-  const localTimer = window.setInterval(saveLocal, LOCAL_SAVE_MS);
   const serverTimer = window.setInterval(() => void saveServer(), SERVER_SAVE_MS);
   const retryTimer = window.setInterval(() => {
     if (!submitted && !submitting && deadline - serverNow() <= 0) void doSubmit(true);
   }, 15_000);
   const onVisible = () => {
     if (document.visibilityState === 'visible') tick();
-    else saveLocal();
   };
   document.addEventListener('visibilitychange', onVisible);
   onLeave(() => {
+    left = true;
     window.clearInterval(tickTimer);
-    window.clearInterval(localTimer);
     window.clearInterval(serverTimer);
     window.clearInterval(retryTimer);
     document.removeEventListener('visibilitychange', onVisible);
-    saveLocal();
-    if (!submitted) void saveServer();
+    if (!submitted && getToken()) void saveServer();
   });
-  setUnsavedCheck(() => !submitted && body.value !== lastServerBody);
+  setUnsavedCheck(() => !submitted && body.value !== lastServerBody, {
+    kept: () => draft.stored,
+    save: saveServer,
+  });
 
   const submitBtn = h('button', { type: 'button', class: 'btn btn-primary' }, 'Submit');
   submitBtn.addEventListener('click', async () => {
@@ -791,6 +1058,8 @@ export function timedEditor(essay: EssayDetail): HTMLElement {
   });
 
   tick();
+  // Text brought back from this browser goes to the server straight away.
+  if (body.value !== essay.body) void saveServer();
   return page(
     essay.assignmentTitle ?? `${taskLabel(essay.taskType)} test`,
     h(
@@ -817,6 +1086,7 @@ export function timedEditor(essay: EssayDetail): HTMLElement {
     h(
       'div',
       { class: 'card editor' },
+      others,
       h('label', { for: 'timed-body', class: 'sr-only' }, 'Your essay'),
       Object.assign(body, { id: 'timed-body' }),
       wordCountBox(() => essay.taskType, body),
@@ -828,7 +1098,7 @@ export function timedEditor(essay: EssayDetail): HTMLElement {
     h(
       'p',
       { class: 'hint' },
-      'Your work is saved in this browser every 15 seconds and on the server every 2 minutes. The timer keeps running if you leave this page.',
+      'Your work is saved in this browser as you type and on the server every 2 minutes. The timer keeps running if you leave this page.',
     ),
   );
 }

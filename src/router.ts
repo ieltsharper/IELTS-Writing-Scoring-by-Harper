@@ -43,8 +43,39 @@ export function onLeave(fn: () => void) {
 
 /** A page with unsaved work registers a check; leaving then asks for confirmation. */
 let hasUnsavedWork: (() => boolean) | null = null;
-export function setUnsavedCheck(fn: (() => boolean) | null) {
+interface WorkOptions {
+  /** Sends the work to the server; used before logging out. */
+  save?: () => Promise<unknown>;
+  /** True while this browser holds a copy that comes back after logging in again. */
+  kept?: () => boolean;
+}
+let work: WorkOptions = {};
+export function setUnsavedCheck(fn: (() => boolean) | null, options: WorkOptions = {}) {
   hasUnsavedWork = fn;
+  work = options;
+}
+
+/** The session ended: only ask about work that would really be lost. */
+export function leaveForLogin(path: string) {
+  if (work.kept?.()) hasUnsavedWork = null;
+  navigate(path);
+}
+
+/** Before logging out: saves the open work. False when the student chose to stay. */
+export async function readyToLogOut(): Promise<boolean> {
+  await Promise.race([
+    work.save?.().catch(() => undefined),
+    new Promise((resolve) => setTimeout(resolve, 15_000)),
+  ]);
+  if (
+    hasUnsavedWork?.() &&
+    !work.kept?.() &&
+    !window.confirm('You have unsaved changes. Log out anyway?')
+  ) {
+    return false;
+  }
+  hasUnsavedWork = null;
+  return true;
 }
 
 export function navigate(path: string, options: { replace?: boolean } = {}) {
@@ -73,6 +104,12 @@ export function homeFor(): string {
 
 let lastHash = location.hash;
 
+/** Changes the address of the page that is open, without opening it again. */
+export function replaceAddress(path: string) {
+  history.replaceState(null, '', `#${path}`);
+  lastHash = location.hash;
+}
+
 export async function route() {
   if (
     hasUnsavedWork &&
@@ -84,7 +121,7 @@ export async function route() {
     return;
   }
   lastHash = location.hash;
-  hasUnsavedWork = null;
+  setUnsavedCheck(null);
   for (const fn of cleanups) {
     try {
       fn();

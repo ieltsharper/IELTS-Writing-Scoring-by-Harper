@@ -1,7 +1,14 @@
 import './styles.css';
 import { api, setSessionExpiredHandler } from './api';
 import { h, replace } from './dom';
-import { addRoutes, currentPath, navigate, startRouter } from './router';
+import {
+  addRoutes,
+  currentPath,
+  leaveForLogin,
+  navigate,
+  readyToLogOut,
+  startRouter,
+} from './router';
 import { clearSession, getUser } from './session';
 import {
   authCallbackPage,
@@ -13,6 +20,7 @@ import {
 } from './pages/auth';
 import { routes as studentRoutes } from './pages/student/routes';
 import { routes as adminRoutes } from './pages/admin/routes';
+import { busy } from './ui/components';
 
 addRoutes([
   { pattern: '/login', guard: 'guest', title: 'Log in', render: loginPage },
@@ -76,6 +84,7 @@ function renderHeader() {
   };
   const logout = h('button', { type: 'button', class: 'btn btn-small' }, 'Log out');
   logout.addEventListener('click', async () => {
+    if (!(await busy(logout, 'Saving…', readyToLogOut))) return;
     try {
       await api('auth.logout');
     } catch {
@@ -132,7 +141,10 @@ function renderHeader() {
 }
 
 setSessionExpiredHandler(() => {
-  navigate('/login?expired=1');
+  // Come back to the same page after logging in (see loginPage).
+  const { path, query } = currentPath();
+  const here = query.get('mode') === 'practice' ? `${path}?mode=practice` : path;
+  leaveForLogin(`/login?expired=1&next=${encodeURIComponent(here)}`);
 });
 
 startRouter((node, title) => {

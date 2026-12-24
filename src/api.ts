@@ -53,7 +53,8 @@ export async function api<T = unknown>(action: string, payload: unknown = {}): P
     throw new ApiClientError('network', `The server sent an unexpected response (${res.status}).`);
   }
   if (!body.ok) {
-    if (body.error.code === 'unauthenticated' && token) {
+    // A late answer must not log out the student who has logged in since.
+    if (body.error.code === 'unauthenticated' && token && token === getToken()) {
       clearSession();
       onSessionExpired();
     }

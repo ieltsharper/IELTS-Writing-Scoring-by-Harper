@@ -2,7 +2,7 @@
 import { api, ApiClientError } from '../api';
 import { h, replace } from '../dom';
 import { navigate, type RouteContext } from '../router';
-import { setSession, type SessionUser } from '../session';
+import { previousUserId, setSession, type SessionUser } from '../session';
 import { getConfig } from '../state';
 import {
   async,
@@ -32,9 +32,15 @@ interface SessionResponse {
 /** auth.login: a session, or (no password typed / account without one) a login link was emailed. */
 type LoginResponse = SessionResponse | { linkSent: true; email: string; knownAccount?: boolean };
 
-function enterSite(res: SessionResponse) {
+function enterSite(res: SessionResponse, next = '') {
   setSession(res.sessionToken, res.user);
-  navigate(res.user.role === 'admin' ? '/admin' : '/dashboard', { replace: true });
+  // Back to the page that was open when the session ended, but only for the same student.
+  const back =
+    res.user.role === 'student' &&
+    res.user.id === previousUserId() &&
+    /^\/(new\?mode=practice|(write|rewrite)\/[A-Za-z0-9_-]{1,100})$/.test(next);
+  const home = res.user.role === 'admin' ? '/admin' : '/dashboard';
+  navigate(back ? next : home, { replace: true });
 }
 
 function passwordInput(name: string, autocomplete: 'current-password' | 'new-password') {
@@ -92,7 +98,7 @@ export function loginPage(ctx: RouteContext): Node {
           );
           return;
         }
-        enterSite(res);
+        enterSite(res, ctx.query.get('next') ?? '');
       } catch (err) {
         if (err instanceof ApiClientError && err.fields) showFieldErrors(form, err.fields);
         replace(status, errorBox(err));

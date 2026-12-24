@@ -7,10 +7,13 @@ import {
 } from '../../../shared/constants';
 import { api } from '../../api';
 import { type Child, h, replace } from '../../dom';
+import { dropCopy } from '../../draftCopy';
+import { essayKey, unsentEssay } from '../../keptEssay';
 import type { RouteContext } from '../../router';
 import type { EssayDetail, ErrorView, ScoreView } from '../../types';
 import { async, badge, guidanceBox, link, notice, page, table } from '../../ui/components';
 import { essayText, highlightLegend } from '../../ui/essayText';
+import { unsentBox } from '../../ui/keptText';
 import {
   countdown,
   formatBand,
@@ -163,6 +166,8 @@ export function essayDetailPage(ctx: RouteContext): Node {
           ),
         );
       }
+      const unsent = essay.status === 'draft' ? null : unsentEssay(essay);
+      if (unsent) sections.push(unsentBox(unsent, () => dropCopy(essayKey(essay))));
 
       if (essay.score) {
         sections.push(

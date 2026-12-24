@@ -525,6 +525,13 @@ textarea {
   margin-bottom: 0;
 }
 
+.kept-text {
+  max-height: 240px;
+  overflow-y: auto;
+  white-space: pre-wrap;
+  color: var(--text);
+}
+
 .notice h2 {
   margin-top: 0;
 }

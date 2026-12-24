@@ -64,7 +64,12 @@ export function setUser(user: SessionUser) {
   write(USER_KEY, JSON.stringify(user));
 }
 
+let lastUserId = '';
+/** Who was logged in before the session ended (only until the page is reloaded). */
+export const previousUserId = () => lastUserId;
+
 export function clearSession() {
+  lastUserId = getUser()?.id ?? lastUserId;
   memoryToken = null;
   memoryUser = null;
   write(TOKEN_KEY, null);
